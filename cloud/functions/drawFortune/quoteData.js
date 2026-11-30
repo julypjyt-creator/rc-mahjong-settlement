@@ -3,7 +3,7 @@
  *
  * 抽签时先按 QUOTE_RATE 决定走「名言名场景」分支还是「签」分支，
  * 两条分支互斥，各自内部独立随机：
- *   - 签：沿用 fortuneData.drawRandom()（按吉凶权重，138 支）
+ *   - 签：沿用 fortuneData.drawRandom()（按吉凶权重，135 支）
  *   - 名言名场景：QUOTES 等概率抽取（无吉凶等级）
  *
  * ✅ 调整名言出现概率只改 QUOTE_RATE 一处（0 ~ 1）
@@ -12,6 +12,8 @@
  *   text:       名言正文（图鉴统计的唯一 key，改写会导致历史收集记录失配）
  *   author:     出处 / 说话人
  *   revelation: 一句解读
+ *
+ * 开源版状态：QUOTES 已清空（原文为社区内部梗），抽到名言分支会回退到签。
  *
  * 内容来源：腾讯文档「RC立直计分辅助」→ 工作表「名言录」
  *   （file_id DRFR5cEpFWE1rQnJL / sheet t00i2h）

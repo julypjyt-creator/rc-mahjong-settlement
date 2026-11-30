@@ -106,7 +106,7 @@ node scripts/deploy-functions.js
 
 - [ ] `achievement_defs` 恰好 52 条，且都是定义数据（`name` / `desc` / `type`），没有 `_openid`
 - [ ] `user_achievements` 是空的
-- [ ] 成就库页面能打开、58 个成就能看到
+- [ ] 成就库页面能打开、52 个成就能看到
 - [ ] 再录一局 → 结算后触发成就判定，控制台无报错
 - [ ] 你自己的账号在 `adminOpenids` 里时，管理页能进；不在时进不去
 
