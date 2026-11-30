@@ -38,26 +38,26 @@
 
 ## 界面
 
-> 截图取自真实使用环境，昵称与头像已打码。
+> 截图取自真实使用环境，**所有玩家头像与昵称均已打马赛克**。
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/screenshots/01-home.png" width="200"><br><sub><b>首页</b> · 三主题切换 / 公告 / 建房入口</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/02-create-room.png" width="200"><br><sub><b>创建房间</b> · 规则与起始点</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/03-room.png" width="200"><br><sub><b>房间内</b> · 四座位与实时分数</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/04-hanchan-input.png" width="200"><br><sub><b>录入半庄</b> · 逐局点数与和牌方式</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/01-home.jpg" width="200"><br><sub><b>首页</b> · 三主题切换 / 公告 / 快捷入口</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/02-create-room.jpg" width="200"><br><sub><b>创建房间</b> · 顺位分与算分参数</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/03-room.jpg" width="200"><br><sub><b>房间内</b> · 多人累计总分与 Bonus</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/04-room-detail.jpg" width="200"><br><sub><b>半庄记录</b> · 逐局点数与顺位</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/05-hanchan-result.png" width="200"><br><sub><b>结算结果</b> · 顺位与得点变化</sub></td>
-<td align="center"><img src="docs/screenshots/06-history.png" width="200"><br><sub><b>历史记录</b> · 半庄流水与筛选</sub></td>
-<td align="center"><img src="docs/screenshots/07-stats.png" width="200"><br><sub><b>战绩统计</b> · 和了率 / 放铳率 / 平均顺位</sub></td>
-<td align="center"><img src="docs/screenshots/08-ranking.png" width="200"><br><sub><b>综点排行</b> · 累计得点实时聚合</sub></td>
+<td align="center"><img src="docs/screenshots/05-history.jpg" width="200"><br><sub><b>历史记录</b> · 房间流水与台费入口</sub></td>
+<td align="center"><img src="docs/screenshots/06-stats.jpg" width="200"><br><sub><b>战绩统计</b> · 对局数与顺位分布</sub></td>
+<td align="center"><img src="docs/screenshots/07-opponents.jpg" width="200"><br><sub><b>对手数据</b> · 按对手综点排序</sub></td>
+<td align="center"><img src="docs/screenshots/08-achievement.jpg" width="200"><br><sub><b>成就排行</b> · 已获得成就数</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/09-achievement.png" width="200"><br><sub><b>成就库</b> · 52 个成就 / 佩戴上限 10</sub></td>
-<td align="center"><img src="docs/screenshots/10-fortune.png" width="200"><br><sub><b>签运图鉴</b> · 135 支签 / 收集进度</sub></td>
-<td align="center"><img src="docs/screenshots/11-card-album.png" width="200"><br><sub><b>卡牌收集</b> · 36 张卡</sub></td>
-<td align="center"><img src="docs/screenshots/12-table-fee.png" width="200"><br><sub><b>台费计算</b> · 按名次分摊</sub></td>
+<td align="center"><img src="docs/screenshots/09-card-album.jpg" width="200"><br><sub><b>卡牌收集</b> · 四位密码解锁</sub></td>
+<td align="center"><img src="docs/screenshots/10-mini-game.jpg" width="200"><br><sub><b>抽牌小游戏</b> · 牌库收集 22/37</sub></td>
+<td align="center"><img src="docs/screenshots/11-reservation.jpg" width="200"><br><sub><b>预约房间</b> · 我的预约列表</sub></td>
+<td align="center"><img src="docs/screenshots/12-lobby.jpg" width="200"><br><sub><b>实况</b> · 进行中的房间</sub></td>
 </tr>
 </table>
 
