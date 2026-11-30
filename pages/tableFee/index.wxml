@@ -1,0 +1,149 @@
+<view class="tf-page home-theme-{{homeTheme}}">
+  <view class="tf-nav">
+    <view class="tf-back" bindtap="onBack">‹ 返回</view>
+    <text class="tf-nav-title">台费计算</text>
+  </view>
+
+  <!-- 1 时间区间 -->
+  <view class="tf-card">
+    <view class="tf-card-title">1 · 选择时间区间</view>
+
+    <view class="tf-row">
+      <text class="tf-row-label">开始</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="tf-pick">{{startDate}}</view>
+      </picker>
+      <picker mode="multiSelector" value="{{startTimeIdx}}" range="{{timeColumns}}" bindchange="onStartTimeChange">
+        <view class="tf-pick">{{startTimeText}}</view>
+      </picker>
+    </view>
+
+    <view class="tf-row">
+      <text class="tf-row-label">结束</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="tf-pick">{{endDate}}</view>
+      </picker>
+      <picker mode="multiSelector" value="{{endTimeIdx}}" range="{{timeColumns}}" bindchange="onEndTimeChange">
+        <view class="tf-pick">{{endTimeText}}</view>
+      </picker>
+    </view>
+
+    <view class="tf-quick">
+      <view class="tf-quick-btn {{quick === 'today' ? 'on' : ''}}" data-q="today" bindtap="onQuick">今天</view>
+      <view class="tf-quick-btn {{quick === 'yesterday' ? 'on' : ''}}" data-q="yesterday" bindtap="onQuick">昨天</view>
+      <view class="tf-quick-btn {{quick === 'week' ? 'on' : ''}}" data-q="week" bindtap="onQuick">近 7 天</view>
+    </view>
+  </view>
+
+  <!-- 2 房间 -->
+  <view class="tf-card">
+    <view class="tf-card-head">
+      <text class="tf-card-title">2 · 选择房间</text>
+      <view class="tf-head-right">
+        <view
+          wx:if="{{rooms.length > 0}}"
+          class="tf-select-all"
+          hover-class="tf-select-all-hover"
+          bindtap="onToggleAll"
+        >{{allLabel}}</view>
+        <text class="tf-count">已选 {{selectedRoomIds.length}}/{{maxRooms}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingRooms}}" class="tf-hint-block">加载中...</view>
+    <view wx:elif="{{rooms.length === 0}}" class="tf-hint-block">该时间区间内没有可结算的房间</view>
+
+    <view wx:else class="tf-room-list">
+      <view
+        wx:for="{{rooms}}"
+        wx:key="roomId"
+        class="tf-room {{item.selected ? 'tf-room-on' : ''}}"
+        data-id="{{item.roomId}}"
+        bindtap="onToggleRoom"
+      >
+        <view class="tf-room-check">{{item.selected ? '✓' : ''}}</view>
+        <view class="tf-room-main">
+          <view class="tf-room-top">
+            <text class="tf-room-code">房间 {{item.code}}</text>
+            <text class="tf-room-hanchan">{{item.hanchanCount}} 半庄</text>
+          </view>
+          <text class="tf-room-time">{{item.createdAtStr}}</text>
+          <text class="tf-room-members">{{item.memberNames}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3 台费与分摊方式 -->
+  <view class="tf-card" wx:if="{{selectedRoomIds.length > 0}}">
+    <view class="tf-card-title">3 · 总台费与分摊方式</view>
+
+    <view class="tf-fee">
+      <text class="tf-fee-symbol">¥</text>
+      <input class="tf-fee-input" type="digit" value="{{totalFee}}" placeholder="0.00" bindinput="onFeeInput" />
+    </view>
+
+    <view class="tf-modes">
+      <view class="tf-mode-btn {{mode === 'hanchan' ? 'on' : ''}}" data-m="hanchan" bindtap="onMode">按半庄分摊</view>
+      <view class="tf-mode-btn {{mode === 'time' ? 'on' : ''}}" data-m="time" bindtap="onMode">按时间分摊</view>
+    </view>
+
+    <view class="tf-mode-tip">{{modeTip}}</view>
+  </view>
+
+  <view class="tf-footer" wx:if="{{selectedRoomIds.length > 0}}">
+    <view class="tf-btn {{calculating ? 'disabled' : ''}}" bindtap="onCalc">
+      {{calculating ? '计算中...' : '计算台费'}}
+    </view>
+  </view>
+  <view class="tf-footer-space"></view>
+
+  <!-- 结果 -->
+  <view wx:if="{{resultVisible && result}}" class="tf-overlay home-theme-{{homeTheme}}" bindtap="onCloseResult">
+    <view class="tf-sheet" catchtap="">
+      <view class="tf-sheet-head">
+        <text class="tf-sheet-title">台费结算</text>
+        <text class="tf-sheet-close" bindtap="onCloseResult">✕</text>
+      </view>
+
+      <view class="tf-summary">
+        <view class="tf-summary-main">
+          <text class="tf-summary-label">总台费</text>
+          <text class="tf-summary-fee">¥{{result.totalFeeText}}</text>
+        </view>
+        <view class="tf-summary-meta">
+          <text class="tf-summary-tag">{{result.modeLabel}}</text>
+          <text class="tf-summary-tag">{{result.roomCount}} 间房</text>
+          <text class="tf-summary-tag">{{result.memberCount}} 人</text>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="tf-sheet-body">
+        <view class="tf-room-alloc">
+          <view wx:for="{{result.rooms}}" wx:key="roomId" class="tf-alloc-row">
+            <text class="tf-alloc-code">{{item.code}}</text>
+            <text class="tf-alloc-info">{{item.hanchanCount}} 半庄 · {{item.durationStr}}</text>
+            <text class="tf-alloc-amount">¥{{item.amountText}}</text>
+          </view>
+        </view>
+
+        <view class="tf-member-list">
+          <view wx:for="{{result.members}}" wx:key="userId" class="tf-member-row">
+            <view class="tf-member-left">
+              <text class="tf-member-name">{{item.nickname}}</text>
+              <text class="tf-member-detail">{{item.detailText}}</text>
+            </view>
+            <text class="tf-member-amount">¥{{item.amountText}}</text>
+          </view>
+        </view>
+
+        <view class="tf-check">合计 ¥{{result.sumAmount}} · 已按最大余额法校正，严格等于总台费</view>
+      </scroll-view>
+
+      <view class="tf-sheet-foot">
+        <view class="tf-btn tf-btn-ghost" bindtap="onCloseResult">关闭</view>
+        <view class="tf-btn" bindtap="onCopy">复制文案</view>
+      </view>
+    </view>
+  </view>
+</view>

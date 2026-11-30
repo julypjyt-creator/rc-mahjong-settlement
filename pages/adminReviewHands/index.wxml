@@ -1,0 +1,134 @@
+<view class="ar-page">
+  <!-- 导航栏 -->
+  <view class="ar-nav">
+    <view class="ar-back" bindtap="onBack">‹ 返回</view>
+    <text class="ar-nav-title">和牌审核</text>
+  </view>
+
+  <!-- 非管理员 -->
+  <view wx:if="{{!isAdmin}}" class="ar-locked">
+    <text class="ar-locked-icon">🔒</text>
+    <text class="ar-locked-text">仅管理员可访问此页面</text>
+  </view>
+
+  <block wx:else>
+    <!-- 统计概览 -->
+    <view class="ar-stats">
+      <view class="ar-stat-item">
+        <text class="ar-stat-num">{{totalCount}}</text>
+        <text class="ar-stat-label">总提交</text>
+      </view>
+      <view class="ar-stat-item {{statusFilter === 'pending' ? 'active' : ''}}" data-filter="pending" bindtap="onFilterChange">
+        <text class="ar-stat-num ar-pending">{{pendingCount}}</text>
+        <text class="ar-stat-label">待审核</text>
+      </view>
+      <view class="ar-stat-item {{statusFilter === 'approved' ? 'active' : ''}}" data-filter="approved" bindtap="onFilterChange">
+        <text class="ar-stat-num ar-approved">{{approvedCount}}</text>
+        <text class="ar-stat-label">已通过</text>
+      </view>
+      <view class="ar-stat-item {{statusFilter === 'rejected' ? 'active' : ''}}" data-filter="rejected" bindtap="onFilterChange">
+        <text class="ar-stat-num ar-rejected">{{rejectedCount}}</text>
+        <text class="ar-stat-label">已驳回</text>
+      </view>
+    </view>
+
+    <!-- 筛选提示 -->
+    <view wx:if="{{statusFilter}}" class="ar-filter-bar">
+      <text class="ar-filter-text">筛选：{{statusFilter === 'pending' ? '待审核' : (statusFilter === 'approved' ? '已通过' : '已驳回')}}</text>
+      <text class="ar-filter-clear" data-filter="" bindtap="onFilterChange">清除筛选 ✕</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view class="ar-list" wx:if="{{!loading && submissions.length > 0}}">
+      <view class="ar-card" wx:for="{{submissions}}" wx:key="_id">
+        <!-- 头部：提交人 + 状态 -->
+        <view class="ar-card-header">
+          <view class="ar-user-info">
+            <image wx:if="{{item.avatarUrl}}" class="ar-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="ar-avatar-placeholder">{{item.nickname[0]}}</view>
+            <view class="ar-user-text">
+              <text class="ar-nickname">{{item.nickname}}</text>
+              <text class="ar-submit-time">{{item.submittedAtStr}}</text>
+            </view>
+          </view>
+          <view class="ar-status-tag ar-status-{{item.status}}">
+            {{item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回')}}
+          </view>
+        </view>
+
+        <!-- 牌数据 -->
+        <view class="ar-card-tiles">{{item.tilesStr}}</view>
+
+        <!-- 番数（已通过时显示） -->
+        <view class="ar-han-row" wx:if="{{item.status === 'approved' && item.hanNumber !== null}}">
+          <text class="ar-han-label">番数：</text>
+          <text class="ar-han-value">{{item.hanNumber}} 番</text>
+          <text class="ar-edit-han" data-id="{{item._id}}" data-han="{{item.hanNumber}}" bindtap="onEditHan">修改</text>
+        </view>
+
+        <!-- 审核时间 -->
+        <view class="ar-review-time" wx:if="{{item.reviewedAtStr}}">
+          <text>审核时间：{{item.reviewedAtStr}}</text>
+        </view>
+
+        <!-- 驳回原因 -->
+        <view class="ar-card-note" wx:if="{{item.status === 'rejected' && item.reviewNote}}">
+          <text class="ar-note-label">驳回原因：</text>
+          <text class="ar-note-text">{{item.reviewNote}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="ar-actions" wx:if="{{item.status === 'pending'}}">
+          <view class="ar-btn ar-btn-approve" data-id="{{item._id}}" bindtap="onApprove">✓ 通过</view>
+          <view class="ar-btn ar-btn-reject" data-id="{{item._id}}" bindtap="onReject">✕ 驳回</view>
+        </view>
+
+        <!-- 已通过：可驳回 -->
+        <view class="ar-actions" wx:if="{{item.status === 'approved'}}">
+          <view class="ar-btn ar-btn-reject" data-id="{{item._id}}" bindtap="onReject">撤销通过</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="ar-empty" wx:if="{{!loading && submissions.length === 0}}">
+      <text class="ar-empty-icon">🀄</text>
+      <text class="ar-empty-text">暂无和牌提交记录</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="ar-loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </block>
+
+  <!-- 番数编辑弹窗 -->
+  <view wx:if="{{showHanModal}}" class="ar-modal-overlay" bindtap="onCancelHan">
+    <view class="ar-modal-card" catchtap="">
+      <view class="ar-modal-title">编辑番数</view>
+      <view class="ar-modal-hint">输入该和牌的番数（0-100）</view>
+      <view class="ar-han-input-wrap">
+        <input class="ar-han-input" type="number" placeholder="番数" value="{{hanInput}}" bindinput="onHanInput" focus="{{true}}" />
+        <text class="ar-han-unit">番</text>
+      </view>
+      <view class="ar-modal-actions">
+        <view class="ar-modal-btn ar-modal-cancel" bindtap="onCancelHan">取消</view>
+        <view class="ar-modal-btn ar-modal-confirm" bindtap="onConfirmHan">确认通过</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 驳回弹窗 -->
+  <view wx:if="{{showRejectModal}}" class="ar-modal-overlay" bindtap="onCancelReject">
+    <view class="ar-modal-card" catchtap="">
+      <view class="ar-modal-title">驳回原因（可选）</view>
+      <view class="ar-reject-input-wrap">
+        <input class="ar-reject-input" placeholder="填写驳回原因" value="{{rejectNote}}" bindinput="onRejectNoteInput" />
+      </view>
+      <view class="ar-modal-actions">
+        <view class="ar-modal-btn ar-modal-cancel" bindtap="onCancelReject">取消</view>
+        <view class="ar-modal-btn ar-modal-reject-confirm" bindtap="onConfirmReject">确认驳回</view>
+      </view>
+    </view>
+  </view>
+</view>

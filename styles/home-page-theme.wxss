@@ -1,0 +1,1447 @@
+/* 二级页共享主题：classic 保持页面原样，只覆盖 noir / wabi */
+
+.home-theme-noir {
+  --primary-color: #D8B878;
+  --accent-color: #D8B878;
+  --bg-card: #19212B;
+  --bg-page: #111820;
+  --bg-primary: #111820;
+  --text-primary: #EEE9DE;
+  --text-secondary: #B1B7BD;
+  --text-muted: #8F98A1;
+  --border-color: #35404A;
+  color: #EEE9DE;
+  background-color: #111820;
+}
+
+.home-theme-wabi {
+  --primary-color: #1F5546;
+  --accent-color: #D65C43;
+  --bg-card: #FFFDF8;
+  --bg-page: #F3F0E7;
+  --bg-primary: #F3F0E7;
+  --text-primary: #19372F;
+  --text-secondary: #50665C;
+  --text-muted: #819088;
+  --border-color: #DFE3D9;
+  color: #19372F;
+  background-color: #F3F0E7;
+}
+
+/* ===== 公共骨架 ===== */
+.home-theme-noir.container,
+.home-theme-noir .container,
+.home-theme-noir.tf-page,
+.home-theme-noir .tf-page,
+.home-theme-noir.page-container {
+  min-height: 100vh;
+  background: #111820;
+  color: #EEE9DE;
+}
+
+.home-theme-wabi.container,
+.home-theme-wabi .container,
+.home-theme-wabi.tf-page,
+.home-theme-wabi .tf-page,
+.home-theme-wabi.page-container {
+  min-height: 100vh;
+  background: #F3F0E7;
+  color: #19372F;
+}
+
+.home-theme-noir .card,
+.home-theme-noir .form-card,
+.home-theme-noir .players-card,
+.home-theme-noir .bonus-card,
+.home-theme-noir .action-card,
+.home-theme-noir .game-table-card,
+.home-theme-noir .danger-card,
+.home-theme-noir .rules-card,
+.home-theme-noir .gallery-card,
+.home-theme-noir .status-card,
+.home-theme-noir .calc-section,
+.home-theme-noir .frame-entry-card,
+.home-theme-noir .poster-wrap,
+.home-theme-noir .rank-card,
+.home-theme-noir .detail-card {
+  background: #19212B;
+  border-color: #35404A;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.14);
+}
+
+.home-theme-wabi .card,
+.home-theme-wabi .form-card,
+.home-theme-wabi .players-card,
+.home-theme-wabi .bonus-card,
+.home-theme-wabi .action-card,
+.home-theme-wabi .game-table-card,
+.home-theme-wabi .danger-card,
+.home-theme-wabi .rules-card,
+.home-theme-wabi .gallery-card,
+.home-theme-wabi .status-card,
+.home-theme-wabi .calc-section,
+.home-theme-wabi .frame-entry-card,
+.home-theme-wabi .poster-wrap,
+.home-theme-wabi .rank-card,
+.home-theme-wabi .detail-card {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+  box-shadow: 0 8rpx 24rpx rgba(31, 85, 70, 0.06);
+}
+
+.home-theme-noir .loading-spinner {
+  border-color: #35404A;
+  border-top-color: #D8B878;
+}
+
+.home-theme-wabi .loading-spinner {
+  border-color: #DFE3D9;
+  border-top-color: #1F5546;
+}
+
+.home-theme-noir .loading-text,
+.home-theme-noir .state-sub,
+.home-theme-noir .header-sub,
+.home-theme-noir .form-hint,
+.home-theme-noir .footer-tip,
+.home-theme-noir .tip-row,
+.home-theme-noir .foot,
+.home-theme-noir .form-label {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .loading-text,
+.home-theme-wabi .state-sub,
+.home-theme-wabi .header-sub,
+.home-theme-wabi .form-hint,
+.home-theme-wabi .footer-tip,
+.home-theme-wabi .tip-row,
+.home-theme-wabi .foot,
+.home-theme-wabi .form-label {
+  color: #819088;
+}
+
+.home-theme-noir .state-text,
+.home-theme-noir .header-title,
+.home-theme-noir .card-title,
+.home-theme-noir .section-label,
+.home-theme-noir .form-val-text {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .state-text,
+.home-theme-wabi .header-title,
+.home-theme-wabi .card-title,
+.home-theme-wabi .section-label,
+.home-theme-wabi .form-val-text {
+  color: #19372F;
+}
+
+.home-theme-noir .btn-primary {
+  color: #1B1C1C;
+  background: #D8B878;
+}
+
+.home-theme-wabi .btn-primary {
+  color: #FFFDF8;
+  background: #1F5546;
+}
+
+.home-theme-noir .btn-outline {
+  color: #D8B878;
+  background: transparent;
+  border-color: #695B42;
+}
+
+.home-theme-wabi .btn-outline {
+  color: #1F5546;
+  background: transparent;
+  border-color: #CBD7CC;
+}
+
+/* ===== 预约列表 ===== */
+.home-theme-noir .create-btn,
+.home-theme-noir .submit-btn,
+.home-theme-noir .dt-poster-btn {
+  color: #1B1C1C;
+  background: linear-gradient(135deg, #D8B878, #B99A5E);
+  box-shadow: 0 8rpx 24rpx rgba(216, 184, 120, 0.16);
+}
+
+.home-theme-wabi .create-btn,
+.home-theme-wabi .submit-btn,
+.home-theme-wabi .dt-poster-btn {
+  color: #FFFDF8;
+  background: linear-gradient(135deg, #1F5546, #36725F);
+  box-shadow: 0 8rpx 24rpx rgba(31, 85, 70, 0.15);
+}
+
+.home-theme-noir .state-text {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .state-text {
+  color: #50665C;
+}
+
+.home-theme-noir .rsv-card {
+  background: #19212B;
+  border: 1rpx solid #35404A;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.14);
+}
+
+.home-theme-wabi .rsv-card {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+  box-shadow: 0 8rpx 24rpx rgba(31, 85, 70, 0.06);
+}
+
+.home-theme-noir .rsv-card.highlight {
+  box-shadow: 0 0 0 4rpx #D8B878, 0 8rpx 28rpx rgba(216, 184, 120, 0.16);
+}
+
+.home-theme-wabi .rsv-card.highlight {
+  box-shadow: 0 0 0 4rpx #1F5546, 0 8rpx 28rpx rgba(31, 85, 70, 0.14);
+}
+
+.home-theme-noir .rsv-when,
+.home-theme-noir .dt-when,
+.home-theme-noir .dt-sec-title,
+.home-theme-noir .dt-name {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .rsv-when,
+.home-theme-wabi .dt-when,
+.home-theme-wabi .dt-sec-title,
+.home-theme-wabi .dt-name {
+  color: #19372F;
+}
+
+.home-theme-noir .rsv-share-mini,
+.home-theme-noir .rsv-tag,
+.home-theme-noir .dt-count {
+  color: #D8B878;
+}
+
+.home-theme-wabi .rsv-share-mini,
+.home-theme-wabi .rsv-tag,
+.home-theme-wabi .dt-count {
+  color: #1F5546;
+}
+
+.home-theme-noir .rsv-tag {
+  background: rgba(216, 184, 120, 0.1);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .rsv-tag {
+  background: #E6EDE5;
+  border-color: #CBD7CC;
+}
+
+.home-theme-noir .rsv-tag.tag-today {
+  color: #1B1C1C;
+  background: #D8B878;
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .rsv-tag.tag-today {
+  color: #FFFDF8;
+  background: #1F5546;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .rsv-creator-name,
+.home-theme-noir .rsv-count,
+.home-theme-noir .rsv-note,
+.home-theme-noir .dt-meta,
+.home-theme-noir .dt-note,
+.home-theme-noir .dt-id,
+.home-theme-noir .dt-empty,
+.home-theme-noir .dt-tip,
+.home-theme-noir .list-foot {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .rsv-creator-name,
+.home-theme-wabi .rsv-count,
+.home-theme-wabi .rsv-note,
+.home-theme-wabi .dt-meta,
+.home-theme-wabi .dt-note,
+.home-theme-wabi .dt-id,
+.home-theme-wabi .dt-empty,
+.home-theme-wabi .dt-tip,
+.home-theme-wabi .list-foot {
+  color: #819088;
+}
+
+.home-theme-noir .rsv-av {
+  border-color: #19212B;
+  background: #26313B;
+  color: #C3C9CF;
+}
+
+.home-theme-wabi .rsv-av {
+  border-color: #FFFDF8;
+  background: #E6EDE5;
+  color: #50665C;
+}
+
+.home-theme-noir .rsv-note {
+  background: #141B22;
+}
+
+.home-theme-wabi .rsv-note {
+  background: #F0F1E8;
+}
+
+.home-theme-noir .rsv-creator-placeholder,
+.home-theme-noir .dt-av-ph {
+  color: #D8B878;
+  background: #2B2B28;
+}
+
+.home-theme-wabi .rsv-creator-placeholder,
+.home-theme-wabi .dt-av-ph {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .btn-join,
+.home-theme-noir .btn-edit {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .btn-join,
+.home-theme-wabi .btn-edit {
+  color: #1F5546;
+  background: #E6EDE5;
+  border-color: #AFC4B4;
+}
+
+.home-theme-noir .btn-joined {
+  color: #1B1C1C;
+  background: #D8B878;
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .btn-joined {
+  color: #FFFDF8;
+  background: #1F5546;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .btn-cancel {
+  color: #FF9A92;
+  background: #2A2224;
+  border-color: #5B3B3E;
+}
+
+.home-theme-wabi .btn-cancel {
+  color: #B44D3C;
+  background: #F7E5DF;
+  border-color: #E3C3B8;
+}
+
+.home-theme-noir .dt-sheet {
+  background: #1B242E;
+  border: 1rpx solid #46515B;
+}
+
+.home-theme-wabi .dt-sheet {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+}
+
+.home-theme-noir .dt-close {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .dt-close {
+  color: #819088;
+}
+
+.home-theme-noir .dt-row {
+  border-color: #35404A;
+}
+
+.home-theme-wabi .dt-row {
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .dt-badge-owner {
+  color: #1B1C1C;
+  background: #D8B878;
+}
+
+.home-theme-noir .dt-badge-me {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.1);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .dt-badge-owner {
+  color: #FFFDF8;
+  background: #1F5546;
+}
+
+.home-theme-wabi .dt-badge-me {
+  color: #1F5546;
+  background: #E6EDE5;
+  border-color: #AFC4B4;
+}
+
+/* ===== 新建预约 ===== */
+.home-theme-noir .form-card {
+  background: #19212B;
+  border: 1rpx solid #35404A;
+}
+
+.home-theme-wabi .form-card {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+}
+
+.home-theme-noir .form-label,
+.home-theme-noir .form-label-no-b,
+.home-theme-noir .form-count {
+  color: #D8B878;
+}
+
+.home-theme-wabi .form-label,
+.home-theme-wabi .form-label-no-b,
+.home-theme-wabi .form-count {
+  color: #1F5546;
+}
+
+.home-theme-noir .form-val-text,
+.home-theme-noir .roster-name,
+.home-theme-noir .note-input {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .form-val-text,
+.home-theme-wabi .roster-name,
+.home-theme-wabi .note-input {
+  color: #19372F;
+}
+
+.home-theme-noir .time-pick,
+.home-theme-noir .roster-tip,
+.home-theme-noir .roster-item.on {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .time-pick,
+.home-theme-wabi .roster-tip,
+.home-theme-wabi .roster-item.on {
+  color: #1F5546;
+  background: #E6EDE5;
+  border-color: #AFC4B4;
+}
+
+.home-theme-noir .search-box,
+.home-theme-noir .roster-item {
+  background: #141B22;
+  border-color: #35404A;
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .search-box,
+.home-theme-wabi .roster-item {
+  background: #F0F1E8;
+  border-color: #DFE3D9;
+  color: #19372F;
+}
+
+.home-theme-noir .roster-avatar-ph {
+  color: #D8B878;
+  background: #2B2B28;
+}
+
+.home-theme-wabi .roster-avatar-ph {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .submit-sub {
+  color: #65717B;
+}
+
+.home-theme-wabi .submit-sub {
+  color: #A3ADA5;
+}
+
+/* ===== 台费计算 ===== */
+.home-theme-noir .tf-back,
+.home-theme-noir .tf-count,
+.home-theme-noir .tf-row-label,
+.home-theme-noir .tf-hint-block,
+.home-theme-noir .tf-room-time,
+.home-theme-noir .tf-room-members,
+.home-theme-noir .tf-mode-tip,
+.home-theme-noir .tf-summary-label,
+.home-theme-noir .tf-alloc-info,
+.home-theme-noir .tf-member-detail,
+.home-theme-noir .tf-check {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .tf-back,
+.home-theme-wabi .tf-count,
+.home-theme-wabi .tf-row-label,
+.home-theme-wabi .tf-hint-block,
+.home-theme-wabi .tf-room-time,
+.home-theme-wabi .tf-room-members,
+.home-theme-wabi .tf-mode-tip,
+.home-theme-wabi .tf-summary-label,
+.home-theme-wabi .tf-alloc-info,
+.home-theme-wabi .tf-member-detail,
+.home-theme-wabi .tf-check {
+  color: #819088;
+}
+
+.home-theme-noir .tf-nav-title,
+.home-theme-noir .tf-card-title,
+.home-theme-noir .tf-pick,
+.home-theme-noir .tf-room-code,
+.home-theme-noir .tf-fee-symbol,
+.home-theme-noir .tf-fee-input,
+.home-theme-noir .tf-sheet-title,
+.home-theme-noir .tf-summary-fee,
+.home-theme-noir .tf-alloc-code,
+.home-theme-noir .tf-alloc-amount,
+.home-theme-noir .tf-member-name,
+.home-theme-noir .tf-member-amount {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .tf-nav-title,
+.home-theme-wabi .tf-card-title,
+.home-theme-wabi .tf-pick,
+.home-theme-wabi .tf-room-code,
+.home-theme-wabi .tf-fee-symbol,
+.home-theme-wabi .tf-fee-input,
+.home-theme-wabi .tf-sheet-title,
+.home-theme-wabi .tf-summary-fee,
+.home-theme-wabi .tf-alloc-code,
+.home-theme-wabi .tf-alloc-amount,
+.home-theme-wabi .tf-member-name,
+.home-theme-wabi .tf-member-amount {
+  color: #19372F;
+}
+
+.home-theme-noir .tf-card {
+  background: #19212B;
+  border: 1rpx solid #35404A;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.14);
+}
+
+.home-theme-wabi .tf-card {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+  box-shadow: 0 8rpx 24rpx rgba(31, 85, 70, 0.06);
+}
+
+.home-theme-noir .tf-pick,
+.home-theme-noir .tf-quick-btn,
+.home-theme-noir .tf-mode-btn,
+.home-theme-noir .tf-room {
+  background: #141B22;
+  border-color: #35404A;
+  color: #C3C9CF;
+}
+
+.home-theme-wabi .tf-pick,
+.home-theme-wabi .tf-quick-btn,
+.home-theme-wabi .tf-mode-btn,
+.home-theme-wabi .tf-room {
+  background: #F0F1E8;
+  border-color: #DFE3D9;
+  color: #50665C;
+}
+
+.home-theme-noir .tf-quick-btn.on,
+.home-theme-noir .tf-mode-btn.on {
+  color: #1B1C1C;
+  background: #D8B878;
+}
+
+.home-theme-wabi .tf-quick-btn.on,
+.home-theme-wabi .tf-mode-btn.on {
+  color: #FFFDF8;
+  background: #1F5546;
+}
+
+.home-theme-noir .tf-select-all {
+  color: #D8B878;
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .tf-select-all {
+  color: #1F5546;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .tf-room.tf-room-on {
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .tf-room.tf-room-on {
+  background: #E6EDE5;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .tf-room-check {
+  color: #1B1C1C;
+  background: #19212B;
+  border-color: #46515B;
+}
+
+.home-theme-wabi .tf-room-check {
+  color: #FFFDF8;
+  background: #FFFDF8;
+  border-color: #CBD7CC;
+}
+
+.home-theme-noir .tf-room.tf-room-on .tf-room-check {
+  color: #1B1C1C;
+  background: #D8B878;
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .tf-room.tf-room-on .tf-room-check {
+  color: #FFFDF8;
+  background: #1F5546;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .tf-room-hanchan {
+  color: #D8B878;
+}
+
+.home-theme-wabi .tf-room-hanchan {
+  color: #1F5546;
+}
+
+.home-theme-noir .tf-fee {
+  border-color: #35404A;
+}
+
+.home-theme-wabi .tf-fee {
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .tf-btn {
+  color: #1B1C1C;
+  background: #D8B878;
+}
+
+.home-theme-wabi .tf-btn {
+  color: #FFFDF8;
+  background: #1F5546;
+}
+
+.home-theme-noir .tf-btn-ghost {
+  color: #D8B878;
+  background: #242E38;
+}
+
+.home-theme-wabi .tf-btn-ghost {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .tf-btn.disabled {
+  color: #8F98A1;
+  background: #343D46;
+}
+
+.home-theme-wabi .tf-btn.disabled {
+  color: #819088;
+  background: #D8DCD4;
+}
+
+.home-theme-noir .tf-sheet {
+  background: #1B242E;
+  border: 1rpx solid #46515B;
+}
+
+.home-theme-wabi .tf-sheet {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+}
+
+.home-theme-noir .tf-summary,
+.home-theme-noir .tf-room-alloc,
+.home-theme-noir .tf-member-row {
+  border-color: #35404A;
+}
+
+.home-theme-wabi .tf-summary,
+.home-theme-wabi .tf-room-alloc,
+.home-theme-wabi .tf-member-row {
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .tf-summary-tag {
+  color: #C3C9CF;
+  background: #141B22;
+}
+
+.home-theme-wabi .tf-summary-tag {
+  color: #50665C;
+  background: #F0F1E8;
+}
+
+.home-theme-noir .tf-sheet-close {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .tf-sheet-close {
+  color: #819088;
+}
+
+/* ===== 半庄结算结果 ===== */
+.home-theme-noir .hero-title,
+.home-theme-noir .rank-seat,
+.home-theme-noir .rank-point,
+.home-theme-noir .dr-label,
+.home-theme-noir .ds-val {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .hero-title,
+.home-theme-wabi .rank-seat,
+.home-theme-wabi .rank-point,
+.home-theme-wabi .dr-label,
+.home-theme-wabi .ds-val {
+  color: #19372F;
+}
+
+.home-theme-noir .rank-row.rank-1 {
+  background: #322D20;
+}
+
+.home-theme-noir .rank-row.rank-2 {
+  background: #202A34;
+}
+
+.home-theme-noir .rank-row.rank-3,
+.home-theme-noir .rank-row.rank-4 {
+  background: #19212B;
+}
+
+.home-theme-wabi .rank-row.rank-1 {
+  background: #F5EEDB;
+}
+
+.home-theme-wabi .rank-row.rank-2 {
+  background: #F0F1E8;
+}
+
+.home-theme-wabi .rank-row.rank-3,
+.home-theme-wabi .rank-row.rank-4 {
+  background: #FFFDF8;
+}
+
+.home-theme-noir .rank-badge {
+  color: #C3C9CF;
+  background: #26313B;
+}
+
+.home-theme-wabi .rank-badge {
+  color: #50665C;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .rank-score.pos,
+.home-theme-noir .dr-score.pos {
+  color: #FF7B70;
+}
+
+.home-theme-noir .rank-score.neg,
+.home-theme-noir .dr-score.neg {
+  color: #6FC69A;
+}
+
+.home-theme-wabi .rank-score.pos,
+.home-theme-wabi .dr-score.pos {
+  color: #D65C43;
+}
+
+.home-theme-wabi .rank-score.neg,
+.home-theme-wabi .dr-score.neg {
+  color: #1F5546;
+}
+
+.home-theme-noir .formula-box,
+.home-theme-noir .dr-step {
+  background: #141B22;
+}
+
+.home-theme-wabi .formula-box,
+.home-theme-wabi .dr-step {
+  background: #F0F1E8;
+}
+
+/* ===== 创建/加入房间、个人资料 ===== */
+.home-theme-noir .rank-1 {
+  background: #322D20;
+  border-color: #8B733F;
+}
+
+.home-theme-noir .rank-2 {
+  background: #233143;
+  border-color: #53687E;
+}
+
+.home-theme-noir .rank-3 {
+  background: #33281F;
+  border-color: #8A6240;
+}
+
+.home-theme-noir .rank-4 {
+  background: #202830;
+  border-color: #4D5862;
+}
+
+.home-theme-wabi .rank-1 {
+  background: #F5EEDB;
+  border-color: #C9A85F;
+}
+
+.home-theme-wabi .rank-2 {
+  background: #E9EEF3;
+  border-color: #9AAEC3;
+}
+
+.home-theme-wabi .rank-3 {
+  background: #F6EADF;
+  border-color: #C69A76;
+}
+
+.home-theme-wabi .rank-4 {
+  background: #F0F1E8;
+  border-color: #B8BFB7;
+}
+
+.home-theme-noir .rank-trigger,
+.home-theme-noir .param-trigger,
+.home-theme-noir .total-trigger {
+  color: #EEE9DE;
+  background: #242E38;
+  border-color: #46515B;
+}
+
+.home-theme-wabi .rank-trigger,
+.home-theme-wabi .param-trigger,
+.home-theme-wabi .total-trigger {
+  color: #19372F;
+  background: #FFFDF8;
+  border-color: #CBD7CC;
+}
+
+.home-theme-noir .param-item {
+  background: #202A34;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .param-item {
+  background: #F0F1E8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .total-point-row {
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .total-point-row {
+  background: #E6EDE5;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .digit {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .digit {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .digit.filled {
+  background: rgba(216, 184, 120, 0.1);
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .digit.filled {
+  background: #E6EDE5;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .form-input {
+  color: #EEE9DE;
+  background: #141B22;
+}
+
+.home-theme-wabi .form-input {
+  color: #19372F;
+  background: #F0F1E8;
+}
+
+.home-theme-noir .form-input::placeholder,
+.home-theme-noir .form-placeholder {
+  color: #65717B;
+}
+
+.home-theme-wabi .form-input::placeholder,
+.home-theme-wabi .form-placeholder {
+  color: #A3ADA5;
+}
+
+.home-theme-noir .save-btn {
+  color: #8F98A1;
+  background: #343D46;
+}
+
+.home-theme-wabi .save-btn {
+  color: #819088;
+  background: #D8DCD4;
+}
+
+.home-theme-noir .save-btn.active {
+  color: #1B1C1C;
+  background: linear-gradient(135deg, #D8B878, #B99A5E);
+}
+
+.home-theme-wabi .save-btn.active {
+  color: #FFFDF8;
+  background: linear-gradient(135deg, #1F5546, #36725F);
+}
+
+.home-theme-noir .avatar,
+.home-theme-noir .avatar-placeholder {
+  border-color: #35404A;
+}
+
+.home-theme-wabi .avatar,
+.home-theme-wabi .avatar-placeholder {
+  border-color: #FFFDF8;
+}
+
+.home-theme-noir .frame-entry-label {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .frame-entry-label {
+  color: #19372F;
+}
+
+/* ===== 房间：Bonus / 半庄表 / 操作按钮 ===== */
+.home-theme-noir .bonus-trigger {
+  color: #EEE9DE;
+  background: #141B22;
+  border-color: #46515B;
+}
+
+.home-theme-wabi .bonus-trigger {
+  color: #19372F;
+  background: #F0F1E8;
+  border-color: #CBD7CC;
+}
+
+.home-theme-noir .bonus-trigger.is-neg {
+  color: #FF7B70;
+  background: rgba(255, 123, 112, 0.1);
+  border-color: #815055;
+}
+
+.home-theme-wabi .bonus-trigger.is-neg {
+  color: #D65C43;
+  background: #F7E5DF;
+  border-color: #DFB5A9;
+}
+
+.home-theme-noir .btn-hanchan,
+.home-theme-noir .btn-hanchan[disabled] {
+  color: #8F98A1;
+  background: #242E38;
+  border: 1rpx solid #35404A;
+  opacity: 1;
+}
+
+.home-theme-wabi .btn-hanchan,
+.home-theme-wabi .btn-hanchan[disabled] {
+  color: #50665C;
+  background: #E3E6DE;
+  border: 1rpx solid #D5DAD0;
+  opacity: 1;
+}
+
+.home-theme-noir .btn-hanchan::after,
+.home-theme-wabi .btn-hanchan::after {
+  border: none;
+}
+
+.home-theme-noir .btn-hanchan.ready {
+  color: #1B1C1C;
+  background: linear-gradient(135deg, #D8B878, #B99A5E);
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .btn-hanchan.ready {
+  color: #FFFDF8;
+  background: linear-gradient(135deg, #1F5546, #36725F);
+  border-color: #1F5546;
+}
+
+.home-theme-noir .gt-header {
+  background: #141B22;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .gt-header {
+  background: #F0F1E8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .gt-row:active {
+  background: #1D2630;
+}
+
+.home-theme-wabi .gt-row:active {
+  background: #F0F1E8;
+}
+
+.home-theme-noir .gt-row.row-inputting {
+  background: rgba(216, 184, 120, 0.07);
+}
+
+.home-theme-wabi .gt-row.row-inputting {
+  background: #F5EEDB;
+}
+
+.home-theme-noir .gt-avatar-placeholder,
+.home-theme-noir .player-avatar-placeholder {
+  color: #D8B878;
+  background: #2B2B28;
+}
+
+.home-theme-wabi .gt-avatar-placeholder,
+.home-theme-wabi .player-avatar-placeholder {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .gt-name {
+  color: #AEB6BE;
+}
+
+.home-theme-wabi .gt-name {
+  color: #50665C;
+}
+
+.home-theme-noir .gt-badge {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.12);
+}
+
+.home-theme-wabi .gt-badge {
+  color: #8A671F;
+  background: #F5EEDB;
+}
+
+.home-theme-noir .gt-badge.locked {
+  color: #AEB6BE;
+  background: #2A333C;
+}
+
+.home-theme-wabi .gt-badge.locked {
+  color: #66766D;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .btn-danger {
+  color: #FF9A92;
+  background: transparent;
+  border-color: #815055;
+}
+
+.home-theme-wabi .btn-danger {
+  color: #B44D3C;
+  background: transparent;
+  border-color: #DFB5A9;
+}
+
+.home-theme-noir .rules-edit-btn,
+.home-theme-noir .gallery-upload-btn {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .rules-edit-btn,
+.home-theme-wabi .gallery-upload-btn {
+  color: #1F5546;
+  background: #E6EDE5;
+  border-color: #CBD7CC;
+}
+
+/* ===== 房间 / 半庄录入的通用容器 ===== */
+.home-theme-noir .status-col.is-me {
+  background: rgba(216, 184, 120, 0.1);
+}
+
+.home-theme-noir .status-col.done {
+  background: rgba(111, 198, 154, 0.1);
+}
+
+.home-theme-wabi .status-col.is-me,
+.home-theme-wabi .status-col.done {
+  background: #E6EDE5;
+}
+
+.home-theme-noir .s-avatar-placeholder {
+  color: #8F98A1;
+  background: #26313B;
+}
+
+.home-theme-wabi .s-avatar-placeholder {
+  color: #66766D;
+  background: #E6EDE5;
+}
+
+.home-theme-noir .seat-option,
+.home-theme-noir .tag-option,
+.home-theme-noir .kb-trigger {
+  color: #C3C9CF;
+  background: #141B22;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .seat-option,
+.home-theme-wabi .tag-option,
+.home-theme-wabi .kb-trigger {
+  color: #50665C;
+  background: #F0F1E8;
+  border-color: #DFE3D9;
+}
+
+/* ===== 预约海报 ===== */
+.home-theme-noir .retry-btn {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.08);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .retry-btn {
+  color: #1F5546;
+  background: #E6EDE5;
+  border-color: #CBD7CC;
+}
+
+/* ===== 头像框 ===== */
+.home-theme-noir .current-review,
+.home-theme-noir .frame-item {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .current-review,
+.home-theme-wabi .frame-item {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .frame-item.selected {
+  background: rgba(216, 184, 120, 0.1);
+  border-color: #D8B878;
+}
+
+.home-theme-wabi .frame-item.selected {
+  background: #E6EDE5;
+  border-color: #1F5546;
+}
+
+.home-theme-noir .current-name,
+.home-theme-noir .frame-name {
+  color: #C3C9CF;
+}
+
+.home-theme-wabi .current-name,
+.home-theme-wabi .frame-name {
+  color: #50665C;
+}
+
+.home-theme-noir .frame-item.selected .frame-name {
+  color: #D8B878;
+}
+
+.home-theme-wabi .frame-item.selected .frame-name {
+  color: #1F5546;
+}
+
+/* ===== 签运图鉴 ===== */
+.home-theme-noir .overall-card {
+  background: linear-gradient(135deg, #25251F, #1D2529);
+  border-color: #695B42;
+}
+
+.home-theme-wabi .overall-card {
+  background: linear-gradient(135deg, #FFFDF8, #F1EDDF);
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .reward-card,
+.home-theme-noir .level-section {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .reward-card,
+.home-theme-wabi .level-section {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .overall-title,
+.home-theme-noir .overall-draws,
+.home-theme-noir .overall-progress-text,
+.home-theme-noir .overall-percent,
+.home-theme-noir .reward-eyebrow,
+.home-theme-noir .reward-level-text {
+  color: #D8B878;
+}
+
+.home-theme-wabi .overall-title,
+.home-theme-wabi .overall-draws,
+.home-theme-wabi .overall-progress-text,
+.home-theme-wabi .overall-percent,
+.home-theme-wabi .reward-eyebrow,
+.home-theme-wabi .reward-level-text {
+  color: #1F5546;
+}
+
+.home-theme-noir .overall-breakdown,
+.home-theme-noir .level-count,
+.home-theme-noir .fortune-item-verse {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .overall-breakdown,
+.home-theme-wabi .level-count,
+.home-theme-wabi .fortune-item-verse {
+  color: #819088;
+}
+
+.home-theme-noir .reward-fortune-title,
+.home-theme-noir .level-name,
+.home-theme-noir .fortune-item-title {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .reward-fortune-title,
+.home-theme-wabi .level-name,
+.home-theme-wabi .fortune-item-title {
+  color: #19372F;
+}
+
+.home-theme-noir .level-header:active {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.home-theme-wabi .level-header:active {
+  background: rgba(31, 85, 70, 0.04);
+}
+
+.home-theme-noir .level-progress-bar-mini,
+.home-theme-noir .overall-progress-bar {
+  background: #303A43;
+}
+
+.home-theme-wabi .level-progress-bar-mini,
+.home-theme-wabi .overall-progress-bar {
+  background: #E3E5DC;
+}
+
+/* ===== 成就库 ===== */
+.home-theme-noir .type-tab-scroll,
+.home-theme-noir .type-tab-item,
+.home-theme-noir .ach-lib-item {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .type-tab-scroll,
+.home-theme-wabi .type-tab-item,
+.home-theme-wabi .ach-lib-item {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .type-tab-item.active,
+.home-theme-wabi .type-tab-item.active {
+  color: #FFFDF8;
+  background: #1F5546;
+}
+
+.home-theme-noir .type-tab-item.active {
+  color: #1B1C1C;
+  background: #D8B878;
+}
+
+.home-theme-noir .icon-earned {
+  background: #3B3425;
+}
+
+.home-theme-noir .icon-locked,
+.home-theme-noir .ach-modal-icon-wrap {
+  background: #242E38;
+}
+
+.home-theme-wabi .icon-earned {
+  background: #F5EEDB;
+}
+
+.home-theme-wabi .icon-locked,
+.home-theme-wabi .ach-modal-icon-wrap {
+  background: #F0F1E8;
+}
+
+.home-theme-noir .ach-modal-card,
+.home-theme-noir .earners-modal-card {
+  background: #1B242E;
+  border-color: #46515B;
+}
+
+.home-theme-wabi .ach-modal-card,
+.home-theme-wabi .earners-modal-card {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .ach-modal-close,
+.home-theme-noir .earners-modal-close,
+.home-theme-noir .ach-lib-type,
+.home-theme-noir .ach-lib-status.locked-badge {
+  color: #AEB6BE;
+  background: #242E38;
+}
+
+.home-theme-wabi .ach-modal-close,
+.home-theme-wabi .earners-modal-close,
+.home-theme-wabi .ach-lib-type,
+.home-theme-wabi .ach-lib-status.locked-badge {
+  color: #66766D;
+  background: #F0F1E8;
+}
+
+.home-theme-noir .earned-badge,
+.home-theme-noir .ach-lib-count,
+.home-theme-noir .ach-modal-count,
+.home-theme-noir .ach-lib-streak {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.12);
+}
+
+.home-theme-wabi .earned-badge,
+.home-theme-wabi .ach-lib-count,
+.home-theme-wabi .ach-modal-count,
+.home-theme-wabi .ach-lib-streak {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+/* ===== 和牌记录 ===== */
+.home-theme-noir.hr-page,
+.home-theme-wabi.hr-page {
+  min-height: 100vh;
+}
+
+.home-theme-noir .hr-nav,
+.home-theme-noir .hr-stats,
+.home-theme-noir .hr-card {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .hr-nav,
+.home-theme-wabi .hr-stats,
+.home-theme-wabi .hr-card {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .hr-back,
+.home-theme-noir .hr-nav-title,
+.home-theme-noir .hr-stat-num,
+.home-theme-noir .hr-note-text {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .hr-back,
+.home-theme-wabi .hr-nav-title,
+.home-theme-wabi .hr-stat-num,
+.home-theme-wabi .hr-note-text {
+  color: #19372F;
+}
+
+.home-theme-noir .hr-stat-label,
+.home-theme-noir .hr-card-time,
+.home-theme-noir .hr-note-label,
+.home-theme-noir .hr-empty-text {
+  color: #8F98A1;
+}
+
+.home-theme-wabi .hr-stat-label,
+.home-theme-wabi .hr-card-time,
+.home-theme-wabi .hr-note-label,
+.home-theme-wabi .hr-empty-text {
+  color: #819088;
+}
+
+.home-theme-noir .hr-card-note {
+  background: #141B22;
+}
+
+.home-theme-wabi .hr-card-note {
+  background: #F0F1E8;
+}
+
+.home-theme-noir .hr-han-row {
+  background: rgba(111, 198, 154, 0.1);
+}
+
+.home-theme-wabi .hr-han-row {
+  background: #E6EDE5;
+}
+
+/* ===== 自定义导航 ===== */
+.home-theme-noir .nav-bar {
+  background: #19212B;
+  border-color: #35404A;
+}
+
+.home-theme-wabi .nav-bar {
+  background: #FFFDF8;
+  border-color: #DFE3D9;
+}
+
+.home-theme-noir .nav-title,
+.home-theme-noir .nav-back-text {
+  color: #EEE9DE;
+}
+
+.home-theme-wabi .nav-title,
+.home-theme-wabi .nav-back-text {
+  color: #19372F;
+}

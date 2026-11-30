@@ -1,0 +1,9 @@
+{
+  "name": "updateRoomRules",
+  "version": "1.0.0",
+  "description": "修改活跃房间规则（仅房主/管理员）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

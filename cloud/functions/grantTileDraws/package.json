@@ -1,0 +1,9 @@
+{
+  "name": "grantTileDraws",
+  "version": "1.0.0",
+  "description": "小游戏 — 管理员派发抽牌次数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

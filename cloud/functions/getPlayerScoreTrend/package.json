@@ -1,0 +1,8 @@
+{
+  "name": "getPlayerScoreTrend",
+  "version": "1.0.0",
+  "description": "按昵称查询用户综点随时间变化的趋势数据",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

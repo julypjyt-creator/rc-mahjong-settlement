@@ -1,0 +1,9 @@
+{
+  "name": "confirmHanchan",
+  "version": "1.0.0",
+  "description": "结算半庄：校验总分+座位 → 排名 → 算分",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

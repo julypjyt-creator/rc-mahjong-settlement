@@ -1,0 +1,6 @@
+{
+  "name": "seedRoom",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

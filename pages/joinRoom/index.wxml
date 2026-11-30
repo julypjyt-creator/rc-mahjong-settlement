@@ -1,0 +1,55 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 页面头部 -->
+  <view class="header">
+    <text class="header-title">加入房间</text>
+    <text class="header-sub">输入房主提供的四位数房间码</text>
+  </view>
+
+  <!-- 四位数字显示格 -->
+  <view class="code-box {{shake ? 'shake' : ''}}">
+    <view
+      wx:for="{{digitCount}}"
+      wx:for-index="i"
+      wx:key="i"
+      class="digit {{roomCode.length > i ? 'filled' : ''}} {{roomCode.length === i ? 'active' : ''}}"
+    >
+      <text class="digit-text">{{roomCode[i] || ''}}</text>
+      <text wx:if="{{roomCode.length === i}}" class="cursor">|</text>
+    </view>
+  </view>
+
+  <!-- 状态提示 -->
+  <view class="status-hint">
+    <text wx:if="{{roomCode.length === 0}}">输入房间码以加入</text>
+    <text wx:elif="{{roomCode.length < 4}}">还差 {{4 - roomCode.length}} 位数字</text>
+    <text wx:else class="ready">房间码输入完成，点击下方按钮加入</text>
+  </view>
+
+  <!-- 隐藏输入框（唤起数字键盘） -->
+  <input
+    type="number"
+    value="{{roomCode}}"
+    maxlength="4"
+    bindinput="onCodeInput"
+    bindconfirm="onSubmit"
+    class="hidden-input"
+    focus="{{true}}"
+    hold-keyboard="{{true}}"
+  />
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button
+      class="btn btn-primary"
+      bindtap="onSubmit"
+      disabled="{{submitting || roomCode.length !== 4}}"
+      loading="{{submitting}}"
+    >
+      加入房间
+    </button>
+
+    <view class="reset-row" wx:if="{{roomCode.length > 0}}">
+      <text class="reset-link" bindtap="clearCode">重新输入</text>
+    </view>
+  </view>
+</view>

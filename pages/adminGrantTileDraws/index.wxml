@@ -1,0 +1,209 @@
+<!-- 管理员派发抽牌次数 -->
+<view class="page-container">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">＜ 返回</view>
+    <text class="nav-title">🎮 派发抽牌次数</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 非管理员 -->
+  <view wx:if="{{!isAdmin}}" class="locked">
+    <text class="locked-icon">🔒</text>
+    <text class="locked-text">仅管理员可访问此页面</text>
+  </view>
+
+  <!-- 管理员表单 -->
+  <view wx:else class="form-area">
+    <!-- 步骤1：选择用户（多选） -->
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">① 选择派发对象</text>
+        <text class="multi-hint">支持多选（{{selectedCount}}）</text>
+      </view>
+
+      <!-- 搜索 -->
+      <view class="search-box">
+        <view class="search-input-wrap">
+          <text class="search-icon">🔍</text>
+          <input class="search-input" placeholder="输入昵称搜索，选中后可继续搜下一个"
+                 value="{{searchKeyword}}" bindinput="onSearchInput" />
+          <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="onClearSearch">✕</view>
+        </view>
+      </view>
+
+      <!-- 搜索结果 -->
+      <view wx:if="{{showSearchResults}}" class="search-results">
+        <view wx:if="{{searchLoading}}" class="search-loading">搜索中…</view>
+        <view wx:elif="{{searchResults.length === 0}}" class="search-empty">无匹配结果</view>
+        <scroll-view wx:else scroll-y class="search-scroll">
+          <view wx:for="{{searchResults}}" wx:key="userId" class="user-item"
+                data-index="{{index}}" bindtap="onSelectSearchedUser">
+            <view class="radio {{selectedMap[item.userId] ? 'checked' : ''}}"></view>
+            <image wx:if="{{item.avatarUrl}}" class="user-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="user-avatar-placeholder">{{item.nickname[0]}}</view>
+            <text class="user-name">{{item.nickname}}</text>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 或从排名选择 -->
+      <view wx:if="{{!showSearchResults}}" class="divider">
+        <text class="divider-text">或从排名榜选择</text>
+      </view>
+
+      <view wx:if="{{!showSearchResults}}">
+        <view wx:if="{{rankingLoading}}" class="loading-text">加载中…</view>
+        <block wx:else>
+          <view class="ranking-toolbar">
+            <text class="ranking-count">共 {{rankingList.length}} 人</text>
+            <text class="select-all-btn" bindtap="onToggleSelectAll">全选</text>
+          </view>
+          <scroll-view scroll-y class="ranking-scroll">
+            <view wx:for="{{rankingList}}" wx:key="userId" class="user-item {{selectedMap[item.userId] ? 'item-selected' : ''}}"
+                  data-index="{{index}}" bindtap="onSelectUser">
+              <view class="radio {{selectedMap[item.userId] ? 'checked' : ''}}"></view>
+              <image wx:if="{{item.avatarUrl}}" class="user-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+              <view wx:else class="user-avatar-placeholder">{{item.nickname[0]}}</view>
+              <text class="user-name">{{item.nickname}}</text>
+              <text class="user-score">{{item.totalScore}}</text>
+            </view>
+          </scroll-view>
+        </block>
+      </view>
+
+      <!-- 已选用户列表（横向） -->
+      <view wx:if="{{selectedCount > 0}}" class="selected-bar">
+        <view class="selected-bar-header">
+          <text class="selected-bar-label">已选 {{selectedCount}} 人</text>
+          <text class="selected-bar-clear" bindtap="onClearAllSelected">清空</text>
+        </view>
+        <scroll-view scroll-x class="selected-scroll" enhanced show-scrollbar="{{false}}">
+          <view class="selected-chip" wx:for="{{selectedMap}}" wx:for-item="user" wx:key="userId"
+                data-uid="{{user.userId}}" bindtap="onRemoveSelected">
+            <view class="selected-chip-avatar-wrap">
+              <image wx:if="{{user.avatarUrl}}" class="selected-chip-avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+              <view wx:else class="selected-chip-avatar-placeholder">{{user.nickname[0]}}</view>
+              <view class="selected-chip-remove">✕</view>
+            </view>
+            <text class="selected-chip-name">{{user.nickname}}</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 步骤2：派发次数 -->
+    <view class="section">
+      <view class="section-title">② 派发次数</view>
+      <view class="input-wrap">
+        <input class="amount-input" type="number" placeholder="每人派发次数（正整数）"
+               value="{{grantAmount}}" bindinput="onAmountInput" />
+      </view>
+      <view class="input-wrap">
+        <input class="reason-input" placeholder="派发原因（可选）"
+               value="{{grantReason}}" bindinput="onReasonInput" />
+      </view>
+    </view>
+
+    <!-- 提交 -->
+    <button class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit" disabled="{{!canSubmit}}">
+      {{selectedCount > 0 ? '确认派发（' + selectedCount + '人）' : '确认派发'}}
+    </button>
+
+    <!-- 结果 -->
+    <view wx:if="{{submitResult}}" class="result {{submitResult.ok ? 'success' : 'fail'}}">
+      <text>{{submitResult.message}}</text>
+    </view>
+
+    <!-- ═══════════ 全员配额管理 ═══════════ -->
+    <view class="quota-section">
+      <view class="quota-header" bindtap="onToggleQuotaSection">
+        <text class="quota-header-title">📋 全员配额管理</text>
+        <text class="quota-toggle">{{showQuotaSection ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+
+      <view wx:if="{{showQuotaSection}}" class="quota-body">
+        <!-- 搜索 + 一键清零 -->
+        <view class="quota-toolbar">
+          <view class="quota-search-wrap">
+            <text class="search-icon">🔍</text>
+            <input class="quota-search-input" placeholder="搜索昵称"
+                   value="{{quotaSearchKey}}" bindinput="onQuotaSearchInput" />
+          </view>
+          <view class="quota-reset-all-btn" bindtap="onResetAllQuota">一键清零</view>
+        </view>
+
+        <!-- 列表 -->
+        <view wx:if="{{quotaLoading}}" class="loading-text">加载中…</view>
+        <view wx:elif="{{filteredQuotaList.length === 0}}" class="search-empty">暂无配额记录</view>
+        <scroll-view wx:else scroll-y class="quota-scroll">
+          <view class="quota-item" wx:for="{{filteredQuotaList}}" wx:key="userId">
+            <image wx:if="{{item.avatarUrl}}" class="user-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="user-avatar-placeholder">{{item.nickname[0]}}</view>
+            <view class="quota-info">
+              <text class="quota-name">{{item.nickname}}</text>
+              <text class="quota-stats">剩余 {{item.remaining}} · 累计 {{item.totalGranted}}</text>
+            </view>
+            <view class="quota-reset-btn {{item.remaining === 0 ? 'disabled' : ''}}"
+                  data-uid="{{item.userId}}" data-nickname="{{item.nickname}}"
+                  bindtap="onResetUserQuota">重置</view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 派发记录 ═══════════ -->
+    <view class="quota-section">
+      <view class="quota-header" bindtap="onToggleHistorySection">
+        <text class="quota-header-title">📜 派发记录</text>
+        <text class="quota-toggle">{{showHistorySection ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+
+      <view wx:if="{{showHistorySection}}" class="quota-body">
+        <!-- 汇总 -->
+        <view wx:if="{{!historyLoading && historyList.length > 0}}" class="history-summary">
+          <view class="history-stat">
+            <text class="history-stat-num">{{historyTotal}}</text>
+            <text class="history-stat-label">总派发</text>
+          </view>
+          <view class="history-stat">
+            <text class="history-stat-num">{{historyTotalAmount}}</text>
+            <text class="history-stat-label">总次数</text>
+          </view>
+          <view class="history-stat">
+            <text class="history-stat-num">{{historyUniqueUsers}}</text>
+            <text class="history-stat-label">涉及玩家</text>
+          </view>
+        </view>
+
+        <!-- 搜索 -->
+        <view class="quota-toolbar" wx:if="{{!historyLoading && historyList.length > 0}}">
+          <view class="quota-search-wrap">
+            <text class="search-icon">🔍</text>
+            <input class="quota-search-input" placeholder="搜索昵称或备注"
+                   value="{{historySearchKey}}" bindinput="onHistorySearchInput" />
+          </view>
+          <view class="history-refresh-btn" bindtap="_loadHistory">刷新</view>
+        </view>
+
+        <!-- 列表 -->
+        <view wx:if="{{historyLoading}}" class="loading-text">加载中…</view>
+        <view wx:elif="{{filteredHistoryList.length === 0}}" class="search-empty">暂无派发记录</view>
+        <scroll-view wx:else scroll-y class="quota-scroll">
+          <view class="history-item" wx:for="{{filteredHistoryList}}" wx:key="index">
+            <view class="history-item-main">
+              <view class="history-item-row1">
+                <text class="history-item-name">{{item.nickname}}</text>
+                <text class="history-item-amount">+{{item.amount}}</text>
+              </view>
+              <view class="history-item-row2">
+                <text class="history-item-time">{{item.grantedAtStr}}</text>
+                <text class="history-item-reason" wx:if="{{item.reason}}">{{item.reason}}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

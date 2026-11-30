@@ -1,0 +1,9 @@
+{
+  "name": "addGalleryImage",
+  "version": "1.0.0",
+  "description": "上传集锦图片到房间",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

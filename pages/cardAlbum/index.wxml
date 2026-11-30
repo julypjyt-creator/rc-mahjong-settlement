@@ -1,0 +1,159 @@
+<view class="page">
+
+  <!-- ==================== 锁屏 ==================== -->
+  <view class="lock" wx:if="{{!booting && !unlocked}}">
+    <view class="lock-brand">TABLE LEGENDS</view>
+    <view class="lock-brand-cn">卡 牌 收 集</view>
+
+    <view class="seal">🔐</view>
+
+    <text class="lock-h1">卡册已上锁</text>
+    <text class="lock-h2">请输入四位密码开启</text>
+
+    <view class="dots {{shake ? 'dots-err' : ''}}">
+      <view class="dot {{pwdLen > index ? 'dot-on' : ''}}" wx:for="{{dots}}" wx:key="*this"></view>
+    </view>
+
+    <view class="lock-msg">{{lockErr}}</view>
+    <view class="lock-tip">密码可向群主索取 · 卡册仅限内部传阅</view>
+
+    <view class="keypad">
+      <view
+        class="key {{item === '' ? 'key-empty' : ''}} {{item === 'del' ? 'key-fn' : ''}}"
+        wx:for="{{keys}}"
+        wx:key="*this"
+        data-k="{{item}}"
+        bindtap="onKey"
+      >
+        <text wx:if="{{item !== 'del'}}">{{item}}</text>
+        <text wx:else>⌫</text>
+      </view>
+    </view>
+
+    <view class="lock-foot">密码由组织者保管</view>
+  </view>
+
+  <!-- ==================== 卡册 ==================== -->
+  <view class="album" wx:if="{{unlocked}}">
+
+    <view class="alb-hero">
+      <view class="alb-bignum">
+        <text class="alb-big">{{totalOwned}}</text>
+        <text class="alb-sub">/ {{totalTypes}} 已收录</text>
+        <text class="alb-pct">{{percent}}%</text>
+      </view>
+      <view class="alb-bar">
+        <view class="alb-bar-fill" style="width: {{percent}}%"></view>
+      </view>
+      <view class="alb-split">
+        <text class="alb-split-item" wx:for="{{rarityStat}}" wx:key="rarity">
+          {{item.rarity}} {{item.owned}}/{{item.total}}
+        </text>
+        <text class="alb-vol" bindtap="onVolTap">{{volume}}</text>
+      </view>
+    </view>
+
+    <view class="chips">
+      <view
+        class="chip {{filter === item.key ? 'chip-on' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onFilter"
+      >{{item.label}}</view>
+      <view class="chip chip-toggle" bindtap="onToggleCols">{{cols === 3 ? '⊟ 两列' : '⊞ 三列'}}</view>
+    </view>
+
+    <view class="grid {{cols === 3 ? 'grid-c3' : ''}}">
+      <view
+        class="ci"
+        wx:for="{{showCards}}"
+        wx:key="no"
+        data-no="{{item.no}}"
+        bindtap="onOpenCard"
+      >
+        <view class="ci-box {{item.owned ? 'ci-owned' : 'ci-locked'}}">
+          <image wx:if="{{item.owned}}" class="ci-img" src="{{item.art}}" mode="aspectFill" lazy-load />
+          <view wx:else class="ci-ph">
+            <text class="ci-q">?</text>
+            <view class="ci-ln"></view>
+            <text class="ci-no">No.{{item.no}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="alb-foot">TABLE LEGENDS · {{volume}} · 共 {{totalTypes}} 张</view>
+  </view>
+
+  <!-- ==================== 加载 ==================== -->
+  <view class="loading" wx:if="{{booting || loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- ==================== 卡牌详情 ==================== -->
+  <view class="detail" wx:if="{{detail}}">
+    <view class="dt-mask" bindtap="onCloseDetail"></view>
+    <view class="dt-panel">
+      <view class="dt-card">
+        <image class="dt-img" src="{{detail.art}}" mode="aspectFill" />
+        <view class="dt-glare"></view>
+      </view>
+
+      <view class="dt-info">
+        <view class="dt-row">
+          <text class="dt-rar {{detail.rarity === 'SR' ? 'dt-rar-sr' : ''}}">{{detail.rarity}}</text>
+          <text class="dt-no">No.{{detail.no}}</text>
+        </view>
+        <text class="dt-name">{{detail.title}}</text>
+        <text class="dt-sub">{{detail.sub}}</text>
+        <view class="dt-line"></view>
+        <text class="dt-story">{{detail.story}}</text>
+        <view class="dt-meta">
+          <view class="dt-meta-item">
+            <text class="dt-meta-label">收录日期</text>
+            <text class="dt-meta-value">{{detail.dateStr}}</text>
+          </view>
+          <view class="dt-meta-item">
+            <text class="dt-meta-label">获取途径</text>
+            <text class="dt-meta-value">{{detail.obtainHint || '—'}}</text>
+          </view>
+          <view class="dt-meta-item">
+            <text class="dt-meta-label">图鉴</text>
+            <text class="dt-meta-value">{{detail.indexStr}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dt-btns">
+        <view class="dt-btn dt-btn-ghost" bindtap="onCloseDetail">关闭</view>
+        <button class="dt-btn dt-btn-primary" open-type="share">分享卡面</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 管理员派发（连点 VOL 三次） ==================== -->
+  <view class="admin" wx:if="{{adminOpen}}">
+    <view class="dt-mask" bindtap="onAdminClose"></view>
+    <view class="admin-panel">
+      <text class="admin-title">发放卡牌（管理员）</text>
+      <text class="admin-desc">输入 3 位卡号，发给自己。可填 001 ~ 036</text>
+      <input
+        class="admin-input"
+        type="number"
+        maxlength="3"
+        placeholder="如 008"
+        placeholder-class="admin-ph"
+        value="{{adminNo}}"
+        bindinput="onAdminInput"
+      />
+      <view class="admin-btns">
+        <view class="dt-btn dt-btn-ghost" bindtap="onAdminClose">取消</view>
+        <view class="dt-btn dt-btn-primary {{granting ? 'dt-btn-disabled' : ''}}" bindtap="onAdminGrant">
+          {{granting ? '发放中…' : '发放'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "auditDailyScoreDraws",
+  "version": "1.0.0",
+  "description": "每日 2:00 审查前一日单日综点，每满 100 分派发 1 次小游戏抽奖次数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

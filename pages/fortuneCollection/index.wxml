@@ -1,0 +1,148 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading}}">
+    <!-- ===== 总收集进度 ===== -->
+    <view class="overall-card">
+      <view class="overall-header">
+        <text class="overall-title">签运图鉴</text>
+        <text class="overall-draws">累计抽签 {{totalDraws}} 次</text>
+      </view>
+      <view class="overall-progress-wrap">
+        <view class="overall-progress-bar">
+          <view class="overall-progress-fill" style="width: {{overallPercent}}%"></view>
+        </view>
+        <text class="overall-progress-text">{{totalCollected}} / {{totalTypes}}</text>
+      </view>
+      <text class="overall-percent">收集度 {{overallPercent}}%</text>
+      <text class="overall-breakdown">签 {{fortuneCollected}}/{{fortuneTypes}}<text wx:if="{{quotes && quotes.totalTypes > 0}}"> · 名言名场景 {{quotes.collectedTypes}}/{{quotes.totalTypes}}</text></text>
+    </view>
+
+    <!-- ===== 本月奖励签（扁平行，单行展示） ===== -->
+    <view class="reward-card" wx:if="{{monthReward}}">
+      <view class="reward-row">
+        <text class="reward-eyebrow">{{monthReward.month}}月奖励签</text>
+        <text class="reward-level-emoji">{{monthReward.emoji}}</text>
+        <text class="reward-level-text">{{monthReward.level}}</text>
+        <text class="reward-fortune-title">{{monthReward.title}}</text>
+      </view>
+    </view>
+
+    <!-- ===== 按等级展示 ===== -->
+    <view
+      wx:for="{{levels}}"
+      wx:key="level"
+      class="level-section"
+    >
+      <!-- 等级头部（可点击展开/收起） -->
+      <view class="level-header" bindtap="onToggleLevel" data-level="{{item.level}}">
+        <view class="level-badge" style="background: {{item.color}}">
+          <text class="level-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">{{item.level}}</text>
+          <text class="level-count">{{item.collectedTypes}} / {{item.totalTypes}} 种</text>
+        </view>
+        <view class="level-progress-mini">
+          <view class="level-progress-bar-mini">
+            <view class="level-progress-fill-mini" style="width: {{item.totalTypes > 0 ? (item.collectedTypes / item.totalTypes * 100) : 0}}%"></view>
+          </view>
+        </view>
+        <text class="level-arrow">{{expandedLevels[item.level] ? '▼' : '▶'}}</text>
+      </view>
+
+      <!-- 签列表 -->
+      <view wx:if="{{expandedLevels[item.level]}}" class="fortune-list">
+        <view
+          wx:for="{{item.fortunes}}"
+          wx:for-item="fortune"
+          wx:key="title"
+          class="fortune-item {{fortune.collected ? '' : 'uncollected'}}"
+        >
+          <view class="fortune-item-left">
+            <text class="fortune-item-title">{{fortune.title}}</text>
+            <text class="fortune-item-verse" wx:if="{{fortune.collected}}">{{fortune.verse}}</text>
+          </view>
+          <view class="fortune-item-right">
+            <text wx:if="{{fortune.collected}}" class="fortune-item-count">×{{fortune.drawCount}}</text>
+            <text wx:else class="fortune-item-lock">🔒</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 隐藏款（可折叠，与等级行一致；无隐藏款时整块不渲染） ===== -->
+    <view class="level-section hidden-section" wx:if="{{hidden && hidden.length > 0}}">
+      <view class="level-header hidden-header" bindtap="onToggleHidden">
+        <view class="level-badge hidden-badge">
+          <text class="level-emoji">🎁</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">隐藏款</text>
+          <text class="level-count">{{hiddenCollected}} / {{hidden.length}} 种</text>
+        </view>
+        <text class="level-arrow">{{expandedHidden ? '▼' : '▶'}}</text>
+      </view>
+      <view wx:if="{{expandedHidden}}" class="fortune-list">
+        <view
+          wx:for="{{hidden}}"
+          wx:key="title"
+          class="fortune-item {{item.collected ? 'hidden-collected' : 'uncollected'}}"
+        >
+          <view class="fortune-item-left">
+            <text class="fortune-item-title">{{item.collected ? item.title : '???'}}</text>
+            <text class="fortune-item-verse" wx:if="{{item.collected}}">{{item.verse}}</text>
+            <text class="fortune-item-verse" wx:else>未解锁的隐藏签</text>
+          </view>
+          <view class="fortune-item-right">
+            <text wx:if="{{item.collected}}" class="fortune-item-count">×{{item.drawCount}}</text>
+            <text wx:else class="fortune-item-lock">🔒</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 名人名言名场景 ===== -->
+    <view class="level-section quote-section" wx:if="{{quotes && quotes.totalTypes > 0}}">
+      <view class="level-header quote-header" bindtap="onToggleQuotes">
+        <view class="level-badge quote-section-badge">
+          <text class="level-emoji">📜</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">名人名言名场景</text>
+          <text class="level-count">{{quotes.collectedTypes}} / {{quotes.totalTypes}} 条</text>
+        </view>
+        <view class="level-progress-mini">
+          <view class="level-progress-bar-mini">
+            <view class="level-progress-fill-mini quote-progress-fill" style="width: {{quotes.totalTypes > 0 ? (quotes.collectedTypes / quotes.totalTypes * 100) : 0}}%"></view>
+          </view>
+        </view>
+        <text class="level-arrow">{{quotesExpanded ? '▼' : '▶'}}</text>
+      </view>
+
+      <view wx:if="{{quotesExpanded}}" class="fortune-list">
+        <view
+          wx:for="{{quotes.list}}"
+          wx:for-item="quote"
+          wx:key="text"
+          class="fortune-item quote-item {{quote.collected ? 'quote-collected' : 'uncollected'}}"
+        >
+          <view class="fortune-item-left">
+            <text wx:if="{{quote.collected}}" class="fortune-item-title quote-item-text">{{quote.text}}</text>
+            <text wx:else class="fortune-item-title">？？？</text>
+            <text wx:if="{{quote.collected}}" class="fortune-item-verse quote-item-author">—— {{quote.author}}</text>
+            <text wx:else class="fortune-item-verse">未抽到的名言</text>
+          </view>
+          <view class="fortune-item-right">
+            <text wx:if="{{quote.collected}}" class="fortune-item-count">×{{quote.drawCount}}</text>
+            <text wx:else class="fortune-item-lock">🔒</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

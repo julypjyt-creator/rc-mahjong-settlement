@@ -1,0 +1,9 @@
+{
+  "name": "getRecentAchievements",
+  "version": "1.0.0",
+  "description": "批量查询多个用户最近获得的 N 个成就（用于战绩/排名页 logo 旁展示）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

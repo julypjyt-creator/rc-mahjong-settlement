@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+dist/
+
+# 云开发 / 腾讯云凭据 —— 泄露等于把数据库交出去
+config/env.js
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 本机私有配置
+project.private.config.json
+.DS_Store
+*.log
+
+# 装配产物
+.disabled/
+.modules-state.json
+modules.answers.json
+DEPLOY.md
+
+# 历史快照与调试残留（不放仓库，也不要只加这里 —— 整目录删掉）
+_backup/
+_trash/
+backup/
+dumps/
+
+# 调试与修数工具：无权限守卫，永不发布
+dev/functions/

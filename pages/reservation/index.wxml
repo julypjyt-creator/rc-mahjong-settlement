@@ -1,0 +1,142 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 新建按钮 -->
+  <view class="create-btn" bindtap="onNavigateCreate">
+    <text class="create-btn-plus">＋</text>
+    <text>新建预约</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="state-box">
+    <view class="loading-spinner"></view>
+    <text class="state-text">加载中...</text>
+  </view>
+
+  <!-- 空状态：纯文字，不放图标/emoji -->
+  <view wx:elif="{{list.length === 0}}" class="state-box empty-box">
+    <text class="state-text">{{onlyMine ? '暂无与你相关的预约' : '暂无进行中的预约'}}</text>
+    <text class="state-sub">{{onlyMine ? '你发起或加入的牌局会显示在这里' : '发起一个牌局预约，凑人开桌'}}</text>
+  </view>
+
+  <!-- 预约列表 -->
+  <block wx:else>
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="rsv-card {{highlightId === item.id ? 'highlight' : ''}}"
+      bindtap="onShowDetail"
+      data-index="{{index}}"
+    >
+      <view class="rsv-top">
+        <text class="rsv-when">{{item.dateLabel}}</text>
+        <view class="rsv-top-right">
+          <button class="rsv-share-mini" open-type="share" data-index="{{index}}">分享给好友</button>
+          <text wx:if="{{item.tagLabel}}" class="rsv-tag {{item.isToday ? 'tag-today' : ''}}">{{item.tagLabel}}</text>
+        </view>
+      </view>
+
+      <view class="rsv-creator">
+        <image wx:if="{{item.creator.avatarUrl}}" class="rsv-creator-avatar" src="{{item.creator.avatarUrl}}" mode="aspectFill" binderror="onAvatarError" data-r="{{index}}" data-kind="creator" />
+        <view wx:else class="rsv-creator-avatar rsv-creator-placeholder">{{item.creatorInitial}}</view>
+        <text class="rsv-creator-name">发起人：{{item.creator.nickname}}</text>
+      </view>
+
+      <view class="rsv-members">
+        <view class="rsv-avatars">
+          <view
+            wx:for="{{item.joinedUsers}}"
+            wx:for-item="u"
+            wx:for-index="ui"
+            wx:key="id"
+            class="rsv-av"
+          >
+            <image wx:if="{{u.avatarUrl}}" src="{{u.avatarUrl}}" mode="aspectFill" binderror="onAvatarError" data-r="{{index}}" data-u="{{ui}}" data-kind="member" />
+            <text wx:else>{{u.initial}}</text>
+          </view>
+        </view>
+        <text class="rsv-count">已约 {{item.joinedCount}} 人 · 点击查看名单</text>
+      </view>
+
+      <view wx:if="{{item.note}}" class="rsv-note">备注：{{item.note}}</view>
+
+      <view class="rsv-actions">
+        <view
+          wx:if="{{item.joined}}"
+          class="rsv-btn btn-joined"
+          catchtap="onToggleJoin"
+          data-id="{{item.id}}"
+          data-mine="{{item.mine}}"
+        >{{item.mine ? '已加入 ✓' : '已加入 ✓（点击退出）'}}</view>
+        <view
+          wx:else
+          class="rsv-btn btn-join"
+          catchtap="onToggleJoin"
+          data-id="{{item.id}}"
+        >加入预约</view>
+
+        <!-- 编辑：所有已加入的成员都可改（含发起人） -->
+        <view
+          wx:if="{{item.joined}}"
+          class="rsv-btn btn-edit"
+          catchtap="onEdit"
+          data-id="{{item.id}}"
+        >编辑</view>
+
+        <!-- 取消整场预约：仅发起人 -->
+        <view
+          wx:if="{{item.mine}}"
+          class="rsv-btn btn-cancel"
+          catchtap="onCancel"
+          data-id="{{item.id}}"
+        >取消</view>
+      </view>
+    </view>
+
+    <text class="list-foot">{{onlyMine ? '我发起或已加入的预约 · 过期自动隐藏' : '任何人可见可加入 · 过期预约自动隐藏'}}</text>
+  </block>
+</view>
+
+<!-- ===== 参与人员弹窗 ===== -->
+<view wx:if="{{detailVisible}}" class="dt-overlay home-theme-{{homeTheme}}" bindtap="onCloseDetail">
+  <view class="dt-sheet" catchtap="noop">
+    <view class="dt-head">
+      <text class="dt-when">{{detailItem.dateLabel}}</text>
+      <text class="dt-close" catchtap="onCloseDetail">✕</text>
+    </view>
+    <view class="dt-meta">
+      <text>发起人：{{detailItem.creator.nickname}}</text>
+      <text wx:if="{{detailItem.note}}" class="dt-note">备注：{{detailItem.note}}</text>
+    </view>
+
+    <view class="dt-sec-title">
+      <text>参与人员</text>
+      <text class="dt-count">{{detailItem.joinedCount}} 人</text>
+    </view>
+
+    <scroll-view scroll-y class="dt-list">
+      <view
+        wx:for="{{detailItem.joinedUsers}}"
+        wx:for-item="u"
+        wx:for-index="ui"
+        wx:key="id"
+        class="dt-row"
+      >
+        <image wx:if="{{u.avatarUrl}}" class="dt-av" src="{{u.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="dt-av dt-av-ph">{{u.initial}}</view>
+        <view class="dt-info">
+          <view class="dt-name-row">
+            <text class="dt-name">{{u.nickname}}</text>
+            <text wx:if="{{u.id === detailItem.creatorId}}" class="dt-badge dt-badge-owner">发起人</text>
+            <text wx:elif="{{u.id === detailItem.myUserId}}" class="dt-badge dt-badge-me">我</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{detailItem.joinedUsers.length === 0}}" class="dt-empty">暂无参与人员</view>
+    </scroll-view>
+
+    <!-- 海报功能暂停（2026-11）：恢复时解开注释即可，页面与云函数 qrcode 逻辑均保留
+    <view class="dt-foot">
+      <view class="dt-poster-btn" catchtap="onGoPoster">生成海报分享</view>
+    </view>
+    -->
+  </view>
+</view>

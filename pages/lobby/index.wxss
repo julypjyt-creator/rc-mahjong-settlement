@@ -1,0 +1,404 @@
+@import '../../app.wxss';
+
+/* ===== 容器 ===== */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+}
+
+/* ===== Loading ===== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e0e0e0;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ===== Empty ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 180rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-sub {
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  padding: 10rpx 10rpx 20rpx;
+}
+
+/* ===== Room Card ===== */
+.room-card {
+  margin-bottom: 24rpx;
+  padding: 28rpx 32rpx;
+  position: relative;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ===== Card Top ===== */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.card-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.room-code {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #81c784;
+  background: rgba(129, 199, 132, 0.15);
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.status-dot {
+  width: 10rpx;
+  height: 10rpx;
+  background: #81c784;
+  border-radius: 50%;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+/* 实况页规则模式标签 */
+.lobby-mode-tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #fff;
+  padding: 4rpx 18rpx;
+  border-radius: 16rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 8rpx;
+}
+
+.lobby-mode-tag.lobby-mode-default {
+  background: linear-gradient(135deg, #a8b2c0, #8e99a8);
+}
+
+.lobby-mode-tag.lobby-mode-m {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.lobby-mode-tag.lobby-mode-high {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.lobby-mode-tag.lobby-mode-c {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+/* ===== Score Grid ===== */
+.score-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.score-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 10rpx;
+  padding: 12rpx 4rpx;
+  min-width: 0;
+}
+
+.score-name {
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.score-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+  color: #1a1a1a;
+}
+
+.score-num.pos {
+  color: #e53935;
+}
+
+.score-num.neg {
+  color: #2e7d32;
+}
+
+/* 役满红点 */
+.yakuman-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #ff4d4f;
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+/* ===== Card Bottom ===== */
+.card-bottom {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meta-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.meta-date {
+  font-size: 22rpx;
+  color: #aaa;
+}
+
+/* ===== 首页风格联动：墨金竞技 ===== */
+.container.home-theme-noir {
+  color: #EEE9DE;
+  background: #111820;
+}
+
+.home-theme-noir .section-title,
+.home-theme-noir .loading-text,
+.home-theme-noir .meta-text,
+.home-theme-noir .meta-date,
+.home-theme-noir .empty-sub {
+  color: #8F98A1;
+}
+
+.home-theme-noir .loading-spinner {
+  border-color: #35404A;
+  border-top-color: #D8B878;
+}
+
+.home-theme-noir .empty-text {
+  color: #C3C9CF;
+}
+
+.home-theme-noir .room-card {
+  background: linear-gradient(145deg, #1D2630, #151D26);
+  border: 1rpx solid #35404A;
+  box-shadow: 0 12rpx 28rpx rgba(0, 0, 0, 0.18);
+}
+
+.home-theme-noir .room-code {
+  color: #EEE9DE;
+}
+
+.home-theme-noir .status-pill {
+  color: #D8B878;
+  background: rgba(216, 184, 120, 0.1);
+}
+
+.home-theme-noir .status-dot {
+  background: #D8B878;
+}
+
+.home-theme-noir .arrow {
+  color: #69747E;
+}
+
+.home-theme-noir .lobby-mode-tag.lobby-mode-default {
+  color: #D8B878;
+  background: #2B333C;
+}
+
+.home-theme-noir .lobby-mode-tag.lobby-mode-m {
+  color: #FF9A92;
+  background: #4A292C;
+}
+
+.home-theme-noir .lobby-mode-tag.lobby-mode-high {
+  color: #91C7E8;
+  background: #23384B;
+}
+
+.home-theme-noir .lobby-mode-tag.lobby-mode-c {
+  color: #8CC7A8;
+  background: #203C36;
+}
+
+.home-theme-noir .score-cell {
+  background: #202A34;
+}
+
+.home-theme-noir .score-name {
+  color: #9AA3AC;
+}
+
+.home-theme-noir .score-num {
+  color: #EEE9DE;
+}
+
+.home-theme-noir .score-num.pos {
+  color: #FF7B70;
+}
+
+.home-theme-noir .score-num.neg {
+  color: #6FC69A;
+}
+
+.home-theme-noir .card-bottom {
+  border-top-color: #35404A;
+}
+
+/* ===== 首页风格联动：竹白道场 ===== */
+.container.home-theme-wabi {
+  color: #19372F;
+  background: #F3F0E7;
+}
+
+.home-theme-wabi .section-title,
+.home-theme-wabi .loading-text,
+.home-theme-wabi .meta-text,
+.home-theme-wabi .meta-date,
+.home-theme-wabi .empty-sub {
+  color: #819088;
+}
+
+.home-theme-wabi .loading-spinner {
+  border-color: #DFE3D9;
+  border-top-color: #1F5546;
+}
+
+.home-theme-wabi .empty-text {
+  color: #50665C;
+}
+
+.home-theme-wabi .room-card {
+  background: #FFFDF8;
+  border: 1rpx solid #DFE3D9;
+  box-shadow: 0 8rpx 24rpx rgba(31, 85, 70, 0.06);
+}
+
+.home-theme-wabi .room-code {
+  color: #19372F;
+}
+
+.home-theme-wabi .status-pill {
+  color: #1F5546;
+  background: #E6EDE5;
+}
+
+.home-theme-wabi .status-dot {
+  background: #1F5546;
+}
+
+.home-theme-wabi .arrow {
+  color: #A3ADA5;
+}
+
+.home-theme-wabi .lobby-mode-tag.lobby-mode-default {
+  color: #59665F;
+  background: #E9E7DE;
+}
+
+.home-theme-wabi .lobby-mode-tag.lobby-mode-m {
+  color: #B44D3C;
+  background: #F7E5DF;
+}
+
+.home-theme-wabi .lobby-mode-tag.lobby-mode-high {
+  color: #35677C;
+  background: #E4ECEF;
+}
+
+.home-theme-wabi .lobby-mode-tag.lobby-mode-c {
+  color: #1F5546;
+  background: #DFEAE1;
+}
+
+.home-theme-wabi .score-cell {
+  background: #F0F1E8;
+}
+
+.home-theme-wabi .score-name {
+  color: #66766D;
+}
+
+.home-theme-wabi .score-num {
+  color: #19372F;
+}
+
+.home-theme-wabi .score-num.pos {
+  color: #D65C43;
+}
+
+.home-theme-wabi .score-num.neg {
+  color: #1F5546;
+}
+
+.home-theme-wabi .card-bottom {
+  border-top-color: #DFE3D9;
+}

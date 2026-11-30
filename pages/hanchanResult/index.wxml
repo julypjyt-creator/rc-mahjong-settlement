@@ -1,0 +1,64 @@
+<view class="container home-theme-{{homeTheme}}">
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载结算数据...</text>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <text class="hero-title">半庄结算</text>
+      <text wx:if="{{confirmedAt}}" class="hero-time">{{confirmedAt}}</text>
+    </view>
+
+    <!-- 排名表格 -->
+    <view class="card rank-card">
+      <view wx:for="{{scores}}" wx:key="userId" class="rank-row rank-{{item.rank}}">
+        <view class="rank-badge">{{item.rank}}</view>
+        <view class="rank-seat">{{SEAT_LABELS[item.seat]}}</view>
+        <text class="rank-point">{{item.finalPoint}}</text>
+        <text class="rank-raw">pts</text>
+        <view class="rank-score {{item.calculatedScore > 0 ? 'pos' : item.calculatedScore < 0 ? 'neg' : ''}}">
+          {{item.calculatedScore >= 0 ? '+' : ''}}{{item.calculatedScore}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 算分明细 -->
+    <view class="card detail-card">
+      <text class="card-title">算分明细</text>
+      <view class="formula-box">
+        <text class="formula-text">得分 = 顺位分 + (点数 − {{basePoint}}) ÷ 1000 × {{multiplier}}</text>
+      </view>
+
+      <view wx:for="{{scores}}" wx:key="userId" class="detail-row">
+        <view class="dr-header">
+          <text class="dr-label">{{SEAT_LABELS[item.seat]}} · 第{{item.rank}}位</text>
+          <text class="dr-score {{item.calculatedScore > 0 ? 'pos' : item.calculatedScore < 0 ? 'neg' : ''}}">
+            {{item.calculatedScore >= 0 ? '+' : ''}}{{item.calculatedScore}}
+          </text>
+        </view>
+        <view class="dr-breakdown">
+          <view class="dr-step">
+            <text class="ds-name">顺位分</text>
+            <text class="ds-val">{{item.rankPoint >= 0 ? '+' : ''}}{{item.rankPoint}}</text>
+          </view>
+          <text class="dr-op">+</text>
+          <view class="dr-step">
+            <text class="ds-name">点差</text>
+            <text class="ds-val">({{item.finalPoint}} − {{basePoint}}) ÷ 1000 = {{item.pointDiff >= 0 ? '+' : ''}}{{item.pointDiff}}</text>
+          </view>
+          <text class="dr-op">×</text>
+          <view class="dr-step">
+            <text class="ds-name">倍数</text>
+            <text class="ds-val">{{item.multiplier}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 返回房间 -->
+    <view class="back-section">
+      <button class="btn btn-primary" bindtap="onBackToRoom">返回房间</button>
+    </view>
+  </block>
+</view>

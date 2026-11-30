@@ -1,0 +1,225 @@
+/* ===== 新建预约 ===== */
+.container {
+  padding: 24rpx 24rpx 60rpx;
+  min-height: 100vh;
+  background: #f7f7f7;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.form-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 14rpx;
+}
+
+.form-label-no-b {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.form-count {
+  font-size: 24rpx;
+  color: #7D9468;
+  font-weight: 600;
+}
+
+.form-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rpx 0;
+}
+
+.form-val-text {
+  font-size: 30rpx;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.form-val-text.placeholder {
+  color: #c0c0c0;
+  font-weight: 400;
+}
+
+.form-arrow {
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+/* 时间行 */
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.time-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F2F5F0;
+  border: 1rpx solid #d8e2d4;
+  border-radius: 12rpx;
+  padding: 14rpx 20rpx;
+  min-width: 160rpx;
+}
+
+.time-sep {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.time-clear {
+  font-size: 24rpx;
+  color: #999;
+  padding: 10rpx;
+  margin-left: auto;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 10rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.search-clear {
+  color: #c0c0c0;
+  padding: 6rpx 10rpx;
+  font-size: 24rpx;
+}
+
+.roster-tip {
+  font-size: 22rpx;
+  color: #7D9468;
+  background: #F2F5F0;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  margin-bottom: 12rpx;
+}
+
+/* 名单 */
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  max-height: 480rpx;
+  overflow-y: auto;
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 32rpx;
+  padding: 8rpx 20rpx 8rpx 8rpx;
+  background: #fff;
+  transition: all 0.15s;
+}
+
+.roster-item.on {
+  background: #F2F5F0;
+  border-color: #A3B899;
+}
+
+.roster-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.roster-avatar-ph {
+  background: #e5e9e2;
+  color: #7D9468;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.roster-name {
+  font-size: 24rpx;
+  color: #333;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roster-item.on .roster-name {
+  color: #7D9468;
+  font-weight: 600;
+}
+
+.roster-check {
+  width: 32rpx;
+  color: #7D9468;
+  font-size: 26rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.roster-empty {
+  width: 100%;
+  text-align: center;
+  color: #c0c0c0;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}
+
+/* 备注 */
+.note-input {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+/* 提交 */
+.submit-btn {
+  margin-top: 16rpx;
+  background: linear-gradient(135deg, #A3B899, #7D9468);
+  color: #fff;
+  text-align: center;
+  border-radius: 16rpx;
+  padding: 26rpx 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(125, 148, 104, 0.3);
+}
+
+.submit-btn.disabled {
+  opacity: 0.45;
+}
+
+.submit-sub {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #c0c0c0;
+  margin-top: 16rpx;
+}

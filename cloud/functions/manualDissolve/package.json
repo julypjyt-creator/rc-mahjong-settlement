@@ -1,0 +1,9 @@
+{
+  "name": "manualDissolve",
+  "version": "1.0.0",
+  "description": "手动解散超时房间",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

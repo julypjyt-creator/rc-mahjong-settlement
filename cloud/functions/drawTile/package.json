@@ -1,0 +1,9 @@
+{
+  "name": "drawTile",
+  "version": "1.0.0",
+  "description": "小游戏 — 抽麻将牌",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

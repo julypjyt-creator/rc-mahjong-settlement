@@ -1,0 +1,36 @@
+<view class="kb-mask {{dark ? 'kb-dark' : ''}}" wx:if="{{show}}" bindtap="onMaskTap">
+  <view class="kb-panel" catchtap="noop">
+    <!-- 输入预览区 -->
+    <view class="kb-display">
+      <text class="kb-display-text {{value && value[0] === '-' ? 'neg' : ''}}">{{value || '0'}}</text>
+    </view>
+
+    <!-- 键盘区 -->
+    <view class="kb-keys">
+      <!-- 第一行：7 8 9 -->
+      <view class="kb-row">
+        <view class="kb-key" data-val="7" bindtap="onKeyTap">7</view>
+        <view class="kb-key" data-val="8" bindtap="onKeyTap">8</view>
+        <view class="kb-key" data-val="9" bindtap="onKeyTap">9</view>
+      </view>
+      <!-- 第二行：4 5 6 -->
+      <view class="kb-row">
+        <view class="kb-key" data-val="4" bindtap="onKeyTap">4</view>
+        <view class="kb-key" data-val="5" bindtap="onKeyTap">5</view>
+        <view class="kb-key" data-val="6" bindtap="onKeyTap">6</view>
+      </view>
+      <!-- 第三行：1 2 3 -->
+      <view class="kb-row">
+        <view class="kb-key" data-val="1" bindtap="onKeyTap">1</view>
+        <view class="kb-key" data-val="2" bindtap="onKeyTap">2</view>
+        <view class="kb-key" data-val="3" bindtap="onKeyTap">3</view>
+      </view>
+      <!-- 第四行：负号 0 删除 -->
+      <view class="kb-row">
+        <view class="kb-key kb-key--fn" data-val="SIGN" bindtap="onKeyTap">±</view>
+        <view class="kb-key kb-key--zero" data-val="0" bindtap="onKeyTap">0</view>
+        <view class="kb-key kb-key--fn kb-key--del" data-val="DEL" bindtap="onKeyTap">⌫</view>
+      </view>
+    </view>
+  </view>
+</view>

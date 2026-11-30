@@ -1,0 +1,168 @@
+<view class="page-container home-theme-{{homeTheme}}">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <text class="nav-back-icon">‹</text>
+      <text class="nav-back-text">返回</text>
+    </view>
+    <text class="nav-title">🏅 成就库</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view scroll-x class="type-tab-scroll" wx:if="{{typeTabs.length > 0}}">
+    <view class="type-tab-bar">
+      <view
+        wx:for="{{typeTabs}}"
+        wx:key="*this"
+        class="type-tab-item {{activeTypeTab === (item === '全部' ? 'all' : item) ? 'active' : ''}}"
+        bindtap="onSwitchTypeTab"
+        data-tab="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载成就库...</text>
+  </view>
+
+  <!-- 成就列表 -->
+  <scroll-view scroll-y class="achievement-scroll" wx:if="{{!loading}}">
+    <view
+      wx:for="{{allAchievements}}"
+      wx:key="_id"
+      wx:if="{{activeTypeTab === 'all' || item.type === activeTypeTab}}"
+      class="ach-lib-item {{item.isEarned ? 'earned' : 'locked'}}"
+      bindtap="onAchievementTap"
+      data-index="{{index}}"
+    >
+      <view class="ach-lib-left">
+        <view class="ach-lib-icon-wrap {{item.isEarned ? 'icon-earned' : 'icon-locked'}}">
+          <text class="ach-lib-icon">{{item.icon}}</text>
+        </view>
+        <view class="ach-lib-info">
+          <view class="ach-lib-title-row">
+            <text class="ach-lib-name">{{item.name}}</text>
+            <text wx:if="{{item.isEarned}}" class="ach-lib-status earned-badge">已解锁</text>
+            <text wx:else class="ach-lib-status locked-badge">未解锁</text>
+          </view>
+          <text class="ach-lib-desc">{{item.desc}}</text>
+          <view class="ach-lib-meta">
+            <text class="ach-lib-type">{{item.type}}</text>
+            <text class="ach-lib-difficulty ach-diff-{{item.difficultyLevel}}">{{item.difficulty}}</text>
+            <text wx:if="{{item.isEarned && item.count > 1}}" class="ach-lib-count">已获得 {{item.count}} 次</text>
+            <text wx:if="{{item.isEarned && item.count === 1 && item.isEarnedAtStr}}" class="ach-lib-date">{{item.isEarnedAtStr}}</text>
+            <!-- 连续顺位类成就：显示当前连续 / 历史最高 -->
+            <view wx:if="{{item.currentStreak > 0}}" class="ach-lib-streak-row">
+              <text wx:if="{{item.isEarned}}" class="ach-lib-streak">当前 {{item.currentStreak}} | 最高 {{item.maxStreak}}</text>
+              <text wx:else class="ach-lib-streak locked-streak">当前连续 {{item.currentStreak}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 筛选无结果提示 -->
+    <view wx:if="{{!loading && allAchievements.length > 0}}" class="lib-footer">
+      <text class="lib-footer-text">共 {{allAchievements.length}} 个成就</text>
+    </view>
+  </scroll-view>
+
+  <!-- 成就详情 Modal -->
+  <view wx:if="{{showAchievementDetail}}" class="ach-modal-overlay" bindtap="onCloseAchievementDetail">
+    <view class="ach-modal-card" catchtap="">
+      <view class="ach-modal-header">
+        <view class="ach-modal-icon-wrap {{selectedAchievement.isEarned ? 'icon-earned' : 'icon-locked'}}">
+          <text class="ach-modal-icon">{{selectedAchievement.icon}}</text>
+        </view>
+        <view class="ach-modal-title-wrap">
+          <text class="ach-modal-name">{{selectedAchievement.name}}</text>
+          <text wx:if="{{selectedAchievement.isEarned}}" class="ach-modal-badge earned-badge">已解锁</text>
+          <text wx:else class="ach-modal-badge locked-badge">未解锁</text>
+        </view>
+        <view class="ach-modal-close" bindtap="onCloseAchievementDetail">✕</view>
+      </view>
+      <view class="ach-modal-body">
+        <text class="ach-modal-desc">{{selectedAchievement.desc}}</text>
+        <view class="ach-modal-meta-row">
+          <text class="ach-modal-type">{{selectedAchievement.type}}</text>
+          <text class="ach-modal-difficulty ach-diff-{{selectedAchievement.difficultyLevel}}">{{selectedAchievement.difficulty}}</text>
+          <text wx:if="{{selectedAchievement.isEarned && selectedAchievement.count >= 1}}" class="ach-modal-count">已获得 {{selectedAchievement.count}} 次</text>
+        </view>
+        <view wx:if="{{selectedAchievement.currentStreak > 0 || selectedAchievement.maxStreak > 0}}" class="ach-modal-streak">
+          <text wx:if="{{selectedAchievement.isEarned && selectedAchievement.currentStreak > 0}}" class="ach-lib-streak">当前 {{selectedAchievement.currentStreak}} | 最高 {{selectedAchievement.maxStreak}}</text>
+          <text wx:elif="{{selectedAchievement.maxStreak > 0}}" class="ach-lib-streak locked-streak">历史最高 {{selectedAchievement.maxStreak}}</text>
+        </view>
+        <!-- 收集党成就：兑换按钮（未获得时显示） -->
+        <view wx:if="{{!selectedAchievement.isEarned && selectedAchievement.type === '收集党'}}" class="ach-modal-claim-section">
+          <view class="ach-modal-claim-btn" catchtap="onClaimCollectionAchievement">
+            <text>🔄 兑换此成就</text>
+          </view>
+        </view>
+
+        <!-- 管理员：授予/收回成就 + 查看获得者 -->
+        <view wx:if="{{isAdmin}}" class="ach-modal-admin-section">
+          <view class="ach-modal-grant-btn" bindtap="onGrantAchievement">
+            <text>🎖️ 授予此成就</text>
+          </view>
+          <view class="ach-modal-revoke-btn" bindtap="onRevokeAchievement">
+            <text>🚫 收回此成就</text>
+          </view>
+          <view class="ach-modal-earners-btn" bindtap="onViewAchievementEarners">
+            <text>👥 查看获得者</text>
+          </view>
+        </view>
+
+        <!-- 获得历史列表 -->
+        <view wx:if="{{selectedAchievement.isEarned && selectedAchievement.isEarnedHistory && selectedAchievement.isEarnedHistory.length > 0}}" class="ach-modal-history">
+          <text class="ach-modal-history-title">获得记录</text>
+          <view wx:for="{{selectedAchievement.isEarnedHistory}}" wx:key="index" class="ach-modal-history-item">
+            <text class="ach-modal-history-dot">●</text>
+            <text class="ach-modal-history-date">{{item.isEarnedAtStr}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员：获得者列表 Modal -->
+  <view wx:if="{{showEarnersModal}}" class="earners-modal-overlay" bindtap="onCloseEarnersModal">
+    <view class="earners-modal-card" catchtap="onEarnersModalCardTap">
+      <view class="earners-modal-header">
+        <text class="earners-modal-title">{{selectedAchievement.name}} — 获得者</text>
+        <view class="earners-modal-close" bindtap="onCloseEarnersModal">✕</view>
+      </view>
+      <view wx:if="{{earnersLoading}}" class="earners-modal-loading">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">查询中...</text>
+      </view>
+      <block wx:elif="{{earnersList.length === 0}}">
+        <view class="earners-modal-empty">
+          <text class="earners-empty-text">暂无获得者</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="earners-modal-summary">
+          <text>共 {{earnersList.length}} 人获得</text>
+        </view>
+        <scroll-view scroll-y class="earners-modal-list">
+          <view wx:for="{{earnersList}}" wx:key="userId" class="earners-item">
+            <text class="earners-item-rank">{{index + 1}}</text>
+            <image wx:if="{{item.avatarUrl}}" class="earners-item-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="earners-item-avatar-placeholder">{{item.nickname[0]}}</view>
+            <view class="earners-item-info">
+              <text class="earners-item-name">{{item.nickname}}</text>
+              <text class="earners-item-date">最近获得: {{item.isEarnedAtStr}}</text>
+            </view>
+            <view class="earners-item-count-wrap">
+              <text class="earners-item-count">{{item.count}}次</text>
+            </view>
+          </view>
+        </scroll-view>
+      </block>
+    </view>
+  </view>
+</view>

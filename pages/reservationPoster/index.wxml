@@ -1,0 +1,32 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="state-box">
+    <view class="loading-spinner"></view>
+    <text class="state-text">正在生成海报...</text>
+  </view>
+
+  <!-- 失败 -->
+  <view wx:elif="{{errMsg}}" class="state-box">
+    <text class="state-text">{{errMsg}}</text>
+    <view class="retry-btn" bindtap="onRetry">重试</view>
+  </view>
+
+  <!-- 海报 -->
+  <block wx:else>
+    <view class="poster-wrap" style="height: {{wrapH}}px;">
+      <canvas
+        canvas-id="poster-canvas"
+        class="poster-canvas"
+        style="width: {{canvasW}}px; height: {{canvasH}}px; transform: scale({{scale}});"
+      ></canvas>
+    </view>
+
+    <view class="tip-row">海报右下角是小程序码，对方微信扫码即可查看并加入这场预约</view>
+
+    <view class="btn-row">
+      <view class="btn-outline" bindtap="onPreview">预览大图</view>
+      <view class="btn-primary {{saving ? 'disabled' : ''}}" bindtap="onSave">保存到相册</view>
+    </view>
+    <text class="foot">保存后可直接发到 QQ 群、微信群或任意平台</text>
+  </block>
+</view>

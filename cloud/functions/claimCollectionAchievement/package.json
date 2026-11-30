@@ -1,0 +1,9 @@
+{
+  "name": "claimCollectionAchievement",
+  "version": "1.0.0",
+  "description": "收集党成就兑换 — 查询签运收集度并授予成就",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

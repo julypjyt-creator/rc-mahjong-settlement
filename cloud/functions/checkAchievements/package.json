@@ -1,0 +1,1 @@
+{"name": "checkAchievements", "version": "1.0.0", "description": "结算后自动判定并授予成就（连续顺位类）", "dependencies": {"wx-server-sdk": "latest"}}

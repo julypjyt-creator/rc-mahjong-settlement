@@ -1,0 +1,8 @@
+{
+  "name": "backfillDailyScores",
+  "version": "1.0.0",
+  "description": "回填 user_daily_scores 集合：每个用户每天的累积综点",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

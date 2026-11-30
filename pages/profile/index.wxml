@@ -1,0 +1,70 @@
+<view class="container home-theme-{{homeTheme}}">
+
+  <!-- 头像区：点击选择微信头像 -->
+  <view class="avatar-section">
+    <!-- open-type="chooseAvatar" 是微信官方授权选头像方式 -->
+    <button
+      class="avatar-btn"
+      open-type="chooseAvatar"
+      bindchooseavatar="onChooseAvatar"
+    >
+      <image
+        wx:if="{{tempAvatarPath || avatarUrl}}"
+        class="avatar"
+        src="{{tempAvatarPath || avatarUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-placeholder-text">{{nickname ? nickname.slice(0,2) : '?'}}</text>
+      </view>
+      <view class="avatar-badge">
+        <text class="avatar-badge-icon">📷</text>
+      </view>
+    </button>
+    <text class="avatar-hint">点击更换头像</text>
+  </view>
+
+  <!-- 头像框入口（暂时屏蔽，后续再开放） -->
+  <view class="frame-entry-card" bindtap="onGoAvatarFrames" hidden="{{true}}">
+    <text class="frame-entry-label">头像框</text>
+    <view class="frame-entry-right">
+      <avatar-frame
+        wx:if="{{avatarFrameId}}"
+        size="48"
+        avatarFrameId="{{avatarFrameId}}"
+      />
+      <text wx:else class="frame-entry-placeholder">无</text>
+      <text class="frame-entry-arrow">▸</text>
+    </view>
+  </view>
+
+  <!-- 昵称输入区 -->
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <!-- type="nickname" 可以调用微信昵称选择器 -->
+      <input
+        class="form-input"
+        type="nickname"
+        placeholder="输入昵称或点击选择微信昵称"
+        placeholder-class="form-placeholder"
+        value="{{nickname}}"
+        maxlength="20"
+        bindinput="onNicknameInput"
+      />
+    </view>
+    <text class="form-hint">你可以直接输入自定义昵称，或点击输入框选择微信昵称</text>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="footer">
+    <button
+      class="save-btn {{saving ? 'disabled' : ''}} {{changed ? 'active' : ''}}"
+      bindtap="onSave"
+      disabled="{{saving}}"
+    >
+      {{saving ? '保存中...' : '保存'}}
+    </button>
+  </view>
+
+</view>

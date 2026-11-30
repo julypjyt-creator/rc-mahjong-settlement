@@ -1,0 +1,9 @@
+{
+  "name": "reviewHandSubmission",
+  "version": "1.0.0",
+  "description": "小游戏 — 管理员审核和牌提交",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

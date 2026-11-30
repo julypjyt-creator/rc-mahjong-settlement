@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "选择头像框",
+  "usingComponents": {
+    "avatar-frame": "/components/avatar-frame/avatar-frame"
+  }
+}

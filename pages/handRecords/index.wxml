@@ -1,0 +1,60 @@
+<view class="hr-page home-theme-{{homeTheme}}">
+  <!-- 导航栏 -->
+  <view class="hr-nav">
+    <view class="hr-back" bindtap="onBack">‹ 返回</view>
+    <text class="hr-nav-title">和牌记录</text>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="hr-stats">
+    <view class="hr-stat-item">
+      <text class="hr-stat-num">{{totalCount}}</text>
+      <text class="hr-stat-label">总提交</text>
+    </view>
+    <view class="hr-stat-item">
+      <text class="hr-stat-num hr-pending">{{pendingCount}}</text>
+      <text class="hr-stat-label">待审核</text>
+    </view>
+    <view class="hr-stat-item">
+      <text class="hr-stat-num hr-approved">{{approvedCount}}</text>
+      <text class="hr-stat-label">已通过</text>
+    </view>
+    <view class="hr-stat-item">
+      <text class="hr-stat-num hr-rejected">{{rejectedCount}}</text>
+      <text class="hr-stat-label">已驳回</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="hr-list" wx:if="{{!loading && submissions.length > 0}}">
+    <view class="hr-card" wx:for="{{submissions}}" wx:key="_id">
+      <view class="hr-card-header">
+        <view class="hr-status-tag hr-status-{{item.status}}">
+          {{item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回')}}
+        </view>
+        <text class="hr-card-time">{{item.submittedAtStr}}</text>
+      </view>
+      <view class="hr-card-tiles">{{item.tilesStr}}</view>
+      <view class="hr-han-row" wx:if="{{item.status === 'approved' && item.hanNumber !== null && item.hanNumber !== undefined}}">
+        <text class="hr-han-label">番数：</text>
+        <text class="hr-han-value">{{item.hanNumber}} 番</text>
+      </view>
+      <view class="hr-card-note" wx:if="{{item.reviewNote}}">
+        <text class="hr-note-label">审核备注：</text>
+        <text class="hr-note-text">{{item.reviewNote}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="hr-empty" wx:if="{{!loading && submissions.length === 0}}">
+    <text class="hr-empty-icon">🀄</text>
+    <text class="hr-empty-text">还没有和牌记录</text>
+    <text class="hr-empty-hint">去小游戏选牌提交吧</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="hr-loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

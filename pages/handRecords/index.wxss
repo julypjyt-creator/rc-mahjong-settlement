@@ -1,0 +1,181 @@
+.hr-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+/* 导航栏 */
+.hr-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  height: 88rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.hr-back {
+  font-size: 32rpx;
+  color: #333;
+  padding: 8rpx 0;
+}
+
+.hr-nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 48rpx;
+}
+
+/* 统计概览 */
+.hr-stats {
+  display: flex;
+  background: #fff;
+  padding: 24rpx 0;
+  margin-bottom: 16rpx;
+}
+
+.hr-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.hr-stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.hr-stat-num.hr-pending { color: #e6a700; }
+.hr-stat-num.hr-approved { color: #52c41a; }
+.hr-stat-num.hr-rejected { color: #ff4d4f; }
+
+.hr-stat-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 记录列表 */
+.hr-list {
+  padding: 0 24rpx;
+}
+
+.hr-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.hr-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.hr-status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-weight: 600;
+}
+
+.hr-status-pending {
+  background: #fffbe6;
+  color: #e6a700;
+}
+
+.hr-status-approved {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.hr-status-rejected {
+  background: #fff2f0;
+  color: #ff4d4f;
+}
+
+.hr-card-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.hr-card-tiles {
+  font-size: 36rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.hr-han-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: #f6ffed;
+  border-radius: 8rpx;
+}
+
+.hr-han-label {
+  font-size: 26rpx;
+  color: #52c41a;
+}
+
+.hr-han-value {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #52c41a;
+}
+
+.hr-card-note {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: #f9f9f9;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.hr-note-label {
+  color: #999;
+}
+
+.hr-note-text {
+  color: #666;
+}
+
+/* 空状态 */
+.hr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  gap: 12rpx;
+}
+
+.hr-empty-icon {
+  font-size: 80rpx;
+}
+
+.hr-empty-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.hr-empty-hint {
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+/* 加载中 */
+.hr-loading {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

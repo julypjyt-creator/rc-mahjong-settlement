@@ -1,0 +1,9 @@
+{
+  "name": "calcTableFee",
+  "version": "1.0.0",
+  "description": "台费计算：按时间区间列房间 + 总台费分摊到人",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

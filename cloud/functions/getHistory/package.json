@@ -1,0 +1,8 @@
+{
+  "name": "getHistory",
+  "version": "1.0.0",
+  "description": "获取用户历史房间记录",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

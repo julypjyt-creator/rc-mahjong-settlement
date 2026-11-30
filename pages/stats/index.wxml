@@ -1,0 +1,784 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 全局成就气泡（点按 emoji 触发） -->
+  <view wx:if="{{achTip}}" class="ach-tip-mask" bindtap="hideAchTip">
+    <view class="ach-tip-card" catchtap="hideAchTip">
+      <text class="ach-tip-emoji">{{achTip.emoji}}</text>
+      <text class="ach-tip-name">{{achTip.name}}</text>
+      <text class="ach-tip-rule" wx:if="{{achTip.desc}}">{{achTip.desc}}</text>
+      <view class="ach-tip-meta">
+        <text class="ach-tip-count">已获得 ×{{achTip.count}}</text>
+        <text class="ach-tip-dot">·</text>
+        <text class="ach-tip-time">近期获得 {{achTip.recentEarnedAtStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载统计数据...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 顶层 Tab 切换（始终显示） -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'basic' ? 'active' : ''}}" bindtap="switchTab" data-tab="basic">基础数据</view>
+      <view class="tab-item {{activeTab === 'opponent' ? 'active' : ''}}" bindtap="switchTab" data-tab="opponent">对手数据</view>
+      <view class="tab-item {{activeTab === 'ranking' ? 'active' : ''}}" bindtap="switchTab" data-tab="ranking">排名</view>
+      <view class="tab-item {{activeTab === 'achievement' ? 'active' : ''}}" bindtap="switchTab" data-tab="achievement">成就</view>
+      <view class="tab-item {{activeTab === 'minigame' ? 'active' : ''}}" bindtap="switchTab" data-tab="minigame">小游戏</view>
+    </view>
+
+    <!-- 统一的日期筛选器（基础数据 / 对手数据 / 排名共用） -->
+    <view wx:if="{{activeTab !== 'minigame' && activeTab !== 'achievement'}}" class="filter-group">
+      <view class="filter-row filter-row-dates">
+        <picker mode="date" value="{{filterStartDate}}" bindchange="onFilterStartChange">
+          <view class="filter-item">
+            <text class="filter-icon">📅</text>
+            <text>{{filterStartDate || '开始日期'}}</text>
+          </view>
+        </picker>
+        <text class="filter-sep">～</text>
+        <picker mode="date" value="{{filterEndDate}}" bindchange="onFilterEndChange">
+          <view class="filter-item">
+            <text>{{filterEndDate || '结束日期'}}</text>
+          </view>
+        </picker>
+        <view wx:if="{{activeTab === 'ranking'}}" class="rank-date-preset-wrap">
+          <view class="rank-date-preset-trigger {{rankPresetActive ? 'is-active' : ''}}" bindtap="onToggleRankPreset">
+            <text>{{rankPresetActive || '快捷'}}</text>
+            <text class="rank-date-preset-arrow">{{rankPresetOpen ? '▴' : '▾'}}</text>
+          </view>
+          <view wx:if="{{rankPresetOpen}}" class="rank-date-preset-menu">
+            <view
+              wx:for="{{rankDatePresets}}"
+              wx:key="key"
+              class="rank-date-preset-option {{rankPresetActive === item.label ? 'is-active' : ''}}"
+              data-preset="{{item.key}}"
+              catchtap="onSelectRankPreset"
+            >{{item.label}}</view>
+          </view>
+        </view>
+        <view wx:if="{{filterStartDate || filterEndDate}}" class="filter-clear" bindtap="onClearFilter">清除</view>
+      </view>
+      <view class="filter-row" wx:if="{{filterStartDate || filterEndDate}}">
+        <picker mode="time" value="{{filterStartTime}}" bindchange="onFilterStartTimeChange">
+          <view class="filter-item">
+            <text class="filter-icon">🕐</text>
+            <text>{{filterStartTime}}</text>
+          </view>
+        </picker>
+        <text class="filter-sep">～</text>
+        <picker mode="time" value="{{filterEndTime}}" bindchange="onFilterEndTimeChange">
+          <view class="filter-item">
+            <text>{{filterEndTime}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- ========== 基础数据统计 ========== -->
+    <block wx:if="{{activeTab === 'basic'}}">
+      <block wx:if="{{!stats || stats.totalGames === 0}}">
+        <view class="empty-state">
+          <text class="empty-icon">📊</text>
+          <text class="empty-text">暂无对局数据</text>
+          <text class="empty-sub">加入房间参与半庄后，数据将展示于此</text>
+        </view>
+      </block>
+      <block wx:else>
+      <!-- 对局数 + 平均顺位 同行 -->
+      <view class="card grid-2">
+        <view class="grid-item">
+          <text class="grid-label">对局数</text>
+          <text class="grid-value grid-value-big">{{stats.totalGames}}</text>
+        </view>
+        <view class="grid-item">
+          <text class="grid-label">平均顺位</text>
+          <text class="grid-value grid-value-big">{{stats.avgRank}}</text>
+        </view>
+      </view>
+
+      <!-- 打点数据 -->
+      <view class="card grid-2">
+        <view class="grid-item">
+          <text class="grid-label">最高打点</text>
+          <text class="grid-value">{{stats.maxPoint}}</text>
+        </view>
+        <view class="grid-item">
+          <text class="grid-label">平均打点</text>
+          <text class="grid-value">{{stats.avgPoint}}</text>
+        </view>
+      </view>
+
+      <!-- 顺位分布 饼图 -->
+      <view class="card pie-card">
+        <text class="card-title">顺位分布</text>
+        <canvas type="2d" id="pieCanvas" class="pie-canvas"></canvas>
+      </view>
+
+      <!-- 大牌统计 -->
+      <view class="card yakuman-stat-card">
+        <text class="card-title">大牌统计</text>
+        <view class="yakuman-stat-row">
+          <view class="yakuman-stat-item">
+            <text class="yakuman-stat-label">役满</text>
+            <text class="yakuman-stat-value">{{stats.yakumanCount || 0}}次</text>
+          </view>
+          <view class="yakuman-stat-item">
+            <text class="yakuman-stat-label">三倍满</text>
+            <text class="yakuman-stat-value">{{stats.sanbaimanCount || 0}}次</text>
+          </view>
+          <view class="yakuman-stat-item">
+            <text class="yakuman-stat-label">倍满</text>
+            <text class="yakuman-stat-value">{{stats.baimanCount || 0}}次</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 查看玩家近20局顺位 -->
+      <view class="card rank-history-card" bindtap="onGoPlayerRankHistory">
+        <view class="rank-history-row">
+          <text class="rank-history-icon">🔍</text>
+          <text class="rank-history-text">查看玩家近20局顺位</text>
+          <text class="rank-history-arrow">›</text>
+        </view>
+      </view>
+      </block>
+    </block>
+
+    <!-- ========== 对手数据统计 ========== -->
+    <block wx:if="{{activeTab === 'opponent'}}">
+      <!-- 子 Tab：对手平顺 / 对手综点 / 我的福星 / 猪王 -->
+      <view class="sub-tab-bar">
+        <view class="sub-tab-item {{opponentTab === 'avgRank' ? 'active' : ''}}" bindtap="switchOpponentTab" data-sub="avgRank">对手平顺</view>
+        <view class="sub-tab-item {{opponentTab === 'totalScore' ? 'active' : ''}}" bindtap="switchOpponentTab" data-sub="totalScore">对手综点</view>
+        <view class="sub-tab-item {{opponentTab === 'myFortune' ? 'active' : ''}}" bindtap="switchOpponentTab" data-sub="myFortune">我的福星</view>
+        <view class="sub-tab-item {{opponentTab === 'pigKing' ? 'active' : ''}}" bindtap="switchOpponentTab" data-sub="pigKing">猪王</view>
+      </view>
+
+      <!-- 对手平顺列表 -->
+      <block wx:if="{{opponentTab === 'avgRank'}}">
+        <view wx:if="{{opponentStats.avgRankList.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无对手数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{opponentStats.avgRankList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-label">{{item.games}}局</text>
+              <text class="opp-stat-value">{{item.avgRank}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 对手综点列表 -->
+      <block wx:if="{{opponentTab === 'totalScore'}}">
+        <view wx:if="{{opponentStats.totalScoreList.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无对手数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{opponentStats.totalScoreList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-label">{{item.games}}局</text>
+              <text class="opp-stat-value {{item.totalScore > 0 ? 'pos' : item.totalScore < 0 ? 'neg' : ''}}">{{item.totalScore > 0 ? '+' : ''}}{{item.totalScore}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 我的福星列表 -->
+      <block wx:if="{{opponentTab === 'myFortune'}}">
+        <view wx:if="{{opponentStats.myFortuneList.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无对手数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{opponentStats.myFortuneList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-label">{{item.games}}局</text>
+              <text class="opp-stat-value {{item.myScore > 0 ? 'pos' : item.myScore < 0 ? 'neg' : ''}}">{{item.myScore > 0 ? '+' : ''}}{{item.myScore}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 猪王列表 -->
+      <block wx:if="{{opponentTab === 'pigKing'}}">
+        <view wx:if="{{opponentStats.pigKingList.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无猪王数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{opponentStats.pigKingList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-value {{item.totalBonus >= 0 ? 'pos' : 'neg'}}">{{item.totalBonus >= 0 ? '+' : ''}}{{item.totalBonus}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+    <!-- ========== 排名 ========== -->
+    <block wx:if="{{activeTab === 'ranking'}}">
+      <!-- 子 Tab 胶囊 -->
+      <view class="sub-tab-bar">
+        <view class="sub-tab-item {{rankTab === 'totalScore' ? 'active' : ''}}" bindtap="switchRankTab" data-sub="totalScore">综点</view>
+        <view class="sub-tab-item {{rankTab === 'pigKing' ? 'active' : ''}}" bindtap="switchRankTab" data-sub="pigKing">猪王</view>
+        <view class="sub-tab-item {{rankTab === 'yakuman' ? 'active' : ''}}" bindtap="switchRankTab" data-sub="yakuman">役满</view>
+        <view class="sub-tab-item {{rankTab === 'point' ? 'active' : ''}}" bindtap="switchRankTab" data-sub="point">打点</view>
+      </view>
+
+      <view wx:if="{{rankLoading}}" class="loading-state">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载排名...</text>
+      </view>
+
+      <block wx:elif="{{rankTab === 'totalScore'}}">
+        <view wx:if="{{rankData.list.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无排名数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{rankData.list}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <view class="opp-name-wrap">
+              <text class="opp-name">{{item.nickname}}</text>
+              <view class="opp-achievements">
+                <view wx:for="{{item.recentAchievements || []}}" wx:for-item="ach" wx:key="achievementId" class="opp-achievement-chip" catchtap="showAchTip" data-ach="{{ach}}">
+                  <text class="opp-achievement-emoji">{{ach.emoji}}</text>
+                </view>
+                <text wx:if="{{!item.recentAchievements || item.recentAchievements.length === 0}}" class="opp-no-ach">暂无成就</text>
+              </view>
+            </view>
+            <view class="opp-stat">
+              <text class="opp-stat-label">{{item.gameCount}}局</text>
+              <text class="opp-stat-value">{{item.totalScore > 0 ? '+' : ''}}{{item.totalScore}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{rankTab === 'pigKing'}}">
+        <view wx:if="{{rankData.pigKingList.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无猪王数据</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{rankData.pigKingList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-value {{item.totalBonus >= 0 ? 'pos' : 'neg'}}">{{item.totalBonus >= 0 ? '+' : ''}}{{item.totalBonus}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{rankTab === 'yakuman'}}">
+        <view wx:if="{{rankData.yakumanList.length === 0}}" class="empty-state">
+          <text class="empty-icon">🀄</text>
+          <text class="empty-text">暂无役满记录</text>
+          <text class="empty-sub">录入对局时标记役满后将在此统计</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{rankData.yakumanList}}" wx:key="userId">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-value yakuman-count">{{item.yakumanCount}}次</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{rankTab === 'point'}}">
+        <view wx:if="{{rankData.pointRecordsList.length === 0}}" class="empty-state">
+          <text class="empty-icon">🎯</text>
+          <text class="empty-text">暂无打点记录</text>
+          <text class="empty-sub">已确认半庄的打点将出现在此榜单</text>
+        </view>
+        <view wx:else class="opponent-list">
+          <view class="opponent-item" wx:for="{{rankData.pointRecordsList}}" wx:key="hanchanId" data-hanchan-id="{{item.hanchanId}}" bindtap="onPointRecordTap">
+            <text class="opp-rank">{{index + 1}}</text>
+            <avatar-frame
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="56"
+            />
+            <text class="opp-name">{{item.nickname}}</text>
+            <view class="opp-stat">
+              <text class="opp-stat-value point-value">{{item.point}}</text>
+              <text class="opp-stat-label">{{item.confirmedAtStr}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- ========== 小游戏 — 麻将牌 ========== -->
+    <block wx:if="{{activeTab === 'minigame'}}">
+      <!-- 抽牌区 -->
+      <view class="tg-section">
+        <view class="tg-header">
+          <text class="tg-remaining">剩余次数：{{tileRemaining}}</text>
+          <view wx:if="{{isAdmin}}" class="tg-admin-btns-row">
+            <view class="tg-admin-btn" bindtap="onGoGrantTileDraws">派发次数</view>
+            <view class="tg-admin-btn" bindtap="onGoReviewHands">和牌审核</view>
+          </view>
+        </view>
+
+        <!-- 抽牌展示区 -->
+        <view class="tg-draw-area">
+          <view wx:if="{{tileDrawing}}" class="tg-draw-animating">
+            <text class="tg-tile-emoji tg-rolling">🀄</text>
+          </view>
+          <view wx:elif="{{tileDrawResult}}" class="tg-draw-result">
+            <text class="tg-tile-emoji">{{tileDrawResult.emoji}}</text>
+            <text class="tg-tile-name">{{tileDrawResult.name}}</text>
+          </view>
+          <view wx:else class="tg-draw-placeholder">
+            <text class="tg-draw-hint">点击下方按钮抽取麻将牌</text>
+          </view>
+        </view>
+
+        <button class="tg-draw-btn {{tileDrawing ? 'drawing' : ''}} {{tileRemaining <= 0 ? 'disabled' : ''}}"
+                bindtap="onDrawTile" disabled="{{tileDrawing || tileRemaining <= 0}}">
+          {{tileDrawing ? '抽取中...' : (tileRemaining > 0 ? '抽 牌' : '次数不足')}}
+        </button>
+      </view>
+
+      <!-- 收集统计 -->
+      <view class="tg-collection">
+        <view class="tg-collection-header">
+          <text class="tg-collection-title">牌库收集</text>
+          <text class="tg-collection-progress">{{tileCollectedCount}}/{{tileTotalTypes}}</text>
+        </view>
+        <view class="tg-collection-info">累计抽牌 {{tileTotalDraws}} 次</view>
+
+        <!-- 各花色分区 -->
+        <block wx:for="{{tileGroups}}" wx:key="suit">
+          <view class="tg-suit-section">
+            <view class="tg-suit-header">
+              <text class="tg-suit-name">{{item.suitName}}</text>
+              <text class="tg-suit-progress">{{item.collected}}/{{item.total}}</text>
+            </view>
+            <view class="tg-tile-grid">
+              <block wx:for="{{item.tiles}}" wx:key="id" wx:for-item="tile">
+                <view class="tg-tile-card {{tile.count > 0 ? 'collected' : 'locked'}} {{tile.special ? 'special' : ''}}">
+                  <text class="tg-tile-emoji-sm">{{tile.count > 0 ? tile.emoji : '❓'}}</text>
+                  <text class="tg-tile-label">{{tile.count > 0 ? tile.name : '???'}}</text>
+                  <text class="tg-tile-count {{tile.availableCount === 0 ? 'tg-tile-used-up' : ''}}" wx:if="{{tile.count > 0}}">{{tile.availableCount > 0 ? '×' + tile.availableCount : '已用'}}</text>
+                </view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 提交和牌 -->
+      <view class="tg-hand-section">
+        <view class="tg-hand-header">
+          <text class="tg-hand-title">🀄 提交和牌</text>
+          <view class="tg-hand-records-btn" bindtap="onGoHandRecords">
+            <text>和牌记录</text>
+            <text class="tg-hand-records-count" wx:if="{{handSubmissionCount > 0}}">{{handSubmissionCount}}</text>
+            <text class="tg-hand-records-arrow">›</text>
+          </view>
+        </view>
+        <view class="tg-hand-desc">选择 14 张已收集的牌组成和牌，提交后扣除对应牌数</view>
+
+        <view wx:if="{{!handSubmitMode}}" class="tg-hand-start-btn" bindtap="onToggleHandSubmit">
+          开始选牌
+        </view>
+
+        <block wx:if="{{handSubmitMode}}">
+          <!-- 已选牌预览 -->
+          <view class="tg-hand-selected-bar">
+            <text class="tg-hand-selected-count">已选 {{handSelectedTotal}}/14</text>
+            <scroll-view scroll-x class="tg-hand-selected-scroll">
+              <view class="tg-hand-selected-list">
+                <view wx:for="{{handSelectedList}}" wx:key="tileId" class="tg-hand-selected-tile"
+                      data-tileid="{{item.tileId}}" bindtap="onRemoveTileFromHand">
+                  <text class="tg-hand-selected-emoji">{{item.emoji}}</text>
+                  <text class="tg-hand-selected-name">{{item.name}}×{{item.count}}</text>
+                  <text class="tg-hand-selected-remove">✕</text>
+                </view>
+                <view wx:if="{{handSelectedList.length === 0}}" class="tg-hand-selected-empty">
+                  点击下方牌添加到和牌
+                </view>
+              </view>
+            </scroll-view>
+          </view>
+
+          <!-- 选牌网格 -->
+          <block wx:for="{{tileGroups}}" wx:key="suit">
+            <view class="tg-suit-section">
+              <view class="tg-suit-header">
+                <text class="tg-suit-name">{{item.suitName}}</text>
+              </view>
+              <view class="tg-tile-grid">
+                <block wx:for="{{item.tiles}}" wx:key="id" wx:for-item="tile">
+                  <view class="tg-tile-card {{tile.availableCount > 0 ? 'selectable' : 'locked'}} {{handSelectedMap[tile.id] ? 'selected' : ''}} {{tile.special ? 'special' : ''}}"
+                        data-tileid="{{tile.id}}" data-available="{{tile.availableCount}}"
+                        bindtap="onAddTileToHand">
+                    <text class="tg-tile-emoji-sm">{{tile.availableCount > 0 ? tile.emoji : '❓'}}</text>
+                    <text class="tg-tile-label">{{tile.availableCount > 0 ? tile.name : '???'}}</text>
+                    <text class="tg-tile-count" wx:if="{{tile.availableCount > 0}}">可用{{tile.availableCount}}</text>
+                    <text class="tg-tile-badge" wx:if="{{handSelectedMap[tile.id]}}">{{handSelectedMap[tile.id]}}</text>
+                  </view>
+                </block>
+              </view>
+            </view>
+          </block>
+
+          <!-- 操作按钮 -->
+          <view class="tg-hand-actions">
+            <view class="tg-hand-clear-btn" bindtap="onClearHandSelection">清除</view>
+            <view class="tg-hand-submit-btn {{handSelectedTotal === 14 ? '' : 'disabled'}} {{handleSubmitting ? 'submitting' : ''}}"
+                  bindtap="onSubmitHand">
+              {{handleSubmitting ? '提交中...' : '提交和牌(' + handSelectedTotal + '/14)'}}
+            </view>
+          </view>
+          <view class="tg-hand-close-btn" bindtap="onToggleHandSubmit">收起</view>
+        </block>
+      </view>
+
+      <!-- 小游戏说明 -->
+      <view class="tg-rules-section">
+        <view class="tg-rules-title">📜 获得次数说明</view>
+        <view class="tg-rules-subtitle">获得次数暂时由管理员派发，规则如下：</view>
+        <view class="tg-rules-list">
+          <view class="tg-rules-item">
+            <text class="tg-rules-num">1</text>
+            <text class="tg-rules-text">每月每人默认新增 <text class="tg-rules-highlight">2</text> 次</text>
+          </view>
+          <view class="tg-rules-item">
+            <text class="tg-rules-num">2</text>
+            <text class="tg-rules-text">单月冠军、单月最高打点，每人增加 <text class="tg-rules-highlight">3</text> 次</text>
+          </view>
+          <view class="tg-rules-item">
+            <text class="tg-rules-num">3</text>
+            <text class="tg-rules-text">特殊比赛冠军（各头衔战），奖励 <text class="tg-rules-highlight">2</text> 次</text>
+          </view>
+          <view class="tg-rules-item">
+            <text class="tg-rules-num">4</text>
+            <text class="tg-rules-text">单局打点 ≥ <text class="tg-rules-highlight">5w</text> 或单日综点 ≥ <text class="tg-rules-highlight">100</text>，奖励 <text class="tg-rules-highlight">1</text> 次，可累计</text>
+          </view>
+          <view class="tg-rules-item">
+            <text class="tg-rules-num">5</text>
+            <text class="tg-rules-text">一次役满，奖励 <text class="tg-rules-highlight">2</text> 次</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:if="{{activeTab === 'achievement'}}">
+      <!-- 查看全部成就入口 -->
+      <view class="ach-header-row">
+        <view class="ach-total-wrap">
+          <block wx:if="{{activeAchievementStatusTab === 'rank'}}">
+            <text class="ach-total-hint">{{achievementRankMeta ? achievementRankMeta.totalPlayers : 0}} 人上榜 · 共 {{achievementRankMeta ? achievementRankMeta.totalAchievements : 0}} 种成就</text>
+            <text wx:if="{{achievementRankMeta && achievementRankMeta.myRank}}" class="ach-equip-hint">我：第 {{achievementRankMeta.myRank.rank}} 名 · {{achievementRankMeta.myRank.achievementCount}} 个</text>
+          </block>
+          <block wx:else>
+            <text class="ach-total-hint">已获得 {{earnedAchievementCount}} / {{totalAchievementCount}}</text>
+            <text wx:if="{{useEquippedOnly}}" class="ach-equip-hint">仅显示佩戴中 {{equippedAchievementCount}} / 10</text>
+          </block>
+        </view>
+        <view class="ach-view-all-btn" bindtap="onViewAllAchievements">
+          <text class="ach-view-all-text">🏅 查看所有成就</text>
+          <text class="ach-view-all-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 已获得 / 进行中 / 佩戴成就 胶囊筛选 -->
+      <view class="achievement-status-tab-bar">
+        <view
+          wx:for="{{achievementStatusTabs}}"
+          wx:key="key"
+          class="achievement-status-tab-item {{activeAchievementStatusTab === item.key ? 'active' : ''}}"
+          bindtap="onSwitchAchievementStatusTab"
+          data-status="{{item.key}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <!-- 成就排行（页面内列表，与「已获得」同级展示） -->
+      <block wx:if="{{activeAchievementStatusTab === 'rank'}}">
+        <view wx:if="{{achievementRankLoading}}" class="loading-state">
+          <view class="loading-spinner"></view>
+          <text class="loading-text">加载排行...</text>
+        </view>
+        <view wx:elif="{{achievementRankList.length === 0}}" class="empty-state">
+          <text class="empty-icon">🏆</text>
+          <text class="empty-text">暂无排行数据</text>
+        </view>
+        <view wx:else class="ach-rank-list">
+          <view
+            wx:for="{{achievementRankList}}"
+            wx:key="userId"
+            class="ach-rank-item {{item.isMe ? 'is-me' : ''}}"
+          >
+            <view class="ach-rank-no {{item.rank <= 3 ? 'top' + item.rank : ''}}">{{item.rank}}</view>
+            <image wx:if="{{item.avatarUrl}}" class="ach-rank-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="ach-rank-avatar ach-rank-avatar-ph">{{item.initial}}</view>
+            <view class="ach-rank-info">
+              <text class="ach-rank-name">{{item.nickname}}</text>
+              <view class="ach-rank-icons">
+                <text wx:for="{{item.topIcons}}" wx:for-item="ic" class="ach-rank-icon">{{ic}}</text>
+              </view>
+            </view>
+            <view class="ach-rank-count">
+              <text class="ach-rank-num">{{item.achievementCount}}</text>
+              <text class="ach-rank-unit">个</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view wx:if="{{achievementLoading}}" class="loading-state">
+          <view class="loading-spinner"></view>
+          <text class="loading-text">加载成就...</text>
+        </view>
+
+      <view wx:elif="{{achievementList.length === 0}}" class="empty-state">
+        <text class="empty-icon">🏆</text>
+        <text class="empty-text">暂无成就</text>
+        <text class="empty-sub">更多成就，等待你解锁！</text>
+      </view>
+
+      <view wx:elif="{{filteredAchievementCount === 0}}" class="empty-state">
+        <text class="empty-icon">🔍</text>
+        <text class="empty-text">暂无{{activeAchievementStatusTab === 'earned' ? '已获得' : '进行中'}}成就</text>
+        <text class="empty-sub">切换筛选条件或去解锁更多成就</text>
+      </view>
+
+      <view wx:else class="achievement-list">
+        <view
+          wx:for="{{achievementList}}"
+          wx:key="id"
+          wx:if="{{activeAchievementStatusTab === 'earned' ? (useEquippedOnly ? (item.isEarned && item.isEquipped) : item.isEarned) : (item.currentStreak > 0)}}"
+          class="achievement-item"
+          bindtap="onAchievementTap"
+          data-index="{{index}}"
+        >
+          <view class="ach-item-left">
+            <text class="ach-icon">{{item.icon}}</text>
+            <view class="ach-info">
+              <view class="ach-title-row">
+                <text class="ach-name">{{item.name}}</text>
+                <text wx:if="{{item.count > 1}}" class="ach-count">已获得 {{item.count}} 次</text>
+              </view>
+              <text class="ach-desc">{{item.desc}}</text>
+              <view class="ach-meta">
+                <text class="ach-type">{{item.type}}</text>
+                <text class="ach-difficulty ach-diff-{{item.difficultyLevel}}">{{item.difficulty}}</text>
+              </view>
+              <!-- 连续顺位进度 -->
+              <view wx:if="{{item.currentStreak > 0 || item.maxStreak > 0}}" class="ach-streak-row">
+                <text wx:if="{{item.isEarned && item.currentStreak > 0}}" class="ach-streak">当前 {{item.currentStreak}} | 最高 {{item.maxStreak}}</text>
+                <text wx:elif="{{item.maxStreak > 0}}" class="ach-streak ach-streak-muted">历史最高 {{item.maxStreak}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="ach-date">{{item.earnedAtStr}}</text>
+        </view>
+      </view>
+      </block>
+
+      <!-- 成就详情 Modal -->
+      <view wx:if="{{showAchievementDetail}}" class="ach-modal-overlay" bindtap="onCloseAchievementDetail">
+        <view class="ach-modal-card" catchtap="onModalCardTap">
+          <view class="ach-modal-header">
+            <text class="ach-modal-icon">{{selectedAchievement.icon}}</text>
+            <view class="ach-modal-title-wrap">
+              <text class="ach-modal-name">{{selectedAchievement.name}}</text>
+              <text wx:if="{{selectedAchievement.count >= 1}}" class="ach-modal-count">已获得 {{selectedAchievement.count}} 次</text>
+            </view>
+            <view class="ach-modal-close" bindtap="onCloseAchievementDetail">✕</view>
+          </view>
+          <view class="ach-modal-body">
+            <text class="ach-modal-desc">{{selectedAchievement.desc}}</text>
+            <view class="ach-modal-meta-row">
+              <text class="ach-modal-type">{{selectedAchievement.type}}</text>
+              <text class="ach-modal-difficulty ach-diff-{{selectedAchievement.difficultyLevel}}">{{selectedAchievement.difficulty}}</text>
+            </view>
+            <view wx:if="{{selectedAchievement.currentStreak > 0 || selectedAchievement.maxStreak > 0}}" class="ach-modal-streak">
+              <text wx:if="{{selectedAchievement.isEarned && selectedAchievement.currentStreak > 0}}" class="ach-streak">当前 {{selectedAchievement.currentStreak}} | 最高 {{selectedAchievement.maxStreak}}</text>
+              <text wx:elif="{{selectedAchievement.maxStreak > 0}}" class="ach-streak ach-streak-muted">历史最高 {{selectedAchievement.maxStreak}}</text>
+            </view>
+          <!-- 管理员：查看获得者按钮 -->
+          <view wx:if="{{isAdmin}}" class="ach-modal-admin-section">
+            <view class="ach-modal-earners-btn" bindtap="onViewAchievementEarners">
+              <text>👥 查看获得者</text>
+            </view>
+          </view>
+
+          <!-- 获得历史列表 -->
+          <view wx:if="{{selectedAchievement.earnedHistory && selectedAchievement.earnedHistory.length > 0}}" class="ach-modal-history">
+            <text class="ach-modal-history-title">获得记录</text>
+            <view wx:for="{{selectedAchievement.earnedHistory}}" wx:key="index" class="ach-modal-history-item">
+              <text class="ach-modal-history-dot">●</text>
+              <text class="ach-modal-history-date">{{item.earnedAtStr}}</text>
+            </view>
+          </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 管理员：获得者列表 Modal -->
+      <view wx:if="{{showEarnersModal}}" class="earners-modal-overlay" bindtap="onCloseEarnersModal">
+        <view class="earners-modal-card" catchtap="onEarnersModalCardTap">
+          <view class="earners-modal-header">
+            <text class="earners-modal-title">🏆 {{selectedAchievement.name}} — 获得者</text>
+            <view class="earners-modal-close" bindtap="onCloseEarnersModal">✕</view>
+          </view>
+          <view wx:if="{{earnersLoading}}" class="earners-modal-loading">
+            <view class="loading-spinner"></view>
+            <text class="loading-text">查询中...</text>
+          </view>
+          <block wx:elif="{{earnersList.length === 0}}">
+            <view class="earners-modal-empty">
+              <text class="earners-empty-text">暂无获得者</text>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="earners-modal-summary">
+              <text>共 {{earnersList.length}} 人获得</text>
+            </view>
+            <scroll-view scroll-y class="earners-modal-list">
+              <view wx:for="{{earnersList}}" wx:key="userId" class="earners-item">
+                <text class="earners-item-rank">{{index + 1}}</text>
+                <image wx:if="{{item.avatarUrl}}" class="earners-item-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+                <view wx:else class="earners-item-avatar-placeholder">{{item.nickname[0]}}</view>
+                <view class="earners-item-info">
+                  <text class="earners-item-name">{{item.nickname}}</text>
+                  <text class="earners-item-date">最近获得: {{item.earnedAtStr}}</text>
+                </view>
+                <view class="earners-item-count-wrap">
+                  <text class="earners-item-count">{{item.count}}次</text>
+                </view>
+              </view>
+            </scroll-view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 佩戴成就弹窗 -->
+      <view wx:if="{{showEquipAchievementModal}}" class="equip-modal-overlay" bindtap="onCloseEquipAchievementModal">
+        <view class="equip-modal-card" catchtap="noop">
+          <view class="equip-modal-header">
+            <text class="equip-modal-title">🎖️ 佩戴成就（最多10个）</text>
+            <view class="equip-modal-close" bindtap="onCloseEquipAchievementModal">✕</view>
+          </view>
+          <scroll-view scroll-y class="equip-modal-list">
+            <view wx:if="{{equipAchievementList.length === 0}}" class="equip-modal-empty">
+              <text class="equip-empty-text">暂无已获得成就，快去解锁吧</text>
+            </view>
+            <view
+              wx:for="{{equipAchievementList}}"
+              wx:key="achievementId"
+              class="equip-achievement-item {{item.selected ? 'selected' : ''}}"
+              bindtap="onToggleEquipAchievement"
+              data-achievement-id="{{item.achievementId}}"
+            >
+              <text class="equip-achievement-icon">{{item.icon}}</text>
+              <view class="equip-achievement-info">
+                <text class="equip-achievement-name">{{item.name}}</text>
+                <text class="equip-achievement-desc">{{item.desc}}</text>
+              </view>
+            </view>
+          </scroll-view>
+          <view class="equip-modal-footer">
+            <text class="equip-count-hint">已选 {{equipSelectedIds.length}} / 10</text>
+            <view class="equip-save-btn {{equipSaving ? 'disabled' : ''}}" bindtap="onSaveEquippedAchievements">
+              <text wx:if="{{!equipSaving}}">保存</text>
+              <text wx:else>保存中…</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <!-- 次日奖励提醒弹窗 -->
+  <view wx:if="{{showRewardNotice}}" class="rn-overlay" catchtouchmove="noop" bindtap="onCloseRewardNotice">
+    <view class="rn-card" catchtap="noop">
+      <view class="rn-title">奖励到账</view>
+      <view class="rn-total">+{{rewardNotice.total}}</view>
+      <view class="rn-total-label">次抽奖机会</view>
+
+      <view wx:if="{{rewardNotice.dailyScore.points > 0}}" class="rn-group">
+        <view class="rn-group-head">
+          <text class="rn-group-name">单日综点满 100 分</text>
+          <text class="rn-group-points">+{{rewardNotice.dailyScore.points}} 次</text>
+        </view>
+        <view wx:for="{{rewardNotice.dailyScore.items}}" wx:key="key" class="rn-item">
+          <text class="rn-item-name">{{item.day}}</text>
+          <text class="rn-item-value">综点 {{item.score}} 分</text>
+        </view>
+      </view>
+
+      <view wx:if="{{rewardNotice.bigScore.points > 0}}" class="rn-group">
+        <view class="rn-group-head">
+          <text class="rn-group-name">单局超过 5 万分</text>
+          <text class="rn-group-points">+{{rewardNotice.bigScore.points}} 次</text>
+        </view>
+        <view wx:for="{{rewardNotice.bigScore.items}}" wx:key="key" class="rn-item">
+          <text class="rn-item-name">{{item.date}}</text>
+          <text class="rn-item-value">{{item.finalPoint}} 分</text>
+        </view>
+      </view>
+
+      <view class="rn-btn" bindtap="onCloseRewardNotice">知道了，去抽牌</view>
+    </view>
+  </view>
+</view>

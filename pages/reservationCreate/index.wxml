@@ -1,0 +1,88 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 日期 -->
+  <view class="form-card">
+    <view class="form-label">日期（不可选过去）</view>
+    <picker mode="date" value="{{playDate}}" start="{{today}}" bindchange="onDateChange">
+      <view class="form-value">
+        <text class="form-val-text {{playDate ? '' : 'placeholder'}}">{{playDateLabel || '选择日期'}}</text>
+        <text class="form-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 时间段 -->
+  <view class="form-card">
+    <view class="form-label">时间段（结束可留空 = 仅定日不限时）</view>
+    <view class="time-row">
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="time-pick">
+          <text class="form-val-text {{startTime ? '' : 'placeholder'}}">{{startTime || '开始'}}</text>
+          <text class="form-arrow">›</text>
+        </view>
+      </picker>
+      <text class="time-sep">–</text>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="time-pick">
+          <text class="form-val-text {{endTime ? '' : 'placeholder'}}">{{endTime || '结束'}}</text>
+          <text class="form-arrow">›</text>
+        </view>
+      </picker>
+      <view class="time-clear" bindtap="onClearTime">清空</view>
+    </view>
+  </view>
+
+  <!-- 预约人员 -->
+  <view class="form-card">
+    <view class="form-label-row">
+      <text class="form-label-no-b">预约人员（从名单勾选 · 人数不限）</text>
+      <text class="form-count">已选 {{selectedCount}} 人</text>
+    </view>
+    <view class="search-box">
+      <input
+        class="search-input"
+        placeholder="搜索昵称"
+        value="{{searchKey}}"
+        bindinput="onSearchInput"
+      />
+      <text wx:if="{{searchKey}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+    <view class="roster-tip" wx:if="{{selectedCount >= 4}}">
+      已选 {{selectedCount}} 人，还可继续添加（人员不做限制）
+    </view>
+    <view class="roster">
+      <view
+        wx:for="{{visibleRoster}}"
+        wx:key="id"
+        class="roster-item {{item.selected ? 'on' : ''}}"
+        bindtap="onToggleUser"
+        data-id="{{item.id}}"
+      >
+        <image wx:if="{{item.avatarUrl}}" class="roster-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="roster-avatar roster-avatar-ph">{{item.initial}}</view>
+        <text class="roster-name">{{item.nickname}}</text>
+        <text class="roster-check">{{item.selected ? '✓' : ''}}</text>
+      </view>
+      <view wx:if="{{visibleRoster.length === 0}}" class="roster-empty">
+        {{searchKey ? '没有匹配的玩家' : '名单加载中...'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="form-card">
+    <view class="form-label">备注（{{note.length}}/200）</view>
+    <textarea
+      class="note-input"
+      placeholder="如：老地方，带零"
+      value="{{note}}"
+      maxlength="200"
+      bindinput="onNoteInput"
+    />
+  </view>
+
+  <!-- 提交 -->
+  <view class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit">
+    {{isEdit ? '保存修改' : '发起预约'}}
+  </view>
+  <text class="submit-sub">{{isEdit ? '修改后所有人看到的都是最新信息 · 已加入的成员不会被移除' : '发起后所有人可见，好友可通过分享卡片一键加入'}}</text>
+</view>

@@ -1,0 +1,153 @@
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <text class="nav-back-icon">‹</text>
+      <text class="nav-back-text">返回</text>
+    </view>
+    <text class="nav-title">🚫 收回成就</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 权限提示 -->
+  <view wx:if="{{!isAdmin}}" class="no-permission">
+    <text class="no-perm-icon">🔒</text>
+    <text class="no-perm-text">仅管理员可访问此页面</text>
+  </view>
+
+  <block wx:else>
+    <!-- 步骤1：选择成就 -->
+    <view class="section">
+      <view class="section-title">① 选择要收回的成就</view>
+      <picker
+        range="{{achievementOptions}}"
+        range-key="label"
+        value="{{achievementIndex}}"
+        bindchange="onAchievementChange"
+      >
+        <view class="picker-display {{achievementIndex >= 0 ? '' : 'placeholder'}}">
+          <text>{{achievementIndex >= 0 ? achievementOptions[achievementIndex].label : '请选择成就'}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+      <view wx:if="{{selectedAchievement}}" class="ach-preview">
+        <text class="ach-preview-icon">{{selectedAchievement.icon}}</text>
+        <view class="ach-preview-info">
+          <text class="ach-preview-name">{{selectedAchievement.name}}</text>
+          <text class="ach-preview-desc">{{selectedAchievement.desc}}</text>
+          <text class="ach-preview-type">{{selectedAchievement.type}} · {{selectedAchievement.difficulty}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤2：选择获得过此成就的人 -->
+    <view class="section">
+      <view class="section-title">② 勾选要收回的人（可多选）</view>
+
+      <!-- 昵称本地筛选 -->
+      <view class="user-search-wrap">
+        <view class="user-search-input-wrap">
+          <text class="user-search-icon">🔍</text>
+          <input
+            class="user-search-input"
+            type="text"
+            placeholder="输入昵称筛选"
+            value="{{filterKeyword}}"
+            bindinput="onFilterInput"
+          />
+          <view wx:if="{{filterKeyword}}" class="user-search-clear" bindtap="onClearFilter">✕</view>
+        </view>
+      </view>
+
+      <view wx:if="{{earnersLoading}}" class="loading-inline">
+        <view class="loading-spinner small"></view>
+        <text>加载获得者…</text>
+      </view>
+      <view wx:elif="{{displayEarnersList.length === 0}}" class="empty-hint">
+        <text wx:if="{{!selectedAchievement}}">请先选择成就</text>
+        <text wx:elif="{{filterKeyword}}">没有匹配的获得者</text>
+        <text wx:else>该成就暂无获得者</text>
+      </view>
+      <view wx:else class="user-select-list">
+        <view
+          wx:for="{{displayEarnersList}}"
+          wx:key="userId"
+          class="user-select-item {{item.__selected ? 'selected' : ''}}"
+          bindtap="onToggleUser"
+          data-user-id="{{item.userId}}"
+        >
+          <view class="user-select-checkbox {{item.__selected ? 'checked' : ''}}">
+            <text wx:if="{{item.__selected}}">✓</text>
+          </view>
+          <image wx:if="{{item.avatarUrl}}" class="user-select-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="user-select-avatar-placeholder">{{item.nickname[0]}}</view>
+          <view class="user-select-info">
+            <text class="user-select-name">{{item.nickname}}</text>
+            <text class="user-select-score">{{item.earnedAtStr || ''}} · 次数 {{item.count || 1}}</text>
+          </view>
+        </view>
+        <!-- 全选/取消全选 -->
+        <view class="select-all-row" bindtap="onToggleAll">
+          <text>{{allSelected ? '取消全选' : '全选'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤3：选择收回方式 -->
+    <view class="section">
+      <view class="section-title">③ 选择收回方式</view>
+      <view class="mode-options">
+        <view
+          class="mode-option {{revokeMode === 'delete' ? 'selected' : ''}}"
+          bindtap="onSelectMode"
+          data-mode="delete"
+        >
+          <view class="mode-radio {{revokeMode === 'delete' ? 'checked' : ''}}">
+            <text wx:if="{{revokeMode === 'delete'}}">✓</text>
+          </view>
+          <view class="mode-text-wrap">
+            <text class="mode-name">彻底删除</text>
+            <text class="mode-desc">直接删除这条记录，不可恢复</text>
+          </view>
+        </view>
+        <view
+          class="mode-option {{revokeMode === 'set_false' ? 'selected' : ''}}"
+          bindtap="onSelectMode"
+          data-mode="set_false"
+        >
+          <view class="mode-radio {{revokeMode === 'set_false' ? 'checked' : ''}}">
+            <text wx:if="{{revokeMode === 'set_false'}}">✓</text>
+          </view>
+          <view class="mode-text-wrap">
+            <text class="mode-name">标记未达成</text>
+            <text class="mode-desc">isEarned 改为 false，前端不显示，可重新获得</text>
+          </view>
+        </view>
+        <view
+          class="mode-option {{revokeMode === 'pop' ? 'selected' : ''}}"
+          bindtap="onSelectMode"
+          data-mode="pop"
+        >
+          <view class="mode-radio {{revokeMode === 'pop' ? 'checked' : ''}}">
+            <text wx:if="{{revokeMode === 'pop'}}">✓</text>
+          </view>
+          <view class="mode-text-wrap">
+            <text class="mode-name">弹出最近一次</text>
+            <text class="mode-desc">从 earnedHistory 弹出最近一次，count--</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <view
+        class="submit-btn {{canSubmit ? '' : 'disabled'}}"
+        bindtap="onSubmit"
+      >
+        <text>确认收回（已选 {{selectedUserIds.length}} 人）</text>
+      </view>
+      <text wx:if="{{submitResult}}" class="submit-result {{submitResult.ok ? 'ok' : 'err'}}">{{submitResult.message}}</text>
+    </view>
+  </block>
+</view>

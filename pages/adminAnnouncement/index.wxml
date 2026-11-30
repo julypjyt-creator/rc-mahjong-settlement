@@ -1,0 +1,116 @@
+<view class="container">
+  <!-- ================= 列表 ================= -->
+  <block wx:if="{{!editing}}">
+    <view class="top-bar">
+      <view class="top-left">
+        <text class="top-title">版本公告</text>
+        <text class="top-sub">{{list.length}} 条 · 已发布 {{publishedCount}} 条</text>
+      </view>
+      <view class="btn-new" bindtap="onNew">+ 新建</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="state">
+      <view class="spinner"></view>
+      <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{list.length === 0}}" class="state">
+      <text class="state-text">还没有公告</text>
+      <text class="state-hint">点右上角「新建」发布第一条</text>
+    </view>
+
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="item-card {{item.status === 'draft' ? 'is-draft' : ''}}"
+    >
+      <view class="item-top">
+        <text class="item-ver">{{item.verLabel}}</text>
+        <text class="item-status {{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="item-title">{{item.title}}</text>
+      <text class="item-meta">{{item.count}} 条更新 · {{item.dateStr}}</text>
+      <view class="item-actions">
+        <view class="act" bindtap="onEdit" data-id="{{item.id}}">编辑</view>
+        <view class="act danger" bindtap="onRemove" data-id="{{item.id}}" data-title="{{item.title}}">删除</view>
+      </view>
+    </view>
+
+    <view class="foot-note">
+      <text>发布后用户回到首页即出现红点，最长 1 分钟内同步；点开弹窗总是拉取最新内容。</text>
+    </view>
+  </block>
+
+  <!-- ================= 编辑 ================= -->
+  <block wx:else>
+    <view class="top-bar">
+      <view class="top-left">
+        <text class="top-title">{{form.id ? '编辑公告' : '新建公告'}}</text>
+        <text class="top-sub">{{form.status === 'published' ? '保存后立即对用户可见' : '草稿：仅管理员可见'}}</text>
+      </view>
+      <view class="btn-cancel" bindtap="onCancel">取消</view>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <text class="label">版本号</text>
+        <input
+          class="input mono"
+          value="{{form.version}}"
+          placeholder="如 2.3.0（可留空）"
+          maxlength="20"
+          data-field="version"
+          bindinput="onFieldInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="label">标题<text class="req">*</text></text>
+        <input
+          class="input"
+          value="{{form.title}}"
+          placeholder="一句话说清这次更新"
+          maxlength="40"
+          data-field="title"
+          bindinput="onFieldInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="label">更新内容<text class="req">*</text></text>
+        <textarea
+          class="textarea"
+          value="{{form.itemsText}}"
+          placeholder="一行一条更新内容，最多 12 条"
+          maxlength="1400"
+          auto-height="{{false}}"
+          data-field="itemsText"
+          bindinput="onFieldInput"
+        />
+        <text class="hint">每行一条，最多 12 条，单条 120 字内。空行会自动忽略。</text>
+      </view>
+
+      <view class="field">
+        <text class="label">状态</text>
+        <view class="seg">
+          <view
+            class="seg-item {{form.status === 'published' ? 'on' : ''}}"
+            bindtap="onPickStatus"
+            data-status="published"
+          >发布</view>
+          <view
+            class="seg-item {{form.status === 'draft' ? 'on' : ''}}"
+            bindtap="onPickStatus"
+            data-status="draft"
+          >存草稿</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="save-bar">
+      <view class="btn-save {{saving ? 'disabled' : ''}}" bindtap="onSave">
+        {{saving ? '保存中…' : (form.status === 'published' ? '发布' : '保存草稿')}}
+      </view>
+    </view>
+  </block>
+</view>

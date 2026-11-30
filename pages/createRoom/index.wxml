@@ -1,0 +1,157 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- 页面头部（编辑模式换标题） -->
+  <view class="header">
+    <text class="header-title">{{isEdit ? '修改房间规则' : '创建房间'}}</text>
+    <text class="header-sub" wx:if="{{isEdit}}">房间 {{editRoomCode}} · 已录的分不受影响，下次结算按新规则计算</text>
+    <text class="header-sub" wx:else>设置本房间的半庄结算规则</text>
+  </view>
+
+  <!-- 规则表单 -->
+  <view class="form-card">
+    <!-- 顺位分组 -->
+    <view class="section">
+      <view class="section-label">
+        <text class="section-icon">🏆</text>
+        <text>顺位分设置</text>
+      </view>
+
+      <view class="rank-grid">
+        <view class="rank-item rank-1">
+          <text class="rank-badge">1位</text>
+          <view class="rank-trigger {{rules.rankPoint1 < 0 ? 'is-neg' : ''}}"
+            data-field="rankPoint1" bindtap="onOpenKeyboard">{{rules.rankPoint1}}</view>
+          <text class="rank-unit">分</text>
+        </view>
+        <view class="rank-item rank-2">
+          <text class="rank-badge">2位</text>
+          <view class="rank-trigger {{rules.rankPoint2 < 0 ? 'is-neg' : ''}}"
+            data-field="rankPoint2" bindtap="onOpenKeyboard">{{rules.rankPoint2}}</view>
+          <text class="rank-unit">分</text>
+        </view>
+        <view class="rank-item rank-3">
+          <text class="rank-badge">3位</text>
+          <view class="rank-trigger {{rules.rankPoint3 < 0 ? 'is-neg' : ''}}"
+            data-field="rankPoint3" bindtap="onOpenKeyboard">{{rules.rankPoint3}}</view>
+          <text class="rank-unit">分</text>
+        </view>
+        <view class="rank-item rank-4">
+          <text class="rank-badge">4位</text>
+          <view class="rank-trigger {{rules.rankPoint4 < 0 ? 'is-neg' : ''}}"
+            data-field="rankPoint4" bindtap="onOpenKeyboard">{{rules.rankPoint4}}</view>
+          <text class="rank-unit">分</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 倍数 & Bonus -->
+    <view class="section">
+      <view class="section-label">
+        <text class="section-icon">⚙️</text>
+        <text>算分参数</text>
+      </view>
+
+      <view class="param-row">
+        <view class="param-item">
+          <text class="param-label">倍数</text>
+          <view class="param-trigger {{rules.multiplier < 0 ? 'is-neg' : ''}}"
+            data-field="multiplier" bindtap="onOpenKeyboard">{{rules.multiplier}}</view>
+          <text class="param-unit">×</text>
+        </view>
+        <view class="param-item">
+          <text class="param-label">Bonus</text>
+          <view class="param-trigger {{rules.bonus < 0 ? 'is-neg' : ''}}"
+            data-field="bonus" bindtap="onOpenKeyboard">{{rules.bonus}}</view>
+          <text class="param-unit">倍</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 总分数 -->
+    <view class="section">
+      <view class="section-label">
+        <text class="section-icon">📊</text>
+        <text>总分基准</text>
+      </view>
+
+      <view class="total-point-row">
+        <text class="total-label">总分数</text>
+        <view class="total-trigger {{rules.totalPoint < 0 ? 'is-neg' : ''}}"
+          data-field="totalPoint" bindtap="onOpenKeyboard">{{rules.totalPoint}}</view>
+        <text class="total-unit">点</text>
+      </view>
+      <text class="total-hint">四人半庄结束后点数合计必须等于此值</text>
+    </view>
+  </view>
+
+  <!-- 同分顺位规则 -->
+  <view class="form-card">
+    <view class="section">
+      <view class="section-label">
+        <text class="section-icon">⚖️</text>
+        <text>同分顺位规则</text>
+      </view>
+
+      <view class="switch-row">
+        <view class="switch-info">
+          <text class="switch-title">按东南西北决定顺位</text>
+          <text class="switch-desc">开启后，同分时按座位顺序决定先后（东→南→西→北）\n关闭时，同分共享顺位，顺位分按平均折算</text>
+        </view>
+        <switch
+          checked="{{rules.seatBreakTie}}"
+          bindchange="onTieChange"
+          color="#4A90D9"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 预设模式 -->
+  <view class="form-card">
+    <view class="section">
+      <view class="section-label">
+        <text class="section-icon">🎯</text>
+        <text>预设模式</text>
+      </view>
+
+      <view class="preset-list">
+        <view class="preset-item {{presetActive === 'm' ? 'active' : ''}}" bindtap="onPresetTap" data-preset="m">
+          <text class="preset-name">M规</text>
+        </view>
+        <view class="preset-item {{presetActive === 'high' ? 'active' : ''}}" bindtap="onPresetTap" data-preset="high">
+          <text class="preset-name">最高位战</text>
+        </view>
+        <view class="preset-item {{presetActive === 'c' ? 'active' : ''}}" bindtap="onPresetTap" data-preset="c">
+          <text class="preset-name">C规</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn btn-primary" bindtap="onSubmit" disabled="{{submitting}}" loading="{{submitting}}">
+      {{submitting ? (isEdit ? '保存中...' : '创建中...') : (isEdit ? '保存修改' : '创建房间')}}
+    </button>
+    <view class="reset-link" bindtap="onReset">
+      <text>恢复默认规则</text>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text wx:if="{{isEdit}}">仅房主可修改 · 房间码不变，成员无需重新加入</text>
+    <text wx:else>房间创建后将自动生成四位数房间码</text>
+  </view>
+
+  <!-- 自定义键盘（全局唯一） -->
+  <num-keyboard
+    id="create-kbd"
+    value="{{kbdValue}}"
+    bind:input="onKbdInput"
+    bind:close="onKbdClose"
+  />
+</view>

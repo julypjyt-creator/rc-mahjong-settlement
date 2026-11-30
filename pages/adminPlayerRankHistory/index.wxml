@@ -1,0 +1,118 @@
+<view class="container">
+  <!-- 搜索区 -->
+  <view class="search-section">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="输入玩家昵称"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" bindtap="onClearKeyword">✕</view>
+    </view>
+    <view class="search-btn {{loading ? 'disabled' : ''}}" bindtap="onSearch">
+      <text>{{loading ? '查询中' : '查询'}}</text>
+    </view>
+  </view>
+
+  <!-- 空提示 -->
+  <view wx:if="{{!hasSearched && !loading}}" class="empty-tip">
+    <text class="empty-icon">🀄</text>
+    <text class="empty-text">输入昵称查询玩家近20个半庄的顺位</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在查询…</text>
+  </view>
+
+  <!-- 无结果 -->
+  <view wx:if="{{hasSearched && !loading && !result.user}}" class="empty-tip">
+    <text class="empty-icon">🤷</text>
+    <text class="empty-text">{{errorMsg || '未找到该玩家'}}</text>
+  </view>
+
+  <!-- 结果区 -->
+  <block wx:if="{{result.user}}">
+    <!-- 头部信息 -->
+    <view class="player-header">
+      <view class="player-name">{{result.user.nickname}}</view>
+      <view class="player-meta">近 {{result.totalGames}} 个半庄</view>
+    </view>
+
+    <!-- 顺位时间线 -->
+    <view class="timeline-section" wx:if="{{result.ranks.length > 0}}">
+      <view class="section-title">📊 顺位序列</view>
+      <view class="timeline">
+        <block wx:for="{{result.ranks}}" wx:key="hanchanId" wx:for-item="r" wx:for-index="idx">
+          <view class="timeline-item">
+            <view class="rank-badge rank-{{r.rank}}">{{r.rank}}</view>
+            <view class="timeline-idx">{{idx + 1}}</view>
+          </view>
+          <view wx:if="{{idx < result.ranks.length - 1}}" class="timeline-arrow">→</view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-section" wx:if="{{result.totalGames > 0}}">
+      <view class="section-title">📈 顺位统计</view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <view class="stat-value">{{result.rankCount[1] || 0}}</view>
+          <view class="stat-label">🥇 1位</view>
+        </view>
+        <view class="stat-card">
+          <view class="stat-value">{{result.rankCount[2] || 0}}</view>
+          <view class="stat-label">🥈 2位</view>
+        </view>
+        <view class="stat-card">
+          <view class="stat-value">{{result.rankCount[3] || 0}}</view>
+          <view class="stat-label">🥉 3位</view>
+        </view>
+        <view class="stat-card">
+          <view class="stat-value">{{result.rankCount[4] || 0}}</view>
+          <view class="stat-label">🥉 4位</view>
+        </view>
+        <view class="stat-card highlight">
+          <view class="stat-value">{{result.maxNo1Streak}}</view>
+          <view class="stat-label">最大连续非1</view>
+        </view>
+        <view class="stat-card {{result.currentNo1Streak > 0 ? 'warning' : ''}}">
+          <view class="stat-value">{{result.currentNo1Streak}}</view>
+          <view class="stat-label">当前连续非1</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 对局明细 -->
+    <view class="list-section" wx:if="{{result.ranks.length > 0}}">
+      <view class="section-title">📝 对局明细</view>
+      <view class="game-list">
+        <view wx:for="{{result.ranks}}" wx:key="hanchanId" wx:for-item="r" class="game-card">
+          <view class="game-header">
+            <view class="game-rank rank-{{r.rank}}">{{r.rank}}位</view>
+            <view class="game-score">{{r.calculatedScore > 0 ? '+' + r.calculatedScore : r.calculatedScore}}</view>
+            <view class="game-time">{{r._timeText}}</view>
+          </view>
+          <view class="game-meta">
+            <text>房间：{{r.roomCode || '未知'}}</text>
+            <text>座位：{{r.seat}}</text>
+          </view>
+          <view class="players-row">
+            <view wx:for="{{r.otherPlayers}}" wx:key="userId" wx:for-item="p" class="player-chip">
+              <text class="chip-rank">{{p.rank}}</text>
+              <text class="chip-name">{{p.nickname}}</text>
+              <text class="chip-score">{{p.calculatedScore > 0 ? '+' + p.calculatedScore : p.calculatedScore}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

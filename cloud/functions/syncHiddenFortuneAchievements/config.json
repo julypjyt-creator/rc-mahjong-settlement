@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "timeout": 60,
+  "triggers": [
+    {
+      "name": "syncHiddenFortuneAt230",
+      "type": "timer",
+      "config": "0 30 2 * * * *"
+    }
+  ]
+}

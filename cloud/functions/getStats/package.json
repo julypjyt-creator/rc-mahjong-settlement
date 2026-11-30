@@ -1,0 +1,8 @@
+{
+  "name": "getStats",
+  "version": "1.0.0",
+  "description": "获取当前用户战绩统计",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

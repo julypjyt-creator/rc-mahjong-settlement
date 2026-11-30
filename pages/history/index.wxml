@@ -1,0 +1,64 @@
+<view class="container home-theme-{{homeTheme}}">
+  <view class="section-head">
+    <text class="section-title">{{historyItems.length > 0 ? '共 ' + historyItems.length + ' 个房间' : '历史记录'}}</text>
+    <view class="fee-entry" bindtap="onTableFee">台费计算</view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载记录...</text>
+  </view>
+
+  <!-- Empty -->
+  <view wx:elif="{{historyItems.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无对局记录</text>
+    <text class="empty-sub">加入或创建一个房间开始记录</text>
+  </view>
+
+  <!-- Room list -->
+  <view wx:else class="history-list">
+    <view
+      wx:for="{{historyItems}}"
+      wx:key="id"
+      class="card room-card"
+      data-id="{{item.id}}"
+      bindtap="onViewRoom"
+    >
+      <!-- 第一行：房间码 + 状态 -->
+      <view class="card-top">
+        <view class="card-top-left">
+          <text class="room-code">房间 {{item.code}}</text>
+          <view wx:if="{{item.status === 'active'}}" class="status-pill">
+            <view class="status-dot"></view>
+            <text>进行中</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <!-- 四人得分表 -->
+      <view class="score-grid">
+        <view
+          wx:for="{{item.memberScores}}"
+          wx:key="userId"
+          class="score-cell"
+        >
+          <text class="score-name">{{item.nickname}}</text>
+          <view wx:if="{{item.hasYakuman}}" class="yakuman-dot"></view>
+          <text class="score-num {{item.totalScore > 0 ? 'pos' : item.totalScore < 0 ? 'neg' : ''}}">
+            {{item.totalScoreStr}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 统计信息 + 创建日期 -->
+      <view class="card-bottom">
+        <text class="meta-text">{{item.hanchanCount}} 半庄</text>
+        <text wx:if="{{item.displayDateStr}}" class="meta-date">创建于 {{item.displayDateStr}}</text>
+      </view>
+
+          </view>
+  </view>
+</view>

@@ -1,0 +1,388 @@
+<view class="container {{isDarkRoom ? 'theme-dark' : 'home-theme-' + homeTheme}}">
+  <!-- 海洋背景装饰（仅深色主题） -->
+  <view class="ocean-bg" wx:if="{{isDarkRoom}}">
+    <view class="ocean-ray ocean-ray-1"></view>
+    <view class="ocean-ray ocean-ray-3"></view>
+    <view class="ocean-ray ocean-ray-5"></view>
+    <view class="ocean-caustic ocean-caustic-1"></view>
+    <view class="ocean-caustic ocean-caustic-2"></view>
+    <view class="ocean-wave ocean-wave-1"></view>
+    <view class="ocean-wave ocean-wave-2"></view>
+    <view class="ocean-wave ocean-wave-3"></view>
+    <view class="ocean-wave ocean-wave-4"></view>
+    <view class="ocean-bubble ocean-bubble-1"></view>
+    <view class="ocean-bubble ocean-bubble-2"></view>
+    <view class="ocean-bubble ocean-bubble-3"></view>
+    <view class="ocean-bubble ocean-bubble-4"></view>
+    <view class="ocean-bubble ocean-bubble-5"></view>
+    <view class="ocean-bubble ocean-bubble-6"></view>
+    <view class="ocean-bubble ocean-bubble-7"></view>
+    <view class="ocean-bubble ocean-bubble-8"></view>
+    <view class="ocean-bubble ocean-bubble-9"></view>
+    <view class="ocean-bubble ocean-bubble-10"></view>
+    <view class="ocean-bubble ocean-bubble-11"></view>
+    <view class="ocean-bubble ocean-bubble-12"></view>
+    <view class="ocean-particle ocean-particle-1"></view>
+    <view class="ocean-particle ocean-particle-2"></view>
+    <view class="ocean-particle ocean-particle-3"></view>
+    <view class="ocean-particle ocean-particle-4"></view>
+    <view class="ocean-particle ocean-particle-5"></view>
+    <view class="ocean-particle ocean-particle-6"></view>
+    <view class="ocean-particle ocean-particle-7"></view>
+    <view class="ocean-particle ocean-particle-8"></view>
+    <view class="ocean-particle ocean-particle-9"></view>
+    <view class="ocean-particle ocean-particle-10"></view>
+    <view class="ocean-particle ocean-particle-11"></view>
+    <view class="ocean-particle ocean-particle-12"></view>
+  </view>
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载房间数据...</text>
+  </view>
+
+  <!-- Main content -->
+  <block wx:elif="{{room}}">
+
+    <!-- 状态栏 + 房间码（角落） -->
+    <view class="top-bar">
+      <view class="status-inline">
+        <text class="status-icon">👤</text>
+        <text class="status-text">{{memberCount}}/4 成员</text>
+      </view>
+      <view class="code-row">
+        <text wx:if="{{ruleModeLabel}}" class="rule-mode-tag">{{ruleModeLabel}}</text>
+        <view class="code-pill" bindtap="onCopyCode">
+          <text class="code-pill-text">{{room.code}}</text>
+          <text class="code-pill-copy">📋</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 创建日期 -->
+    <view class="room-date-row">
+      <text class="room-date-label">创建于</text>
+      <text class="room-date-value">{{roomCreatedAt}}</text>
+    </view>
+
+    <!-- ===== 累计总分：玩家卡片行 ===== -->
+    <view class="card players-card" wx:if="{{players.length > 0}}">
+      <text class="card-title">累计总分</text>
+      <scroll-view class="players-scroll" scroll-x="true">
+        <view class="players-row" style="width: {{playersScrollWidth}}rpx">
+          <view
+            wx:for="{{players}}"
+            wx:key="userId"
+            class="player-col {{item.userId === currentUser.id ? 'is-me' : ''}}"
+          >
+            <avatar-frame
+              wx:if="{{item.avatarUrl || item.nickname}}"
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              avatarFrameId="{{item.avatarFrameId}}"
+              size="72"
+            />
+            <view wx:else class="player-avatar-placeholder">{{item.nickname.slice(0, 2)}}</view>
+            <text class="player-name">{{item.nickname}}</text>
+            <text class="player-total {{item.totalScore > 0 ? 'pos' : item.totalScore < 0 ? 'neg' : ''}}">
+              {{item.scoreDisplay}}
+            </text>
+          </view>
+        </view>
+        <!-- 役满红点行（无边框，不影响分数对齐） -->
+        <view class="yakuman-dot-row" wx:if="{{showYakumanDots}}" style="width: {{playersScrollWidth}}rpx">
+          <view
+            wx:for="{{players}}"
+            wx:key="userId"
+            class="yakuman-dot-col {{item.userId === currentUser.id ? 'is-me' : ''}}"
+          >
+            <view wx:if="{{item.hasYakuman}}" class="yakuman-dot"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- ===== Bonus 模块（自定义键盘） ===== -->
+    <view class="card bonus-card" wx:if="{{players.length > 0}}">
+      <text class="card-title">Bonus</text>
+      <scroll-view class="players-scroll" scroll-x="true">
+        <view class="players-row" style="width: {{playersScrollWidth}}rpx">
+          <view
+            wx:for="{{players}}"
+            wx:key="userId"
+            class="player-col {{item.userId === currentUser.id ? 'is-me' : ''}}"
+          >
+            <text class="player-name">{{item.nickname}}</text>
+            <!-- 点击触发自定义键盘 -->
+            <view
+              class="bonus-trigger {{bonusInputValues[item.userId] !== undefined ? (bonusInputValues[item.userId][0] === '-' ? 'is-neg' : '') : (bonusValues[item.userId] < 0 ? 'is-neg' : '')}}"
+              data-userid="{{item.userId}}"
+              bindtap="onOpenBonusKeyboard"
+            >{{bonusInputValues[item.userId] !== undefined ? bonusInputValues[item.userId] : (bonusValues[item.userId] || 0)}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 对应玩家的自定义键盘（只有一个会显示） -->
+      <num-keyboard
+        wx:for="{{players}}"
+        wx:key="userId"
+        id="kbd-{{item.userId}}"
+        value="{{bonusInputValues[item.userId] !== undefined ? bonusInputValues[item.userId] : (bonusValues[item.userId] || 0)}}"
+        dark="{{isDarkRoom || homeTheme === 'noir'}}"
+        bind:input="onBonusKbdInput"
+        bind:close="onBonusKbdClose"
+        wx:if="{{bonusKeyboardUserId === item.userId}}"
+      />
+    </view>
+
+    <!-- 新增半庄 -->
+    <view class="card action-card" wx:if="{{!isDissolved}}">
+      <button
+        class="btn btn-hanchan {{canAddHanchan ? 'ready' : ''}}"
+        disabled="{{!canAddHanchan}}"
+        bindtap="onAddHanchan"
+      >新增半庄记录</button>
+      <text wx:if="{{!canAddHanchan}}" class="hint">等待4人全部加入...</text>
+    </view>
+
+    <!-- ===== 半庄表格：玩家为列 ===== -->
+    <view class="card game-table-card" wx:if="{{gameRows.length > 0}}">
+      <text class="card-title">半庄记录 ({{confirmedCount}}局)</text>
+
+      <scroll-view scroll-x class="table-scroll" wx:if="{{players.length > 0}}">
+        <view class="game-table" style="min-width: {{players.length * 155 + 75}}rpx">
+
+          <!-- 表头：玩家头像+昵称 -->
+          <view class="gt-header">
+            <view class="gt-col gt-col-label"></view>
+            <view
+              wx:for="{{players}}"
+              wx:key="userId"
+              class="gt-col gt-col-player {{item.userId === currentUser.id ? 'is-me' : ''}}"
+            >
+              <avatar-frame
+                wx:if="{{item.avatarUrl || item.nickname}}"
+                src="{{item.avatarUrl}}"
+                fallback="{{item.nickname}}"
+                avatarFrameId="{{item.avatarFrameId}}"
+                size="56"
+              />
+              <view wx:else class="gt-avatar-placeholder">{{item.nickname.slice(0, 2)}}</view>
+              <text class="gt-name">{{item.nickname}}</text>
+            </view>
+          </view>
+
+          <!-- 每局一行 -->
+          <view
+            wx:for="{{gameRows}}"
+            wx:key="id"
+            class="gt-row {{item.status === 'inputting' ? 'row-inputting' : ''}}"
+          >
+            <view class="gt-col gt-col-label">
+              <text class="gt-game-num">第{{item.index}}局</text>
+              <text wx:if="{{item.status === 'inputting'}}" class="gt-badge">录入中</text>
+              <text wx:elif="{{item.status === 'locked'}}" class="gt-badge locked">已锁定</text>
+            </view>
+
+            <view
+              wx:for="{{players}}"
+              wx:key="userId"
+              wx:for-item="p"
+              class="gt-col gt-col-cell"
+            >
+              <block wx:if="{{item.cells[p.userId].score !== null}}">
+                <text class="gt-score {{item.cells[p.userId].score > 0 ? 'pos' : item.cells[p.userId].score < 0 ? 'neg' : ''}}">
+                  {{item.cells[p.userId].scoreStr}}
+                </text>
+                <text wx:if="{{item.cells[p.userId].finalPoint !== null}}" class="gt-final-point">{{item.cells[p.userId].finalPoint}}</text>
+                <text class="gt-meta">{{RANK_LABELS[item.cells[p.userId].rank]}} · {{SEAT_LABELS[item.cells[p.userId].seat]}}</text>
+                <view wx:if="{{item.cells[p.userId].yakuman}}" class="yakuman-dot yakuman-dot-cell"></view>
+              </block>
+              <block wx:else>
+                <text class="gt-score pending">—</text>
+                <text wx:if="{{item.cells[p.userId].finalPoint !== null}}" class="gt-final-point">{{item.cells[p.userId].finalPoint}}</text>
+              </block>
+            </view>
+          </view>
+
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 解散 -->
+    <view class="card danger-card" wx:if="{{(isMember || isHistoryParticipant || isAdmin) && !isDissolved && !enterByCode}}">
+      <button class="btn btn-danger" bindtap="onDissolveRoom">解散房间</button>
+      <text class="danger-hint">解散后不可恢复，数据将被锁定</text>
+    </view>
+
+    <view wx:if="{{isDissolved}}" class="dissolved-notice">
+      <text>该房间已解散，仅供查看历史记录</text>
+    </view>
+
+    <!-- ===== 房间规则（底部） ===== -->
+    <view class="card rules-card">
+      <view class="rules-header" bindtap="onToggleRules">
+        <text class="card-title">房间规则</text>
+        <view class="rules-header-right">
+          <view wx:if="{{isOwner && !isDissolved}}" class="rules-edit-btn" catchtap="onEditRules">修改</view>
+          <text class="rules-arrow {{showRules ? 'open' : ''}}">▾</text>
+        </view>
+      </view>
+      <view wx:if="{{showRules}}" class="rules-body">
+        <view class="rules-grid">
+          <view class="rule-item rank-1">
+            <text class="rule-label">1位</text>
+            <text class="rule-value">{{room.rules.rankPoint1 >= 0 ? '+' : ''}}{{room.rules.rankPoint1}}</text>
+          </view>
+          <view class="rule-item rank-2">
+            <text class="rule-label">2位</text>
+            <text class="rule-value">{{room.rules.rankPoint2 >= 0 ? '+' : ''}}{{room.rules.rankPoint2}}</text>
+          </view>
+          <view class="rule-item rank-3">
+            <text class="rule-label">3位</text>
+            <text class="rule-value">{{room.rules.rankPoint3 >= 0 ? '+' : ''}}{{room.rules.rankPoint3}}</text>
+          </view>
+          <view class="rule-item rank-4">
+            <text class="rule-label">4位</text>
+            <text class="rule-value">{{room.rules.rankPoint4 >= 0 ? '+' : ''}}{{room.rules.rankPoint4}}</text>
+          </view>
+        </view>
+        <view class="rules-meta">
+          <view class="meta-item">
+            <text class="meta-label">倍数</text>
+            <text class="meta-value">×{{room.rules.multiplier}}</text>
+          </view>
+          <view class="meta-item">
+            <text class="meta-label">Bonus</text>
+            <text class="meta-value">{{room.rules.bonus}}</text>
+          </view>
+          <view class="meta-item">
+            <text class="meta-label">总分</text>
+            <text class="meta-value total">{{room.rules.totalPoint || 100000}}</text>
+          </view>
+        </view>
+        <view class="tie-rule">
+          <text class="meta-label">同分规则</text>
+          <text class="tie-value">{{room.rules.seatBreakTie ? '同分按座位排高低' : '同分平分顺位马点'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 集锦 ===== -->
+    <view class="card gallery-card">
+      <view class="gallery-header">
+        <text class="card-title">集锦</text>
+        <text class="gallery-count">{{galleryImages.length}}/5</text>
+      </view>
+
+      <!-- 上传按钮（仅成员可见） -->
+      <view wx:if="{{isMember && galleryImages.length < 5}}" class="gallery-upload-row">
+        <button class="gallery-upload-btn" bindtap="onChooseGalleryImage">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">添加图片</text>
+        </button>
+      </view>
+
+      <!-- 图片网格 -->
+      <view wx:if="{{galleryImages.length > 0}}" class="gallery-grid">
+        <view
+          wx:for="{{galleryImages}}"
+          wx:key="id"
+          class="gallery-item"
+          data-imageid="{{item.id}}"
+          bindtap="onPreviewGalleryImage"
+          bindlongpress="onLongPressGalleryImage"
+        >
+          <image
+            wx:if="{{item.tempUrl}}"
+            class="gallery-image"
+            src="{{item.tempUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="gallery-image-placeholder">
+            <text class="placeholder-icon">🖼</text>
+          </view>
+          <view class="gallery-item-meta">
+            <text class="gallery-uploader">{{item.uploaderName}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:elif="{{galleryImages.length === 0}}" class="gallery-empty">
+        <text>暂无集锦图片</text>
+      </view>
+
+      <view wx:if="{{isDissolved && galleryImages.length === 0}}" class="gallery-empty">
+        <text>暂无集锦图片</text>
+      </view>
+    </view>
+
+    <!-- ===== 留言墙（已屏蔽） ===== -->
+    <view class="card message-wall-card" wx:if="{{false}}">
+      <view class="message-wall-header">
+        <text class="card-title">留言墙</text>
+        <text class="msg-count">{{messages.length}} 条</text>
+      </view>
+
+      <!-- 输入区（房间成员 + 房间未解散） -->
+      <view wx:if="{{isMember && !isDissolved}}" class="msg-input-row">
+        <input
+          class="msg-input"
+          value="{{msgText}}"
+          placeholder="说点什么..."
+          maxlength="200"
+          bindinput="onMsgInput"
+          disabled="{{msgSending}}"
+        />
+        <button
+          class="msg-send-btn {{msgSending ? 'sending' : ''}}"
+          bindtap="onSendMessage"
+          disabled="{{msgSending}}"
+        >发送</button>
+      </view>
+      <view wx:elif="{{isDissolved}}" class="msg-locked-hint">
+        <text>房间已解散，留言墙已关闭</text>
+      </view>
+      <view wx:elif="{{!isMember}}" class="msg-locked-hint">
+        <text>仅房间成员可留言</text>
+      </view>
+
+      <!-- 留言列表 -->
+      <view wx:if="{{messages.length > 0}}" class="msg-list">
+        <view
+          wx:for="{{messages}}"
+          wx:key="_id"
+          class="msg-item"
+        >
+          <view class="msg-item-top">
+            <avatar-frame
+              wx:if="{{item.avatarUrl || item.nickname}}"
+              src="{{item.avatarUrl}}"
+              fallback="{{item.nickname}}"
+              size="64"
+            />
+            <view wx:else class="msg-avatar-placeholder">{{item.nickname ? item.nickname.slice(0,2) : '?'}}</view>
+            <view class="msg-meta">
+              <text class="msg-nickname">{{item.nickname || '玩家'}}</text>
+              <text class="msg-time">{{item.createdAtStr || ''}}</text>
+            </view>
+            <!-- 自己的留言可删除 -->
+            <view
+              wx:if="{{item.userId === currentUser.id}}"
+              class="msg-delete"
+              data-id="{{item._id}}"
+              bindtap="onDeleteMessage"
+            >
+              <text>删除</text>
+            </view>
+          </view>
+          <text class="msg-content">{{item.content}}</text>
+        </view>
+      </view>
+      <view wx:else class="msg-empty">
+        <text>暂无留言</text>
+      </view>
+    </view>
+  </block>
+</view>

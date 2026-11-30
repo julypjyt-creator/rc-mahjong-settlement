@@ -1,0 +1,66 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 当前选中 -->
+    <view class="current-section">
+      <text class="section-title">当前头像框</text>
+      <view class="current-preview">
+        <avatar-frame
+          src="{{userAvatar}}"
+          fallback="{{userNickname}}"
+          avatarFrameId="{{currentFrameId}}"
+          size="120"
+        />
+        <text class="current-name">{{currentFrameName || '无（默认）'}}</text>
+      </view>
+    </view>
+
+    <!-- 头像框列表 -->
+    <view class="section-title">可选头像框</view>
+    <view class="frames-grid">
+      <!-- 无框选项 -->
+      <view
+        class="frame-item {{!currentFrameId ? 'selected' : ''}}"
+        bindtap="onSelectFrame"
+        data-id=""
+      >
+        <view class="frame-preview">
+          <avatar-frame
+            src="{{userAvatar}}"
+            fallback="{{userNickname}}"
+            size="88"
+          />
+        </view>
+        <text class="frame-name">无（默认）</text>
+      </view>
+
+      <!-- 头像框选项 -->
+      <view
+        wx:for="{{frames}}"
+        wx:key="_id"
+        class="frame-item {{currentFrameId === item._id ? 'selected' : ''}}"
+        bindtap="onSelectFrame"
+        data-id="{{item._id}}"
+      >
+        <view class="frame-preview">
+          <avatar-frame
+            src="{{userAvatar}}"
+            fallback="{{userNickname}}"
+            avatarFrameId="{{item._id}}"
+            size="88"
+          />
+        </view>
+        <text class="frame-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{frames.length === 0 && !loading}}" class="empty-state">
+      <text class="empty-text">暂无可选头像框</text>
+    </view>
+  </block>
+</view>

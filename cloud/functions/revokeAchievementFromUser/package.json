@@ -1,0 +1,9 @@
+{
+  "name": "revokeAchievementFromUser",
+  "version": "1.0.0",
+  "description": "管理员收回用户的某项成就",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

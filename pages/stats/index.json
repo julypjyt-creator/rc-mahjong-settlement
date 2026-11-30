@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "avatar-frame": "/components/avatar-frame/avatar-frame"
+  },
+  "enablePullDownRefresh": true,
+  "navigationBarTitleText": "战绩统计"
+}

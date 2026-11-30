@@ -1,0 +1,9 @@
+{
+  "name": "deleteGalleryImage",
+  "version": "1.0.0",
+  "description": "删除集锦图片",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

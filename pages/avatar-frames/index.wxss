@@ -1,0 +1,102 @@
+.container {
+  padding: 24rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* ===== 当前选中 ===== */
+.current-section {
+  margin-bottom: 32rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+  display: block;
+}
+.current-review {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.current-name {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+/* ===== 头像框网格 ===== */
+.frames-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+.frame-item {
+  width: calc(33.33% - 16rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 3rpx solid transparent;
+  transition: border-color 0.2s;
+}
+.frame-item.selected {
+  border-color: #07c160;
+  background: #f0faf3;
+}
+.frame-review {
+  width: 120rpx;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+.frame-name {
+  font-size: 22rpx;
+  color: #666;
+}
+.frame-item.selected .frame-name {
+  color: #07c160;
+  font-weight: 600;
+}
+
+/* ===== Loading / Empty ===== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #eee;
+  border-top-color: #07c160;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16rpx;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+}
+.empty-state {
+  display: flex;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}

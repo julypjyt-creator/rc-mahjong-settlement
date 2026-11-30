@@ -1,0 +1,9 @@
+{
+  "name": "getHeadToHeadStats",
+  "version": "1.0.0",
+  "description": "玩家两两对战综点矩阵导出",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

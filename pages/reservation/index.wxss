@@ -1,0 +1,463 @@
+/* ===== 约桌预约一级界面 ===== */
+.container {
+  padding: 24rpx 24rpx 60rpx;
+  min-height: 100vh;
+  background: #f7f7f7;
+}
+
+/* 新建按钮：莫兰迪绿通栏 */
+.create-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #A3B899, #7D9468);
+  color: #fff;
+  border-radius: 16rpx;
+  padding: 26rpx 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(125, 148, 104, 0.3);
+}
+
+.create-btn-plus {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 状态框 */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-box {
+  padding-top: 160rpx;
+}
+
+.state-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.state-sub {
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 12rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e0e0e0;
+  border-top-color: #7D9468;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 预约卡片 ===== */
+.rsv-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 28rpx 24rpx;
+  margin-top: 24rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s;
+}
+
+/* 分享卡片定位高亮 */
+.rsv-card.highlight {
+  box-shadow: 0 0 0 4rpx #A3B899, 0 4rpx 16rpx rgba(125, 148, 104, 0.35);
+}
+
+.rsv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rsv-when {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-right: 16rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 右上角：分享给好友 + 日期标签 */
+.rsv-top-right {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  flex-shrink: 0;
+}
+
+/* 分享按钮（button 重置成纯文字链） */
+.rsv-share-mini {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 22rpx;
+  color: #7D9468;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+.rsv-share-mini::after {
+  border: none;
+}
+
+.rsv-tag {
+  font-size: 22rpx;
+  color: #7D9468;
+  background: #F2F5F0;
+  border: 1rpx solid #d8e2d4;
+  border-radius: 20rpx;
+  padding: 4rpx 18rpx;
+}
+
+.rsv-tag.tag-today {
+  background: #7D9468;
+  color: #fff;
+  border-color: #7D9468;
+}
+
+.rsv-creator {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+}
+
+.rsv-creator-avatar {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.rsv-creator-placeholder {
+  background: #e5e9e2;
+  color: #7D9468;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.rsv-creator-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.rsv-members {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.rsv-avatars {
+  display: flex;
+}
+
+.rsv-av {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 3rpx solid #fff;
+  margin-right: -12rpx;
+  background: #cfd8cf;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #556;
+}
+
+.rsv-av image {
+  width: 100%;
+  height: 100%;
+}
+
+.rsv-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.rsv-note {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #888;
+  background: #fafaf7;
+  border-radius: 10rpx;
+  padding: 12rpx 16rpx;
+}
+
+/* ===== 操作区：一行三项 ===== */
+.rsv-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.rsv-btn {
+  flex: 1;
+  text-align: center;
+  border-radius: 12rpx;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* button 重置 */
+.rsv-btn::after {
+  border: none;
+}
+
+.btn-join {
+  background: #F2F5F0;
+  color: #7D9468;
+  border: 1rpx solid #A3B899;
+}
+
+.btn-joined {
+  background: #A3B899;
+  color: #fff;
+  border: 1rpx solid #A3B899;
+  /* 与「编辑」同排 → 略收字号防挤压 */
+  font-size: 24rpx;
+}
+
+/* 编辑 / 取消：固定窄宽度 */
+.btn-edit,
+.btn-cancel {
+  flex: 0 0 auto;
+  padding: 14rpx 26rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.btn-edit {
+  background: #F2F5F0;
+  color: #7D9468;
+  border: 1rpx solid #A3B899;
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #cc6666;
+  border: 1rpx solid #eee;
+}
+
+.list-foot {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #c0c0c0;
+  margin-top: 30rpx;
+}
+
+/* ===== 参与人员弹窗 ===== */
+.dt-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dt-sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  animation: sheet-up 0.25s ease;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.dt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dt-when {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.dt-close {
+  font-size: 32rpx;
+  color: #bbb;
+  padding: 0 8rpx;
+}
+
+.dt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.dt-note {
+  color: #666;
+}
+
+.dt-sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 0 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.dt-count {
+  font-size: 24rpx;
+  color: #7D9468;
+  font-weight: 500;
+}
+
+.dt-list {
+  flex: 1;
+  max-height: 46vh;
+}
+
+.dt-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.dt-row:last-child {
+  border-bottom: none;
+}
+
+.dt-av {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.dt-av-ph {
+  background: #e5e9e2;
+  color: #7D9468;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.dt-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.dt-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.dt-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.dt-badge {
+  font-size: 18rpx;
+  border-radius: 12rpx;
+  padding: 2rpx 12rpx;
+}
+
+.dt-badge-owner {
+  background: #7D9468;
+  color: #fff;
+}
+
+.dt-badge-me {
+  background: #F2F5F0;
+  color: #7D9468;
+  border: 1rpx solid #A3B899;
+}
+
+.dt-id {
+  display: block;
+  font-size: 20rpx;
+  color: #b0b0b0;
+  margin-top: 4rpx;
+  font-family: "SF Mono", Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dt-empty {
+  text-align: center;
+  color: #c0c0c0;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}
+
+.dt-tip {
+  display: block;
+  text-align: center;
+  font-size: 20rpx;
+  color: #c8c8c8;
+  margin-top: 16rpx;
+}
+
+/* 弹窗底部：生成海报 */
+.dt-foot {
+  margin-top: 20rpx;
+}
+
+.dt-poster-btn {
+  background: linear-gradient(135deg, #A3B899, #7D9468);
+  color: #fff;
+  text-align: center;
+  border-radius: 14rpx;
+  padding: 22rpx 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(125, 148, 104, 0.28);
+}

@@ -1,0 +1,466 @@
+.tf-page {
+  min-height: 100vh;
+  padding-bottom: 20rpx;
+  background: var(--bg-page, #f5f5f5);
+}
+
+/* ===== 导航 ===== */
+.tf-nav {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx 8rpx;
+}
+
+.tf-back {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tf-nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-right: 80rpx;
+}
+
+/* ===== 卡片 ===== */
+.tf-card {
+  margin: 20rpx;
+  padding: 28rpx 32rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.tf-card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.tf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tf-head-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.tf-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 全选 / 取消全选 */
+.tf-select-all {
+  padding: 4rpx 20rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #2c2c2c;
+  border: 1rpx solid #2c2c2c;
+  border-radius: 999rpx;
+}
+
+.tf-select-all-hover {
+  color: #fff;
+  background: #2c2c2c;
+}
+
+/* ===== 时间区间 ===== */
+.tf-row {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  gap: 12rpx;
+}
+
+.tf-row-label {
+  width: 72rpx;
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.tf-pick {
+  padding: 14rpx 22rpx;
+  font-size: 26rpx;
+  color: #1a1a1a;
+  background: #f7f8fa;
+  border-radius: 10rpx;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.tf-quick {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 26rpx;
+}
+
+.tf-quick-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  color: #666;
+  background: #f7f8fa;
+  border-radius: 10rpx;
+}
+
+.tf-quick-btn.on {
+  color: #fff;
+  background: #2c2c2c;
+}
+
+/* ===== 房间列表 ===== */
+.tf-hint-block {
+  padding: 60rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+.tf-room-list {
+  margin-top: 20rpx;
+}
+
+.tf-room {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  background: #fcfcfc;
+}
+
+.tf-room.tf-room-on {
+  border-color: #2c2c2c;
+  background: #f5f5f5;
+}
+
+.tf-room-check {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 50%;
+  font-size: 24rpx;
+  line-height: 40rpx;
+  text-align: center;
+  color: #fff;
+  background: #fff;
+}
+
+.tf-room.tf-room-on .tf-room-check {
+  background: #2c2c2c;
+  border-color: #2c2c2c;
+}
+
+.tf-room-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-room-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tf-room-code {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.tf-room-hanchan {
+  font-size: 24rpx;
+  color: #d4a843;
+}
+
+.tf-room-time {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.tf-room-members {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 台费输入 ===== */
+.tf-fee {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tf-fee-symbol {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-right: 12rpx;
+}
+
+.tf-fee-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.tf-modes {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 26rpx;
+}
+
+.tf-mode-btn {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: #666;
+  background: #f7f8fa;
+  border-radius: 10rpx;
+}
+
+.tf-mode-btn.on {
+  color: #fff;
+  background: #2c2c2c;
+}
+
+.tf-mode-tip {
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #999;
+}
+
+/* ===== 底部按钮 ===== */
+.tf-footer {
+  padding: 20rpx 20rpx 0;
+}
+
+.tf-footer-space {
+  height: 40rpx;
+}
+
+.tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #fff;
+  background: #2c2c2c;
+  border-radius: 12rpx;
+}
+
+.tf-btn.disabled {
+  background: #ccc;
+}
+
+.tf-btn-ghost {
+  color: #2c2c2c;
+  background: #f2f2f2;
+}
+
+/* ===== 结果弹层 ===== */
+.tf-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.tf-sheet {
+  width: 100%;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tf-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 12rpx;
+}
+
+.tf-sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.tf-sheet-close {
+  font-size: 32rpx;
+  color: #bbb;
+  padding: 0 8rpx;
+}
+
+.tf-summary {
+  padding: 8rpx 32rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tf-summary-main {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+}
+
+.tf-summary-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.tf-summary-fee {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.tf-summary-meta {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.tf-summary-tag {
+  font-size: 22rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.tf-sheet-body {
+  flex: 1;
+  max-height: 48vh;
+  /* ⚠️ 不给 scroll-view 加 padding：小程序 scroll-view 内容按视口全宽布局，
+     右侧 padding 会被挤出可视区，右对齐内容（金额）会被裁切。
+     左右留白由内部元素的 margin 提供。 */
+}
+
+.tf-room-alloc {
+  margin: 0 32rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tf-alloc-row {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0;
+  font-size: 24rpx;
+}
+
+.tf-alloc-code {
+  width: 140rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.tf-alloc-info {
+  flex: 1;
+  color: #999;
+}
+
+.tf-alloc-amount {
+  color: #666;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.tf-member-list {
+  margin: 0 32rpx;
+  padding: 12rpx 0;
+}
+
+.tf-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f7f7f7;
+}
+
+.tf-member-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-member-name {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-member-detail {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #aaa;
+}
+
+.tf-member-amount {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+  flex-shrink: 0;
+  margin-left: 24rpx;
+  text-align: right;
+}
+
+.tf-check {
+  margin: 0 32rpx;
+  padding: 20rpx 0 8rpx;
+  font-size: 20rpx;
+  color: #aaa;
+  text-align: center;
+}
+
+.tf-sheet-foot {
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 32rpx 32rpx;
+}
+
+.tf-sheet-foot .tf-btn {
+  flex: 1;
+}

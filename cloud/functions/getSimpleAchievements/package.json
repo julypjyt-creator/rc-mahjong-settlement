@@ -1,0 +1,9 @@
+{
+  "name": "getSimpleAchievements",
+  "version": "1.0.0",
+  "description": "简化版成就查询，只按 userId 查",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,61 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载进行中房间...</text>
+  </view>
+
+  <!-- Empty -->
+  <view wx:elif="{{roomList.length === 0}}" class="empty-state">
+    <text class="empty-icon">🏠</text>
+    <text class="empty-text">暂无进行中的房间</text>
+    <text class="empty-sub">当前没有进行中的对局</text>
+  </view>
+
+  <!-- ===== 经典模式 ===== -->
+  <view wx:else class="history-list">
+    <text class="section-title">共 {{roomList.length}} 个进行中的房间</text>
+
+    <view
+      wx:for="{{roomList}}"
+      wx:key="id"
+      class="card room-card"
+      data-id="{{item.id}}"
+      bindtap="onViewRoom"
+    >
+      <!-- 第一行：房间码 + 状态 + 规则模式 -->
+      <view class="card-top">
+        <view class="card-top-left">
+          <text class="room-code">房间 {{item.code}}</text>
+          <view class="status-pill">
+            <view class="status-dot"></view>
+            <text>进行中</text>
+          </view>
+        </view>
+        <text wx:if="{{item.ruleModeLabel}}" class="lobby-mode-tag lobby-mode-{{item.ruleModeKey}}">{{item.ruleModeLabel}}</text>
+        <text class="arrow">›</text>
+      </view>
+
+      <!-- 四人得分表 -->
+      <view class="score-grid">
+        <view
+          wx:for="{{item.memberScores}}"
+          wx:key="userId"
+          class="score-cell"
+        >
+          <text class="score-name">{{item.nickname}}</text>
+          <view wx:if="{{item.hasYakuman}}" class="yakuman-dot"></view>
+          <text class="score-num {{item.totalScore > 0 ? 'pos' : item.totalScore < 0 ? 'neg' : ''}}">
+            {{item.totalScoreStr}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 统计信息 + 创建日期 -->
+      <view class="card-bottom">
+        <text class="meta-text">{{item.hanchanCount}} 半庄</text>
+        <text wx:if="{{item.displayDateStr}}" class="meta-date">创建于 {{item.displayDateStr}}</text>
+      </view>
+    </view>
+  </view>
+</view>

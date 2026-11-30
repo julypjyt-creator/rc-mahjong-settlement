@@ -1,0 +1,39 @@
+{
+  "name": "mahjong-settlement",
+  "version": "1.0.0",
+  "description": "线下立直麻将半庄结算小程序 · 微信小程序原生 + 云开发，支持按模块装配",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "mahjong",
+    "riichi",
+    "hanchan",
+    "settlement",
+    "wechat-miniprogram",
+    "cloudbase"
+  ],
+  "scripts": {
+    "probe": "node scripts/check-env.js --probe",
+    "wizard": "node scripts/build-wizard.js",
+    "assemble": "node scripts/assemble.js",
+    "restore": "node scripts/assemble.js --restore",
+    "check": "node scripts/check-env.js",
+    "verify": "node scripts/check-env.js --verify",
+    "audit:data": "node scripts/check-env.js --data",
+    "collections": "node scripts/init-collections.js",
+    "deploy": "node scripts/deploy-functions.js",
+    "shots": "node scripts/gen-shot-placeholders.js",
+    "preflight": "node scripts/preflight.js",
+    "test": "node test/homeThemes.test.js && node test/tableFee.test.js && node test/tableFeeSelect.test.js && node test/roomPlayersScroll.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "timeout": 60,
+  "triggers": [
+    {
+      "name": "dailyScoreAuditAt2",
+      "type": "timer",
+      "config": "0 0 2 * * * *"
+    }
+  ]
+}

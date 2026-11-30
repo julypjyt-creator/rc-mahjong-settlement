@@ -1,0 +1,9 @@
+{
+  "name": "clearTestFlag",
+  "version": "1.0.0",
+  "description": "清除房间 isTest 标记，把测试房间恢复为正式数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

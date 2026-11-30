@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "创建房间",
+  "usingComponents": {
+    "num-keyboard": "/components/num-keyboard/num-keyboard"
+  }
+}

@@ -1,0 +1,360 @@
+<view class="container home-theme-{{homeTheme}}">
+  <!-- Loading -->
+  <view wx:if="{{loading && !currentUser}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- ===== 顶部右侧轻量入口：版本公告 + 首页风格 ===== -->
+  <view class="home-top-actions">
+    <view class="home-theme-entry announce-entry" bindtap="onOpenAnnouncement">
+      <text class="announce-dot" wx:if="{{announceUnread}}"></text>
+      <text class="home-theme-entry-icon">📢</text>
+      <text>版本公告</text>
+    </view>
+    <view class="home-theme-entry" bindtap="onOpenHomeThemeSwitcher">
+      <text class="home-theme-entry-icon">⇄</text>
+      <text>风格</text>
+    </view>
+  </view>
+
+  <!-- ===== 头部：用户信息 ===== -->
+  <view class="header" wx:if="{{currentUser}}" bindtap="onNavigateProfile">
+    <view class="avatar-wrap">
+      <image
+        wx:if="{{currentUser.avatarUrl}}"
+        class="avatar"
+        src="{{currentUser.avatarUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="avatar-placeholder">{{currentUser.nickname.slice(0, 2)}}</view>
+      <view class="avatar-edit-badge">✏️</view>
+    </view>
+    <view class="header-info">
+      <text class="nickname">{{currentUser.nickname}}</text>
+      <text class="subtitle">点击设置头像和昵称</text>
+    </view>
+  </view>
+
+  <!-- ===== 活跃房间卡片 ===== -->
+  <view wx:if="{{activeRoom}}" class="card active-room-card" bindtap="onNavigateCurrentRoom">
+    <view class="ar-top">
+      <text class="ar-label">当前房间</text>
+      <view class="ar-status-pill">
+        <view class="ar-dot"></view>
+        <text>进行中</text>
+      </view>
+    </view>
+
+    <text class="ar-code">房间 {{activeRoom.code}}</text>
+
+    <view class="ar-score">
+      <text class="ar-score-label">我的累计</text>
+      <text class="ar-score-value {{activeRoom.myTotalScore > 0 ? 'pos' : activeRoom.myTotalScore < 0 ? 'neg' : ''}}">
+        {{activeRoom.myTotalScoreStr}}
+      </text>
+    </view>
+
+    <view class="ar-meta">
+      <text class="ar-meta-item">{{activeRoom.memberCount}}/4 人</text>
+      <text class="ar-meta-sep">·</text>
+      <text class="ar-meta-item">{{activeRoom.hanchanCount}} 半庄</text>
+      <text class="ar-meta-sep">·</text>
+      <text class="ar-meta-item">{{formatDate(activeRoom.updatedAt)}}</text>
+    </view>
+
+    <view class="ar-enter">
+      <text>进入房间</text>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="ar-exit" catchtap="onExitRoom">
+      <text>退出房间</text>
+    </view>
+  </view>
+
+  <!-- ===== 今日签运 + 收集度 ===== -->
+  <view class="fortune-row">
+    <view class="fortune-card {{fortuneData.alreadyDrawn ? 'fortune-drawn' : ''}}" bindtap="onTapFortune">
+      <view class="fortune-left">
+        <text class="fortune-emoji">{{fortuneData.alreadyDrawn ? fortuneData.fortune.emoji : '🎋'}}</text>
+      </view>
+      <view class="fortune-center">
+        <text class="fortune-title">今日签运</text>
+        <text class="fortune-desc" wx:if="{{!fortuneData.alreadyDrawn}}">点击抽取今日牌运</text>
+        <text class="fortune-desc" wx:elif="{{fortuneData.fortune.type === 'quote'}}">名人名言名场景 · 点击查看</text>
+        <text class="fortune-desc" wx:else>{{fortuneData.fortune.level}} · {{fortuneData.fortune.title}}</text>
+      </view>
+      <text class="fortune-arrow">{{fortuneData.remainingDraws > 0 ? '再抽' : (fortuneData.alreadyDrawn ? '查看' : '抽签')}}</text>
+    </view>
+    <view class="fortune-collection-btn" bindtap="onNavigateFortuneCollection">
+      <text class="collection-icon">📖</text>
+      <text class="collection-label">收集度</text>
+    </view>
+  </view>
+
+  <!-- ===== 快捷操作 ===== -->
+  <view class="section">
+    <text class="section-title">快捷操作</text>
+
+    <view class="card action-card">
+      <view
+        class="action-item"
+        bindtap="onNavigateCreateRoom"
+      >
+        <view class="action-icon create-icon">+</view>
+        <view class="action-info">
+          <text class="action-title">创建房间</text>
+          <text class="action-desc">设置规则并邀请好友</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view
+        class="action-item"
+        bindtap="onNavigateJoinRoom"
+      >
+        <view class="action-icon join-icon">#</view>
+        <view class="action-info">
+          <text class="action-title">加入房间</text>
+          <text class="action-desc">输入四位房间码</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view
+        class="action-item"
+        bindtap="onNavigateReservation"
+      >
+        <view class="action-icon reserve-icon">📅</view>
+        <view class="action-info">
+          <text class="action-title">预约房间</text>
+          <text class="action-desc">发起牌局预约，凑人开桌</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view
+        class="action-item my-reservation-quick"
+        bindtap="onNavigateMyReservations"
+      >
+        <view class="action-icon mine-icon">我</view>
+        <view class="action-info">
+          <text class="action-title">我的预约</text>
+          <text class="action-desc">查看我发起或加入的牌局</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 我的预约（简略版，点击穿透到预约页；取消/过期自动消失） ===== -->
+  <view wx:if="{{myReservations.length > 0}}" class="card my-rsv-card">
+    <view class="my-rsv-title-row">
+      <text class="my-rsv-title">我的预约</text>
+      <view class="my-rsv-more" bindtap="onNavigateMyReservations">
+        <text>全部</text>
+        <text class="my-rsv-more-arrow">›</text>
+      </view>
+    </view>
+    <view
+      wx:for="{{myReservations}}"
+      wx:key="id"
+      class="my-rsv-item"
+      bindtap="onTapMyReservation"
+      data-rid="{{item.id}}"
+    >
+      <view class="my-rsv-info">
+        <text class="my-rsv-when">{{item.dateLabel}}</text>
+        <text class="my-rsv-meta">{{item.creatorName}}发起 · 已约{{item.joinedCount}}人{{item.note ? ' · ' + item.note : ''}}</text>
+      </view>
+      <text wx:if="{{item.mine}}" class="my-rsv-badge badge-mine">我发起</text>
+      <text wx:elif="{{item.joined}}" class="my-rsv-badge badge-joined">已加入</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ===== 使用说明 ===== -->
+  <view class="card tip-card">
+    <text class="tip-title">使用说明</text>
+    <view class="tip-steps">
+      <view class="tip-step">
+        <text class="tip-num">1</text>
+        <text class="tip-step-text">创建或加入房间</text>
+      </view>
+      <view class="tip-step">
+        <text class="tip-num">2</text>
+        <text class="tip-step-text">四人到齐后新增半庄记录</text>
+      </view>
+      <view class="tip-step">
+        <text class="tip-num">3</text>
+        <text class="tip-step-text">每人选择座位并录入最终点数</text>
+      </view>
+      <view class="tip-step">
+        <text class="tip-num">4</text>
+        <text class="tip-step-text">系统校验后自动结算得分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 卡牌收集 ===== -->
+  <view class="card-entry" bindtap="onNavigateCardAlbum">
+    <view class="ce-fan">
+      <image class="ce-fan-item ce-fan-c3" src="/assets/images/cards/033.jpg" mode="aspectFill" />
+      <image class="ce-fan-item ce-fan-c2" src="/assets/images/cards/008.jpg" mode="aspectFill" />
+      <image class="ce-fan-item ce-fan-c1" src="/assets/images/cards/013.jpg" mode="aspectFill" />
+    </view>
+    <view class="ce-body">
+      <view class="ce-title-row">
+        <text class="ce-title">卡牌收集</text>
+        <text class="ce-new">NEW</text>
+      </view>
+      <text class="ce-sub">TABLE LEGENDS · VOL.01</text>
+      <view class="ce-prog">
+        <view class="ce-bar">
+          <view class="ce-bar-fill" style="width: {{cardStat.percent}}%"></view>
+        </view>
+        <text class="ce-num">{{cardStat.owned}} / {{cardStat.total}}</text>
+      </view>
+    </view>
+    <text class="ce-lock">🔒</text>
+  </view>
+  <text class="ce-foot">输入四位密码开启 · 每次进入都需验证</text>
+
+  <!-- ===== 当前版本更新 ===== -->
+  <view class="card changelog-card" wx:if="{{changelog}}">
+    <text class="changelog-title">当前版本更新</text>
+    <text class="changelog-content">{{changelog.content}}</text>
+    <text class="changelog-date">{{changelog.updatedAtStr}}</text>
+  </view>
+</view>
+
+<!-- ===== 版本公告弹窗 ===== -->
+<view class="announce-overlay home-theme-{{homeTheme}}" wx:if="{{announceVisible}}" bindtap="onCloseAnnouncement">
+  <view class="announce-modal" catchtap="noop">
+    <view class="announce-close" catchtap="onCloseAnnouncement">✕</view>
+
+    <view class="announce-head">
+      <text class="announce-kicker">VERSION NOTE</text>
+      <view class="announce-ver-row">
+        <text class="announce-ver" wx:if="{{announce.version}}">v{{announce.version}}</text>
+        <text class="announce-date">{{announce.dateStr}}</text>
+      </view>
+      <text class="announce-title">{{announce.title}}</text>
+    </view>
+
+    <scroll-view scroll-y class="announce-body">
+      <view
+        class="announce-item"
+        wx:for="{{announce.items}}"
+        wx:key="*this"
+      >
+        <text class="announce-item-dot"></text>
+        <text class="announce-item-text">{{item}}</text>
+      </view>
+      <text wx:if="{{!announce.items.length}}" class="announce-empty">这条公告还没有填写更新内容</text>
+    </scroll-view>
+
+    <!-- 历史版本 -->
+    <view class="announce-history" wx:if="{{annoHistory.length > 0}}">
+      <view class="announce-history-toggle" catchtap="onToggleHistory">
+        <text>历史版本 · {{annoHistory.length}}</text>
+        <text class="announce-history-arrow {{historyOpen ? 'open' : ''}}">›</text>
+      </view>
+      <view wx:if="{{historyOpen}}" class="announce-history-list">
+        <view
+          class="announce-hist-item"
+          wx:for="{{annoHistory}}"
+          wx:key="id"
+          catchtap="onPickHistory"
+          data-id="{{item.id}}"
+        >
+          <text class="announce-hist-ver">{{item.verLabel}}</text>
+          <text class="announce-hist-title">{{item.title}}</text>
+          <text class="announce-hist-date">{{item.dateStr}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="announce-actions">
+      <view wx:if="{{announceCanManage}}" class="announce-btn ghost" catchtap="onManageAnnouncement">管理公告</view>
+      <view class="announce-btn primary" catchtap="onCloseAnnouncement">知道了</view>
+    </view>
+  </view>
+</view>
+
+<!-- ===== 签运弹窗 ===== -->
+<view class="fortune-overlay home-theme-{{homeTheme}}" wx:if="{{fortuneModalVisible}}" bindtap="onCloseFortune">
+  <view class="fortune-modal" catchtap="">
+    <!-- 关闭按钮 -->
+    <view class="fortune-close" catchtap="onCloseFortune">✕</view>
+
+    <!-- 抽签前：点击竹签 -->
+    <view class="fortune-predraw" wx:if="{{!fortuneDrawing && !fortuneData.fortune}}">
+      <view class="fortune-tap-icon" catchtap="onShakeFortune">🎋</view>
+      <text class="fortune-tap-hint">点击竹签抽取今日运势</text>
+    </view>
+
+    <!-- 摇晃中 -->
+    <view class="fortune-drawing" wx:if="{{fortuneDrawing}}">
+      <view class="fortune-shake">🎋</view>
+      <text class="fortune-drawing-text">摇晃中...</text>
+    </view>
+
+    <!-- 签运结果 -->
+    <view class="fortune-result" wx:if="{{!fortuneDrawing && fortuneData.fortune}}">
+      <!-- 分支一：签 -->
+      <block wx:if="{{fortuneData.fortune.type !== 'quote'}}">
+        <view class="fortune-level-badge" style="background: {{fortuneData.fortune.color}}">
+          <text class="fortune-level-emoji">{{fortuneData.fortune.emoji}}</text>
+          <text class="fortune-level-text">{{fortuneData.fortune.level}}</text>
+        </view>
+
+        <text class="fortune-result-title">{{fortuneData.fortune.title}}</text>
+
+        <view class="fortune-verse-box">
+          <text class="fortune-verse">{{fortuneData.fortune.verse}}</text>
+        </view>
+
+        <view class="fortune-revelation-box">
+          <text class="fortune-revelation-label">启示</text>
+          <text class="fortune-revelation">{{fortuneData.fortune.revelation}}</text>
+        </view>
+      </block>
+
+      <!-- 分支二：名人名言 -->
+      <block wx:else>
+        <view class="fortune-level-badge quote-badge" style="background: {{fortuneData.fortune.color}}">
+          <text class="fortune-level-emoji">{{fortuneData.fortune.emoji}}</text>
+        </view>
+
+        <text class="fortune-result-title quote-label">{{fortuneData.fortune.label}}</text>
+
+        <view class="fortune-verse-box quote-box">
+          <text class="quote-mark">“</text>
+          <text class="fortune-verse quote-text">{{fortuneData.fortune.text}}</text>
+          <text class="quote-author">—— {{fortuneData.fortune.author}}</text>
+        </view>
+
+        <view class="fortune-revelation-box">
+          <text class="fortune-revelation-label">解读</text>
+          <text class="fortune-revelation">{{fortuneData.fortune.revelation}}</text>
+        </view>
+      </block>
+
+      <!-- 强欲之壶：额外抽签机会提示 -->
+      <view class="greed-pot-tip" wx:if="{{fortuneData.fortune.extraDraws > 0}}">
+        <text class="greed-pot-text">🏺 强欲之壶生效 · 今日额外获得 {{fortuneData.fortune.extraDraws}} 次抽签机会</text>
+      </view>
+
+      <text class="fortune-tip" wx:if="{{fortuneData.remainingDraws > 0}}">今日还可再抽 {{fortuneData.remainingDraws}} 次</text>
+      <text class="fortune-tip" wx:elif="{{!fortuneData.alreadyDrawn}}">今日已抽签，明日再来</text>
+      <text class="fortune-tip" wx:else>今日已抽签结果</text>
+
+      <!-- 再抽一次（强欲之壶给的次数） -->
+      <view class="fortune-again-btn" wx:if="{{fortuneData.remainingDraws > 0}}" catchtap="onShakeFortune">
+        再抽一次（剩 {{fortuneData.remainingDraws}} 次）
+      </view>
+    </view>
+  </view>
+</view>

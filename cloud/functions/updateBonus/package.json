@@ -1,0 +1,9 @@
+{
+  "name": "updateBonus",
+  "version": "1.0.0",
+  "description": "更新房间中用户的 bonus 值",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

@@ -1,0 +1,1226 @@
+.container {
+  padding: 0 24rpx 120rpx;
+}
+
+/* ===== Loading ===== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 24rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+/* ===== Top bar（状态 + 角落房间码） ===== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+}
+
+.status-inline {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* 房间码 + 规则标签 行 */
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+/* 规则模式标签 */
+.rule-mode-tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  white-space: nowrap;
+}
+
+.rule-mode-tag.mode-default {
+  background: linear-gradient(135deg, #a8b2c0, #8e99a8);
+}
+
+.rule-mode-tag.mode-m {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.rule-mode-tag.mode-high {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.rule-mode-tag.mode-c {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+.code-pill {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+  background: #f7f8fc;
+  border: 1rpx solid var(--border-color);
+}
+
+.code-pill-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 2rpx;
+}
+
+.code-pill-copy {
+  font-size: 22rpx;
+}
+
+/* ===== 房间创建日期 ===== */
+.room-date-row {
+  display: flex;
+  align-items: center;
+  padding: 0 0 6rpx;
+}
+
+.room-date-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.room-date-value {
+  font-size: 22rpx;
+  color: #666;
+  margin-left: 6rpx;
+}
+
+/* ===== 累计总分：玩家卡片行 ===== */
+.players-card {
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  margin-top: 12rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.players-scroll {
+  width: 100%;
+}
+
+.players-scroll ::-webkit-scrollbar {
+  display: none;
+}
+
+.players-row {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 100%;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid var(--border-color);
+  box-sizing: border-box;
+}
+
+.player-col {
+  flex: 1;
+  min-width: 130rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 6rpx;
+  border-right: 1rpx solid var(--border-color);
+  gap: 6rpx;
+  box-sizing: border-box;
+}
+.player-col:last-child {
+  border-right: none;
+}
+
+.player-avatar,
+.player-avatar-placeholder {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+}
+.player-avatar-placeholder {
+  background: #f0f4ff;
+  color: var(--primary-color);
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 64rpx;
+  text-align: center;
+}
+
+.player-name {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-total {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.player-total.pos { color: #ff4d4f; }
+.player-total.neg { color: #52c41a; }
+
+/* ===== 役满红点 ===== */
+.yakuman-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #ff4d4f;
+  flex-shrink: 0;
+}
+
+/* 半庄记录格内的红点：紧贴上方名次·风向 */
+.yakuman-dot-cell {
+  margin-top: -2rpx;
+}
+
+/* 役满红点行（独立于累计总分列，无边框） */
+.yakuman-dot-row {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 100%;
+  gap: 0;
+}
+.yakuman-dot-col {
+  flex: 1;
+  min-width: 130rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 6rpx 0;
+  box-sizing: border-box;
+}
+.yakuman-dot-col.is-me {
+  /* 无背景色 */
+}
+
+/* ===== Bonus 模块（自定义键盘） ===== */
+.bonus-card {
+  margin-bottom: 16rpx;
+}
+
+.bonus-trigger {
+  width: 96rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: #f5f5f5;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.bonus-trigger:active {
+  border-color: var(--primary-color, #1989fa);
+}
+.bonus-trigger.is-neg {
+  color: #e74c3c;
+  border-color: #e74c3c;
+  background: #fff5f5;
+}
+
+/* ===== Action ===== */
+.action-card {
+  text-align: center;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-hanchan {
+  background: var(--border-color);
+  color: var(--text-muted);
+  border: none;
+}
+
+.btn-hanchan.ready {
+  background: var(--primary-color);
+  color: #fff;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 108, 247, 0.4); }
+  50% { box-shadow: 0 0 0 12rpx rgba(74, 108, 247, 0); }
+}
+
+.hint {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 14rpx;
+}
+
+/* ===== 半庄表格：玩家为列 ===== */
+.game-table-card {
+  padding: 20rpx 0;
+  margin-bottom: 16rpx;
+}
+.game-table-card .card-title {
+  padding: 0 28rpx 16rpx;
+}
+
+.table-scroll {
+  width: 100%;
+}
+
+/* 表头行 */
+.gt-header {
+  display: flex;
+  background: #f7f8fc;
+  border-top: 1rpx solid var(--border-color);
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.gt-row {
+  display: flex;
+  border-bottom: 1rpx solid var(--border-color);
+  transition: background 0.15s;
+}
+.gt-row:active {
+  background: #f7f8fc;
+}
+.gt-row:last-child {
+  border-bottom: none;
+}
+.gt-row.row-inputting {
+  background: #fffdf5;
+}
+
+/* 列 */
+.gt-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 3rpx;
+  min-height: 56rpx;
+}
+
+.gt-col-label {
+  flex: 0 0 75rpx;
+}
+
+.gt-col-player {
+  flex: 1;
+  gap: 4rpx;
+}
+.gt-col-cell {
+  flex: 1;
+  gap: 4rpx;
+}
+
+/* 表头玩家头像 */
+.gt-avatar,
+.gt-avatar-placeholder {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+}
+.gt-avatar-placeholder {
+  background: #f0f4ff;
+  color: var(--primary-color);
+  font-size: 18rpx;
+  font-weight: 600;
+  line-height: 40rpx;
+  text-align: center;
+}
+
+.gt-name {
+  font-size: 18rpx;
+  color: var(--text-secondary);
+  max-width: 100rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 局次标签 */
+.gt-game-num {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.gt-badge {
+  display: inline-block;
+  font-size: 16rpx;
+  padding: 2rpx 6rpx;
+  border-radius: 4rpx;
+  margin-top: 2rpx;
+  background: #fff3cd;
+  color: #856404;
+}
+.gt-badge.locked {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+/* 分数格 */
+.gt-score {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.gt-score.pos { color: #ff4d4f; }
+.gt-score.neg { color: #52c41a; }
+.gt-score.pending {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 20rpx;
+}
+
+/* 原始最终点数（录入值） */
+.gt-final-point {
+  font-size: 16rpx;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* 名次 · 座位 */
+.gt-meta {
+  font-size: 16rpx;
+  color: var(--text-muted);
+}
+
+/* ===== 解散 ===== */
+.danger-card {
+  text-align: center;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #fa5151;
+  border: 2rpx solid #fa5151;
+}
+
+.danger-hint {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-top: 12rpx;
+}
+
+.dissolved-notice {
+  text-align: center;
+  padding: 36rpx;
+  color: var(--text-muted);
+  font-size: 26rpx;
+}
+
+/* ===== 房间规则（底部） ===== */
+.rules-card {
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.rules-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rules-header .card-title {
+  margin-bottom: 0;
+}
+
+.rules-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+/* 房主修改规则入口：莫兰迪绿描边小按钮 */
+.rules-edit-btn {
+  font-size: 24rpx;
+  color: #7D9468;
+  background: #F2F5F0;
+  border: 1rpx solid #A3B899;
+  border-radius: 22rpx;
+  padding: 6rpx 24rpx;
+  font-weight: 600;
+}
+
+.rules-arrow {
+  font-size: 28rpx;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.rules-arrow.open {
+  transform: rotate(180deg);
+}
+
+.rules-body {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--border-color);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.rule-item.rank-1 { border-left: 4rpx solid #b8952e; }
+.rule-item.rank-2 { border-left: 4rpx solid #e85d75; }
+.rule-item.rank-3 { border-left: 4rpx solid #7b8c9d; }
+.rule-item.rank-4 { border-left: 4rpx solid #4a5568; }
+
+.rule-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.rule-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rules-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.meta-item {
+  text-align: center;
+  flex: 1;
+}
+
+.meta-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-bottom: 4rpx;
+}
+
+.meta-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.meta-value.total {
+  color: var(--primary-color);
+  font-size: 28rpx;
+}
+
+/* 同分规则 */
+.tie-rule {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  background: #f7f8fc;
+  border: 1rpx solid var(--border-color);
+}
+
+.tie-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ===== 集锦 ===== */
+.gallery-card {
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.gallery-header .card-title {
+  margin-bottom: 0;
+}
+
+.gallery-count {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 上传按钮 */
+.gallery-upload-row {
+  margin-bottom: 20rpx;
+}
+
+.gallery-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  width: 100%;
+  height: 80rpx;
+  background: #f7f8fc;
+  border: 2rpx dashed var(--border-color);
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-muted);
+  padding: 0;
+}
+
+.gallery-upload-btn::after {
+  border: none;
+}
+
+.upload-icon {
+  font-size: 36rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.upload-text {
+  font-size: 26rpx;
+}
+
+/* 图片网格 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 8rpx;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 200rpx;
+  display: block;
+}
+
+.gallery-image-placeholder {
+  width: 100%;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+}
+
+.placeholder-icon {
+  font-size: 48rpx;
+}
+
+.gallery-item-meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8rpx 12rpx;
+  background: linear-gradient(transparent, rgba(0,0,0,0.45));
+}
+
+.gallery-uploader {
+  font-size: 20rpx;
+  color: #fff;
+}
+
+/* 空态 */
+.gallery-empty {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+/* ========= 留言墙 ========= */
+.message-wall-card {
+  margin-top: 24rpx;
+}
+
+.message-wall-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.msg-count {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 输入区 */
+.msg-input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.msg-input {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 24rpx;
+  border-radius: 40rpx;
+  background: #f5f6fa;
+  font-size: 28rpx;
+}
+
+.msg-send-btn {
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: 36rpx;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 28rpx;
+  border: none;
+  padding: 0;
+}
+
+.msg-send-btn.sending {
+  opacity: 0.6;
+}
+
+.msg-send-btn::after {
+  border: none;
+}
+
+.msg-locked-hint {
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 12rpx;
+}
+
+/* 留言列表 */
+.msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.msg-item {
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f9fafb;
+}
+
+.msg-item-top {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.msg-avatar-placeholder {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msg-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.msg-nickname {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.msg-time {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.msg-delete {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #fa5151;
+  padding: 4rpx 12rpx;
+}
+
+.msg-content {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.msg-empty {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   特殊深色主题（房间码 1234）
+   配色方案：极深灰蓝系，降低屏幕眩光
+   ========================================== */
+.theme-dark {
+  --bg-page: #0a1526;
+  --bg-card: rgba(24, 27, 33, 0.50);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --primary-color: #3b82f6;
+  --accent-color: #3b82f6;
+  --border-color: #2a2d35;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+  position: relative;
+  z-index: 0;
+  background-color: transparent;
+  min-height: 100vh;
+}
+
+/* 卡片背景 */
+.theme-dark .card {
+  background: rgba(24, 27, 33, 0.50);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 房间码胶囊 */
+.theme-dark .code-pill {
+  background: rgba(30, 33, 40, 0.50);
+  border-color: #2a2d35;
+}
+
+/* 头像占位 */
+.theme-dark .player-avatar-placeholder,
+.theme-dark .gt-avatar-placeholder {
+  background: #1e2a3a;
+  color: #3b82f6;
+}
+
+/* Bonus 触发器 */
+.theme-dark .bonus-trigger {
+  background: rgba(30, 33, 40, 0.50);
+  border-color: #2a2d35;
+  color: #f8fafc;
+}
+.theme-dark .bonus-trigger.is-neg {
+  color: #ef4444;
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 半庄表格表头 */
+.theme-dark .gt-header {
+  background: rgba(30, 33, 40, 0.50);
+}
+
+/* 半庄表格行交互 */
+.theme-dark .gt-row:active {
+  background: rgba(30, 33, 40, 0.50);
+}
+
+/* 录入中行 */
+.theme-dark .gt-row.row-inputting {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* 徽章 */
+.theme-dark .gt-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+.theme-dark .gt-badge.locked {
+  background: rgba(100, 116, 139, 0.15);
+  color: #94a3b8;
+}
+
+/* 解散按钮 */
+.theme-dark .btn-danger {
+  background: transparent;
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+/* 同分规则 */
+.theme-dark .tie-rule {
+  background: rgba(30, 33, 40, 0.50);
+  border-color: #2a2d35;
+}
+
+/* 集锦上传按钮 */
+.theme-dark .gallery-upload-btn {
+  background: rgba(30, 33, 40, 0.50);
+  border-color: #2a2d35;
+  color: #64748b;
+}
+
+/* 集锦图片项背景 */
+.theme-dark .gallery-item {
+  background: rgba(30, 33, 40, 0.50);
+}
+
+/* 集锦占位 */
+.theme-dark .gallery-image-placeholder {
+  background: rgba(24, 27, 33, 0.50);
+}
+
+/* 留言输入框 */
+.theme-dark .msg-input {
+  background: rgba(30, 33, 40, 0.50);
+  color: #f8fafc;
+}
+
+/* 留言项 */
+.theme-dark .msg-item {
+  background: rgba(30, 33, 40, 0.50);
+}
+
+/* 分数颜色保持不变（红正绿负，中国麻将惯例） */
+
+/* 加载动画 */
+.theme-dark .loading-spinner {
+  border-color: #2a2d35;
+  border-top-color: #3b82f6;
+}
+
+/* 新增半庄按钮 */
+.theme-dark .btn-hanchan {
+  background: rgba(42, 45, 53, 0.50);
+  color: #64748b;
+}
+.theme-dark .btn-hanchan.ready {
+  background: #3b82f6;
+  color: #fff;
+  animation: pulse-dark 2s infinite;
+}
+
+@keyframes pulse-dark {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 12rpx rgba(59, 130, 246, 0); }
+}
+
+/* 日期行 */
+.theme-dark .room-date-label {
+  color: #64748b;
+}
+.theme-dark .room-date-value {
+  color: #94a3b8;
+}
+
+/* 规则项边框色 */
+.theme-dark .rule-item {
+  border-color: #2a2d35;
+}
+
+/* ==========================================
+   海洋背景装饰（房间码 1234 专属）
+   ========================================== */
+
+/* 背景容器：深海渐变，z-index:-1 让内容浮于其上 */
+.ocean-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #1b3a66 0%,
+    #14305a 22%,
+    #0e2547 45%,
+    #0a1a34 68%,
+    #071224 85%,
+    #050b16 100%);
+}
+
+/* ── 光线折射 — 从顶部斜射入水的光束 ── */
+.ocean-ray {
+  position: absolute;
+  top: -15vh;
+  width: 60rpx;
+  height: 80vh;
+  background: linear-gradient(180deg,
+    rgba(56, 189, 248, 0.10) 0%,
+    rgba(56, 189, 248, 0.05) 35%,
+    rgba(56, 189, 248, 0.02) 60%,
+    transparent 85%);
+  transform-origin: top center;
+  filter: blur(1rpx);
+}
+
+.ocean-ray-1 {
+  left: 5%;
+  width: 50rpx;
+  transform: rotate(10deg);
+  animation: ocean-ray-sway-a 35s ease-in-out infinite;
+}
+.ocean-ray-2 {
+  left: 28%;
+  width: 40rpx;
+  transform: rotate(7deg);
+  animation: ocean-ray-sway-b 42s ease-in-out infinite reverse;
+}
+.ocean-ray-3 {
+  left: 55%;
+  width: 70rpx;
+  transform: rotate(14deg);
+  animation: ocean-ray-sway-c 38s ease-in-out infinite;
+}
+.ocean-ray-4 {
+  left: 78%;
+  width: 45rpx;
+  transform: rotate(9deg);
+  animation: ocean-ray-sway-a 45s ease-in-out infinite reverse;
+}
+.ocean-ray-5 {
+  left: 42%;
+  width: 55rpx;
+  transform: rotate(12deg);
+  animation: ocean-ray-sway-b 50s ease-in-out infinite;
+}
+
+@keyframes ocean-ray-sway-a {
+  0%, 100% { transform: rotate(10deg) translateX(0); opacity: 0.7; }
+  20% { transform: rotate(8deg) translateX(40rpx); opacity: 1; }
+  45% { transform: rotate(13deg) translateX(-25rpx); opacity: 0.5; }
+  70% { transform: rotate(7deg) translateX(35rpx); opacity: 0.9; }
+  85% { transform: rotate(11deg) translateX(-15rpx); opacity: 0.6; }
+}
+
+@keyframes ocean-ray-sway-b {
+  0%, 100% { transform: rotate(7deg) translateX(0); opacity: 0.6; }
+  25% { transform: rotate(10deg) translateX(-35rpx); opacity: 0.9; }
+  50% { transform: rotate(5deg) translateX(30rpx); opacity: 0.4; }
+  75% { transform: rotate(9deg) translateX(-20rpx); opacity: 0.8; }
+}
+
+@keyframes ocean-ray-sway-c {
+  0%, 100% { transform: rotate(14deg) translateX(0); opacity: 0.8; }
+  30% { transform: rotate(11deg) translateX(45rpx); opacity: 0.5; }
+  55% { transform: rotate(16deg) translateX(-30rpx); opacity: 1; }
+  80% { transform: rotate(12deg) translateX(20rpx); opacity: 0.6; }
+}
+
+/* ── 光斑 — 水面折射的斑驳光影 ── */
+.ocean-caustic {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2rpx);
+}
+
+.ocean-caustic-1 {
+  top: 15vh;
+  left: 20%;
+  width: 300rpx;
+  height: 200rpx;
+  background: radial-gradient(ellipse,
+    rgba(56, 189, 248, 0.06) 0%,
+    transparent 60%);
+  animation: ocean-caustic-pulse 8s ease-in-out infinite;
+}
+
+.ocean-caustic-2 {
+  top: 45vh;
+  left: 55%;
+  width: 250rpx;
+  height: 180rpx;
+  background: radial-gradient(ellipse,
+    rgba(59, 130, 246, 0.05) 0%,
+    transparent 60%);
+  animation: ocean-caustic-pulse 10s ease-in-out infinite reverse;
+}
+
+@keyframes ocean-caustic-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ── 海浪 — 多层不同深度的波纹 ── */
+.ocean-wave {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.ocean-wave-1 {
+  bottom: 0;
+  height: 280rpx;
+  background: #1e3a5f;
+  opacity: 0.15;
+  animation: ocean-wave-drift 14s ease-in-out infinite;
+}
+
+.ocean-wave-2 {
+  bottom: 80rpx;
+  height: 220rpx;
+  background: #1a3355;
+  opacity: 0.10;
+  animation: ocean-wave-drift 18s ease-in-out infinite reverse;
+}
+
+.ocean-wave-3 {
+  bottom: 160rpx;
+  height: 180rpx;
+  background: #162c4a;
+  opacity: 0.08;
+  animation: ocean-wave-drift 22s ease-in-out infinite;
+}
+
+.ocean-wave-4 {
+  bottom: 240rpx;
+  height: 140rpx;
+  background: #122540;
+  opacity: 0.06;
+  animation: ocean-wave-drift 26s ease-in-out infinite reverse;
+}
+
+@keyframes ocean-wave-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-8%); }
+}
+
+/* ── 气泡 — 从底部上浮，分布全屏 ── */
+.ocean-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.14);
+  bottom: -50rpx;
+  animation: ocean-bubble-rise linear infinite;
+}
+
+.ocean-bubble-1 { left: 5%;  width: 28rpx; height: 28rpx; animation-duration: 13s; animation-delay: 0s; }
+.ocean-bubble-2 { left: 14%; width: 18rpx; height: 18rpx; animation-duration: 17s; animation-delay: 2s; }
+.ocean-bubble-3 { left: 22%; width: 34rpx; height: 34rpx; animation-duration: 11s; animation-delay: 5s; }
+.ocean-bubble-4 { left: 30%; width: 14rpx; height: 14rpx; animation-duration: 19s; animation-delay: 1s; }
+.ocean-bubble-5 { left: 38%; width: 24rpx; height: 24rpx; animation-duration: 15s; animation-delay: 4s; }
+.ocean-bubble-6 { left: 46%; width: 20rpx; height: 20rpx; animation-duration: 14s; animation-delay: 7s; }
+.ocean-bubble-7 { left: 55%; width: 30rpx; height: 30rpx; animation-duration: 12s; animation-delay: 3s; }
+.ocean-bubble-8 { left: 63%; width: 14rpx; height: 14rpx; animation-duration: 21s; animation-delay: 6s; }
+.ocean-bubble-9 { left: 70%; width: 24rpx; height: 24rpx; animation-duration: 16s; animation-delay: 8s; }
+.ocean-bubble-10 { left: 78%; width: 18rpx; height: 18rpx; animation-duration: 18s; animation-delay: 0s; }
+.ocean-bubble-11 { left: 86%; width: 28rpx; height: 28rpx; animation-duration: 13s; animation-delay: 4s; }
+.ocean-bubble-12 { left: 93%; width: 20rpx; height: 20rpx; animation-duration: 15s; animation-delay: 9s; }
+
+@keyframes ocean-bubble-rise {
+  0% {
+    bottom: -50rpx;
+    opacity: 0;
+    transform: translateX(0) scale(0.6);
+  }
+  8% { opacity: 1; transform: translateX(5rpx) scale(1); }
+  85% { opacity: 1; }
+  100% {
+    bottom: 105vh;
+    opacity: 0;
+    transform: translateX(35rpx) scale(1.1);
+  }
+}
+
+/* ── 海洋微粒 — 缓慢漂浮的海雪/浮游生物 ── */
+.ocean-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.12);
+  box-shadow: 0 0 6rpx rgba(148, 163, 184, 0.08);
+  animation: ocean-particle-drift linear infinite;
+}
+
+.ocean-particle-1 { top: 15vh; left: 8%;  width: 3rpx; height: 3rpx; animation-duration: 40s; animation-delay: 0s; }
+.ocean-particle-2 { top: 30vh; left: 25%; width: 5rpx; height: 5rpx; animation-duration: 45s; animation-delay: 6s; }
+.ocean-particle-3 { top: 48vh; left: 42%; width: 3rpx; height: 3rpx; animation-duration: 38s; animation-delay: 12s; }
+.ocean-particle-4 { top: 22vh; left: 58%; width: 6rpx; height: 6rpx; animation-duration: 42s; animation-delay: 3s; }
+.ocean-particle-5 { top: 55vh; left: 72%; width: 3rpx; height: 3rpx; animation-duration: 36s; animation-delay: 9s; }
+.ocean-particle-6 { top: 38vh; left: 85%; width: 5rpx; height: 5rpx; animation-duration: 44s; animation-delay: 15s; }
+.ocean-particle-7 { top: 62vh; left: 12%; width: 4rpx; height: 4rpx; animation-duration: 39s; animation-delay: 7s; }
+.ocean-particle-8 { top: 42vh; left: 48%; width: 3rpx; height: 3rpx; animation-duration: 41s; animation-delay: 18s; }
+.ocean-particle-9 { top: 70vh; left: 35%; width: 4rpx; height: 4rpx; animation-duration: 37s; animation-delay: 4s; }
+.ocean-particle-10 { top: 18vh; left: 75%; width: 3rpx; height: 3rpx; animation-duration: 43s; animation-delay: 11s; }
+.ocean-particle-11 { top: 52vh; left: 60%; width: 5rpx; height: 5rpx; animation-duration: 46s; animation-delay: 2s; }
+.ocean-particle-12 { top: 68vh; left: 90%; width: 3rpx; height: 3rpx; animation-duration: 35s; animation-delay: 14s; }
+
+@keyframes ocean-particle-drift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(-25rpx, 30rpx) scale(1.2); opacity: 0.8; }
+  50% { transform: translate(15rpx, 55rpx) scale(0.9); opacity: 1; }
+  75% { transform: translate(-35rpx, 70rpx) scale(1.1); opacity: 0.7; }
+  92% { opacity: 1; }
+  100% { transform: translate(-50rpx, 90rpx) scale(0.8); opacity: 0; }
+}

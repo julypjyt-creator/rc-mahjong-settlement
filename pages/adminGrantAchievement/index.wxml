@@ -1,0 +1,156 @@
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <text class="nav-back-icon">‹</text>
+      <text class="nav-back-text">返回</text>
+    </view>
+    <text class="nav-title">🎖️ 授予成就</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 权限提示 -->
+  <view wx:if="{{!isAdmin}}" class="no-permission">
+    <text class="no-perm-icon">🔒</text>
+    <text class="no-perm-text">仅管理员可访问此页面</text>
+  </view>
+
+  <block wx:else>
+    <!-- 步骤1：选择成就 -->
+    <view class="section">
+      <view class="section-title">① 选择成就</view>
+      <picker
+        range="{{achievementOptions}}"
+        range-key="label"
+        value="{{achievementIndex}}"
+        bindchange="onAchievementChange"
+      >
+        <view class="picker-display {{achievementIndex >= 0 ? '' : 'placeholder'}}">
+          <text>{{achievementIndex >= 0 ? achievementOptions[achievementIndex].label : '请选择成就'}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+      <!-- 成就预览 -->
+      <view wx:if="{{selectedAchievement}}" class="ach-preview">
+        <text class="ach-preview-icon">{{selectedAchievement.icon}}</text>
+        <view class="ach-preview-info">
+          <text class="ach-preview-name">{{selectedAchievement.name}}</text>
+          <text class="ach-preview-desc">{{selectedAchievement.desc}}</text>
+          <text class="ach-preview-type">{{selectedAchievement.type}} · {{selectedAchievement.difficulty}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤2：选择授予对象 -->
+    <view class="section">
+      <view class="section-title">② 选择授予对象</view>
+
+      <!-- 昵称模糊搜索 -->
+      <view class="user-search-wrap">
+        <view class="user-search-input-wrap">
+          <text class="user-search-icon">🔍</text>
+          <input
+            class="user-search-input"
+            type="text"
+            placeholder="输入昵称模糊搜索"
+            value="{{searchKeyword}}"
+            bindinput="onSearchInput"
+          />
+          <view wx:if="{{searchKeyword}}" class="user-search-clear" bindtap="onClearSearch">✕</view>
+        </view>
+      </view>
+
+      <!-- 搜索候选列表 -->
+      <view wx:if="{{showSearchResults}}" class="search-candidate-panel">
+        <view wx:if="{{searchLoading}}" class="search-loading">
+          <view class="loading-spinner small"></view>
+          <text>搜索中…</text>
+        </view>
+        <block wx:elif="{{searchResults.length === 0}}">
+          <view class="search-empty">
+            <text>未找到匹配用户</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="search-candidate-title">共 {{searchResults.length}} 个匹配结果</view>
+          <view
+            wx:for="{{searchResults}}"
+            wx:key="userId"
+            class="user-select-item {{selectedUser && selectedUser.userId === item.userId ? 'selected' : ''}}"
+            bindtap="onSelectSearchedUser"
+            data-index="{{index}}"
+          >
+            <view class="user-select-radio {{selectedUser && selectedUser.userId === item.userId ? 'checked' : ''}}">
+              <text wx:if="{{selectedUser && selectedUser.userId === item.userId}}">✓</text>
+            </view>
+            <image wx:if="{{item.avatarUrl}}" class="user-select-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="user-select-avatar-placeholder">{{item.nickname[0]}}</view>
+            <view class="user-select-info">
+              <text class="user-select-name">{{item.nickname}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 排名榜列表 -->
+      <view class="ranking-list-divider" wx:if="{{!showSearchResults || searchResults.length === 0}}">
+        <text class="ranking-list-divider-text">或从排名榜选择</text>
+      </view>
+      <view wx:if="{{rankingLoading}}" class="loading-inline">
+        <view class="loading-spinner small"></view>
+        <text>加载排名…</text>
+      </view>
+      <view wx:elif="{{rankingList.length === 0}}" class="empty-hint">
+        <text>暂无排名数据，请稍后重试</text>
+      </view>
+      <view wx:else class="user-select-list">
+        <view
+          wx:for="{{rankingList}}"
+          wx:key="userId"
+          class="user-select-item {{selectedUserIdx === index ? 'selected' : ''}}"
+          bindtap="onSelectUser"
+          data-index="{{index}}"
+        >
+          <view class="user-select-radio {{selectedUserIdx === index ? 'checked' : ''}}">
+            <text wx:if="{{selectedUserIdx === index}}">✓</text>
+          </view>
+          <image wx:if="{{item.avatarUrl}}" class="user-select-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="user-select-avatar-placeholder">{{item.nickname[0]}}</view>
+          <view class="user-select-info">
+            <text class="user-select-name">{{item.nickname}}</text>
+            <text class="user-select-score">综点 {{item.totalScore}}</text>
+          </view>
+          <text class="user-select-rank">{{index + 1}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤3：选择授予时间 -->
+    <view class="section">
+      <view class="section-title">③ 选择授予时间</view>
+      <picker
+        mode="date"
+        value="{{grantDate}}"
+        end="{{today}}"
+        bindchange="onDateChange"
+      >
+        <view class="picker-display">
+          <text class="picker-icon">📅</text>
+          <text>{{grantDate || '今天'}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <view
+        class="submit-btn {{canSubmit ? '' : 'disabled'}}"
+        bindtap="onSubmit"
+      >
+        <text>确认授予</text>
+      </view>
+      <text wx:if="{{submitResult}}" class="submit-result {{submitResult.ok ? 'ok' : 'err'}}">{{submitResult.message}}</text>
+    </view>
+  </block>
+</view>

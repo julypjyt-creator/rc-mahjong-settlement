@@ -1,0 +1,128 @@
+.kb-mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.kb-panel {
+  width: 100%;
+  max-width: 600rpx;
+  background: #d1d5db;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 20rpx 16rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 预览区 ===== */
+.kb-display {
+  background: #fff;
+  border-radius: 12rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid #c0c4cc;
+}
+
+.kb-display-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.kb-display-text.neg {
+  color: #e74c3c;
+}
+
+/* ===== 键行 ===== */
+.kb-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.kb-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+/* ===== 单个键 ===== */
+.kb-key {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  box-shadow: 0 2rpx 0 #a0a4ac;
+  transition: all 0.08s;
+  user-select: none;
+}
+.kb-key:active {
+  transform: scale(0.95);
+  background: #e8e8e8;
+  box-shadow: 0 0 0 #a0a4ac;
+}
+
+/* 功能键（± / ⌫） */
+.kb-key--fn {
+  background: #f0f0f0;
+  font-size: 40rpx;
+  color: #555;
+}
+
+/* 删除键：带感 */
+.kb-key--del {
+  background: #f0f0f0;
+  font-size: 44rpx;
+}
+
+/* 0 键稍宽（占两格效果由 flex:1 均分，这里用不同 class 留给需要时扩展） */
+.kb-key--zero {
+  flex: 1;
+}
+
+/* ===== 深色主题 ===== */
+.kb-dark .kb-panel {
+  background: rgba(24, 27, 33, 0.65);
+}
+
+.kb-dark .kb-display {
+  background: #0f1115;
+  border-color: #2a2d35;
+}
+
+.kb-dark .kb-display-text {
+  color: #f8fafc;
+}
+.kb-dark .kb-display-text.neg {
+  color: #ef4444;
+}
+
+.kb-dark .kb-key {
+  background: rgba(30, 33, 40, 0.65);
+  color: #f8fafc;
+  box-shadow: 0 2rpx 0 #0a0c10;
+}
+.kb-dark .kb-key:active {
+  background: rgba(42, 45, 53, 0.65);
+  box-shadow: 0 0 0 #0a0c10;
+}
+
+.kb-dark .kb-key--fn {
+  background: rgba(37, 40, 48, 0.65);
+  color: #94a3b8;
+}
+
+.kb-dark .kb-key--del {
+  background: rgba(37, 40, 48, 0.65);
+}

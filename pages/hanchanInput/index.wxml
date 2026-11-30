@@ -1,0 +1,160 @@
+<view class="container {{isDarkRoom ? 'theme-dark' : 'home-theme-' + homeTheme}}">
+  <!-- 海洋背景装饰（仅深色主题） -->
+  <view class="ocean-bg" wx:if="{{isDarkRoom}}">
+    <view class="ocean-ray ocean-ray-1"></view>
+    <view class="ocean-ray ocean-ray-3"></view>
+    <view class="ocean-ray ocean-ray-5"></view>
+    <view class="ocean-caustic ocean-caustic-1"></view>
+    <view class="ocean-caustic ocean-caustic-2"></view>
+    <view class="ocean-wave ocean-wave-1"></view>
+    <view class="ocean-wave ocean-wave-2"></view>
+    <view class="ocean-wave ocean-wave-3"></view>
+    <view class="ocean-wave ocean-wave-4"></view>
+    <view class="ocean-bubble ocean-bubble-1"></view>
+    <view class="ocean-bubble ocean-bubble-2"></view>
+    <view class="ocean-bubble ocean-bubble-3"></view>
+    <view class="ocean-bubble ocean-bubble-4"></view>
+    <view class="ocean-bubble ocean-bubble-5"></view>
+    <view class="ocean-bubble ocean-bubble-6"></view>
+    <view class="ocean-bubble ocean-bubble-7"></view>
+    <view class="ocean-bubble ocean-bubble-8"></view>
+    <view class="ocean-bubble ocean-bubble-9"></view>
+    <view class="ocean-bubble ocean-bubble-10"></view>
+    <view class="ocean-bubble ocean-bubble-11"></view>
+    <view class="ocean-bubble ocean-bubble-12"></view>
+    <view class="ocean-particle ocean-particle-1"></view>
+    <view class="ocean-particle ocean-particle-2"></view>
+    <view class="ocean-particle ocean-particle-3"></view>
+    <view class="ocean-particle ocean-particle-4"></view>
+    <view class="ocean-particle ocean-particle-5"></view>
+    <view class="ocean-particle ocean-particle-6"></view>
+    <view class="ocean-particle ocean-particle-7"></view>
+    <view class="ocean-particle ocean-particle-8"></view>
+    <view class="ocean-particle ocean-particle-9"></view>
+    <view class="ocean-particle ocean-particle-10"></view>
+    <view class="ocean-particle ocean-particle-11"></view>
+    <view class="ocean-particle ocean-particle-12"></view>
+  </view>
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载半庄数据...</text>
+  </view>
+
+  <block wx:elif="{{playerRows.length > 0}}">
+
+    <!-- 四玩家提交状态 -->
+    <view class="card status-card">
+      <text class="card-title">本局玩家</text>
+      <view class="status-grid">
+        <view
+          wx:for="{{playerRows}}"
+          wx:key="userId"
+          class="status-col {{item.isMe ? 'is-me' : ''}} {{item.submitted ? 'done' : ''}}"
+        >
+          <image
+            wx:if="{{item.avatarUrl}}"
+            class="s-avatar"
+            src="{{item.avatarUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="s-avatar-placeholder">{{item.nickname.slice(0, 2)}}</view>
+          <text class="s-name">{{item.nickname}}</text>
+          <text wx:if="{{item.seat}}" class="s-seat">{{SEAT_LABELS[item.seat]}}</text>
+          <text class="s-badge {{item.submitted ? 'ok' : ''}}">
+            <block wx:if="{{item.submitted}}">已提交</block>
+            <block wx:else>未提交</block>
+          </text>
+          <text wx:if="{{item.submitted}}" class="s-point">{{item.finalPoint}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的录入区（始终可编辑） -->
+    <view class="card form-card">
+      <text class="card-title">我的录入</text>
+
+      <!-- 座位选择 -->
+      <view class="form-group">
+        <text class="form-label">本局座位</text>
+        <view class="seat-selector">
+          <view
+            wx:for="{{[['east','东'],['south','南'],['west','西'],['north','北']]}}"
+            wx:key="index"
+            data-seat="{{item[0]}}"
+            class="seat-option {{seat === item[0] ? 'selected' : ''}}"
+            bindtap="onSelectSeat"
+          >{{item[1]}}</view>
+        </view>
+      </view>
+
+      <!-- 最终点数 -->
+      <view class="form-group">
+        <text class="form-label">最终点数</text>
+        <!-- 点击触发自定义键盘 -->
+        <view class="kb-trigger" bindtap="onOpenKeyboard">
+          <text class="kb-trigger-text {{finalPoint && finalPoint[0] === '-' ? 'neg' : ''}}">
+            {{finalPoint || '点击输入最终点数'}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 自定义键盘 -->
+      <num-keyboard
+        id="kbd"
+        value="{{finalPoint}}"
+        dark="{{isDarkRoom}}"
+        bind:input="onKbdInput"
+        bind:close="onKbdClose"
+      />
+
+      <!-- 特殊标记 -->
+      <view class="form-group">
+        <text class="form-label">特殊标记</text>
+        <view class="tag-selector">
+          <view
+            wx:for="{{limitTagOptions}}"
+            wx:key="value"
+            data-tag="{{item.value}}"
+            class="tag-option {{limitTagStates[item.value] ? 'selected' : ''}}"
+            bindtap="onSelectLimitTag"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <!-- 提交按钮（始终可点，随时更新） -->
+      <view class="form-actions">
+        <button
+          class="btn btn-primary"
+          loading="{{submitting}}"
+          bindtap="onSubmit"
+        >提交</button>
+      </view>
+    </view>
+
+    <!-- 结算区域 -->
+    <view class="calc-section">
+      <!-- 尚未全部提交 -->
+      <view wx:if="{{!allSubmitted}}" class="calc-hint">
+        <text>等待 {{remainingCount}} 位玩家提交...</text>
+      </view>
+
+      <!-- 已全提交但校验不通过 -->
+      <view wx:elif="{{!validationPassed}}" class="calc-error">
+        <text class="calc-error-icon">⚠️</text>
+        <text class="calc-error-text">{{validationError}}</text>
+        <text class="calc-error-hint">请相关玩家修改后重新提交</text>
+      </view>
+
+      <!-- 全部通过：发起结算 -->
+      <block wx:else>
+        <view class="calc-ready">
+          <text class="calc-check">✓ 校验通过</text>
+          <text class="calc-summary">{{totalPoint}} 分总额正确，四座各一人</text>
+        </view>
+        <button class="btn btn-primary btn-calc" bindtap="onCalculate">发起结算</button>
+      </block>
+    </view>
+
+  </block>
+</view>

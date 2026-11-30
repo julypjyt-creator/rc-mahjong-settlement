@@ -1,0 +1,9 @@
+{
+  "name": "getAchievementRanking",
+  "version": "1.0.0",
+  "description": "成就排行 — 按获得的成就种类数排名（同一成就多次只算一次）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

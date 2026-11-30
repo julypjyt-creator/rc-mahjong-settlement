@@ -1,0 +1,9 @@
+{
+  "name": "getHanchanDetail",
+  "version": "1.0.0",
+  "description": "获取半庄详情（含房间+成员）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

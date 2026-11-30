@@ -1,0 +1,9 @@
+{
+  "name": "reservation",
+  "version": "1.0.0",
+  "description": "约桌预约 — 新建/列表/加入/退出/取消",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

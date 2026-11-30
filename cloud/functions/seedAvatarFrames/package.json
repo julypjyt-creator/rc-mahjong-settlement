@@ -1,0 +1,9 @@
+{
+  "name": "seedAvatarFrames",
+  "version": "1.0.0",
+  "description": "初始化头像框种子数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

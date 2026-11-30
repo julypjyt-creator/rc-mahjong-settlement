@@ -1,0 +1,37 @@
+<!-- 头像框组件：统一显示头像 + 可选装饰框 -->
+<view class="af-wrap" style="width: {{size}}rpx; height: {{size}}rpx;">
+  <!-- 头像图片 -->
+  <image
+    wx:if="{{src && !imgError}}"
+    class="af-img"
+    src="{{src}}"
+    mode="aspectFill"
+    binderror="onImgError"
+  />
+  <!-- 占位符 -->
+  <view wx:else class="af-placeholder" style="background: {{placeholderBg || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'}};">
+    <text class="af-placeholder-text" style="font-size: {{placeholderFontSize || size * 0.3}}rpx;">{{fallback}}</text>
+  </view>
+
+  <!-- 图片型头像框（完整装饰边框叠加在头像上方） -->
+  <image
+    wx:if="{{_frameStyle && _frameStyle.type === 'image' && _frameStyle.imageUrl}}"
+    class="af-frame-img"
+    src="{{_frameStyle.imageUrl}}"
+    mode="aspectFit"
+  />
+
+  <!-- 边框型头像框装饰环 -->
+  <view
+    wx:if="{{_frameStyle && _frameStyle.type !== 'image'}}"
+    class="af-ring"
+    style="border: {{_frameStyle.borderWidth || 4}}rpx solid {{_frameStyle.borderColor}}; box-shadow: 0 0 {{_frameStyle.shadowSize || 12}}rpx {{_frameStyle.shadowColor || _frameStyle.borderColor}};"
+  ></view>
+
+  <!-- 头像框外发光（边框型可选） -->
+  <view
+    wx:if="{{_frameStyle && _frameStyle.type !== 'image' && _frameStyle.glowColor}}"
+    class="af-glow"
+    style="box-shadow: 0 0 {{_frameStyle.glowSize || 20}}rpx {{_frameStyle.glowColor}};"
+  ></view>
+</view>

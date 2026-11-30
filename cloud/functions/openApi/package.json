@@ -1,0 +1,9 @@
+{
+  "name": "openApi",
+  "version": "1.0.0",
+  "description": "rc立直计分 只读 Open API（HTTP 访问服务入口）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
