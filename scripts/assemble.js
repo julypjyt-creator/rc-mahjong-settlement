@@ -23,6 +23,40 @@ const APP_JSON = P('app.json');
 const APP_TPL = P('app.template.json');
 const MODULES = JSON.parse(fs.readFileSync(P('modules.json'), 'utf8'));
 
+// ---------- --list：只列模块，不改任何文件 ----------
+if (process.argv.includes('--list')) {
+  const order = MODULES.order || Object.keys(MODULES.modules);
+  const W = (s, n) => String(s) + ' '.repeat(Math.max(0, n - String(s).length));
+  const pad2 = (s) => String(s).padStart(3, ' ');
+  console.log('');
+  console.log('  ' + W('模块', 16) + W('名称', 22) + W('默认', 6) + W('页面', 6) + W('云函数', 6) + '依赖');
+  console.log('  ' + '-'.repeat(72));
+  let tp = 0;
+  let tf = 0;
+  for (const id of order) {
+    const m = MODULES.modules[id];
+    const np = (m.pages || []).length;
+    const nf = (m.functions || []).length;
+    tp += np;
+    tf += nf;
+    console.log(
+      '  ' +
+        W(id, 16) +
+        W(m.name || '', 22) +
+        W(m.required ? '必选' : m.default ? '开' : '关', 6) +
+        W(pad2(np), 6) +
+        W(pad2(nf), 6) +
+        ((m.dependsOn || []).join(',') || '-')
+    );
+  }
+  console.log('  ' + '-'.repeat(72));
+  console.log('  ' + W('合计', 16) + W('', 22) + W('', 6) + W(pad2(tp), 6) + W(pad2(tf), 6));
+  console.log('');
+  console.log('  装法：node scripts/assemble.js --modules core,achievement,fortune');
+  console.log('');
+  process.exit(0);
+}
+
 // ---------- 参数 ----------
 const argv = process.argv.slice(2);
 const arg = (k) => {

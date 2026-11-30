@@ -27,7 +27,7 @@
     "deploy": "node scripts/deploy-functions.js",
     "shots": "node scripts/gen-shot-placeholders.js",
     "preflight": "node scripts/preflight.js",
-    "test": "node test/homeThemes.test.js && node test/tableFee.test.js && node test/tableFeeSelect.test.js && node test/roomPlayersScroll.test.js",
+    "test": "node test/homeThemes.test.js && node test/tableFee.test.js && node test/tableFeeSelect.test.js && node test/roomPlayersScroll.test.js && node test/rankDatePresets.test.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },

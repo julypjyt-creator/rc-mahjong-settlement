@@ -166,7 +166,7 @@ node scripts/deploy-functions.js
 # 6. 微信开发者工具导入项目根目录，填自己的 AppID
 ```
 
-完整步骤与每步的预期输出见 [`docs/QUICKSTART.md`](docs/QUICKSTART.md)。
+完整步骤与每步的预期输出见 [`docs/QUICKSTART.md`](docs/QUICKSTART.md)。改代码、加功能看 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)。
 需要：Node ≥ 16、微信开发者工具、已开通云开发的小程序账号。
 
 装配完想反悔：`npm run restore` 一键还原全量。

@@ -199,18 +199,21 @@ node scripts/deploy-functions.js
 预期逐个打勾：
 
 ```
-共 47 个云函数 · 环境 cloud1-xxxxxxxx · ap-shanghai
+共 27 个云函数 · 环境 cloud1-xxxxxxxx · ap-shanghai
 
 云端现有 0 个函数
 
-[ 1/47] ✔ login  新建 · 1832 B
-[ 2/47] ✔ createRoom  新建 · 4210 B
+[ 1/27] ✔ login  新建 · 1832 B
+[ 2/27] ✔ createRoom  新建 · 4210 B
 ...
-✔ 全部 47 个部署完成
+✔ 全部 27 个部署完成
 ```
 
+> 这里的 **27** 是「只装 core」的数量。你装了几个模块，就部署几个函数
+> （全量 = 61，见 `node scripts/assemble.js --list`）。数字对不上不是错误。
+
 **如果这一步失败**（密钥权限、Runtime 下线等），退路是用微信开发者工具：
-`cloud/functions/` 里每个函数目录右键 → 上传并部署。70 个手动点一次也能过。
+`cloud/functions/` 里每个函数目录右键 → 上传并部署。手动点一遍也能过（只装 core 是 27 个）。
 
 ### 7.5 配置管理员（两处，别漏）
 
@@ -226,6 +229,8 @@ node scripts/deploy-functions.js
 
 > 代码里不写死任何 openid —— 环境变量为空时，管理员功能**全部关闭并返回「无权限」**，不会误开。
 
+`dissolveByCode` 另有一个控制台测试用的备用密钥，读环境变量 **`ADMIN_DISSOLVE_KEY`**（不配则该通道关闭）。它原先硬编码在代码里，开源时已改掉 —— 硬编码的密钥一旦公开，等于把「解散任意房间」的权限给了所有人。
+
 ---
 
 ## 8. 跑初始化
@@ -234,7 +239,7 @@ node scripts/deploy-functions.js
 
 在云开发控制台 → 云函数 → `initAchievements` → 测试，传空对象 `{}`。
 
-跑完去数据库看 `achievement_defs`，应该有 58 条。
+跑完去数据库看 `achievement_defs`，应该有 52 条。
 
 > 这一步写的是**成就定义**，不是用户数据。
 

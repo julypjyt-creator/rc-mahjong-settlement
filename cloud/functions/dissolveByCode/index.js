@@ -25,8 +25,10 @@ const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean)
-// 控制台测试备用密钥（无 openid 时使用）
-const ADMIN_KEY = 'dissolve-admin-2026'
+// 控制台测试备用密钥：读云函数环境变量 ADMIN_DISSOLVE_KEY
+// 不写死在代码里 —— 否则代码一公开，任何人都能凭这个 key 解散别人的房间
+// 未配置时为空字符串，key 通道自动关闭（返回空字符串永远匹配不上）
+const ADMIN_KEY = process.env.ADMIN_DISSOLVE_KEY || ''
 
 exports.main = async (event, context) => {
   const { OPENID } = cloud.getWXContext()
@@ -38,7 +40,7 @@ exports.main = async (event, context) => {
 
   // 判断是否管理员
   const isAdminByOpenid = OPENID && ADMIN_OPENIDS.includes(OPENID)
-  const isAdminByKey = adminKey === ADMIN_KEY
+  const isAdminByKey = !!ADMIN_KEY && adminKey === ADMIN_KEY
   const isAdmin = isAdminByOpenid || isAdminByKey
 
   try {
