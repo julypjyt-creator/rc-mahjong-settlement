@@ -1,1 +1,109 @@
-pbcopy < ~/WorkBuddy/2026-06-09-18-30-06/mahjong-settlement-release-v4/.github/workflows/ci.yml
+name: CI
+
+# 三件事：结构没坏、单测过了、按模块装配还能装出东西。
+# 全部离线跑，不需要云环境、不需要任何密钥 —— 所以路人也能一眼看出「这仓还能跑」。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 探针 · 单测 · 零数据
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 结构探针（模拟 AI 进场第一步）
+        run: npm run probe
+
+      - name: 安装 lint 依赖（版本已在 devDependencies 里钉死）
+        run: npm install --no-save --no-package-lock --no-audit --no-fund
+
+      - name: 代码检查（基线：0 error）
+        run: npm run lint
+
+      - name: 离线单元测试
+        run: npm test
+
+      - name: 零数据审计（不含真实 openid / 数据文件 / 密钥）
+        run: npm run audit:data
+
+      - name: 发布前闸门
+        run: npm run preflight
+
+  assemble:
+    name: 装配冒烟（core → +成就签运 → 还原）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 只装核心
+        run: node scripts/assemble.js --modules core
+
+      - name: 断言规模（10 页 / 27 个云函数）
+        run: |
+          node -e "
+            const assert = require('assert');
+            const fs = require('fs');
+            const app = require('./app.json');
+            const fns = fs.readdirSync('cloud/functions').length;
+            assert.strictEqual(app.pages.length, 10, 'core 应为 10 个页面，实际 ' + app.pages.length);
+            assert.strictEqual(fns, 27, 'core 应为 27 个云函数，实际 ' + fns);
+            assert.ok(fs.existsSync('.disabled'), '应生成隔离区 .disabled/');
+            console.log('core：10 页 / 27 函数 / 43 个函数已隔离');
+          "
+
+      - name: 装配自洽（app.json、tabBar、目录隔离）
+        run: node scripts/check-env.js --verify
+
+      - name: 加装成就 + 签运（验证依赖自动带上）
+        run: node scripts/assemble.js --modules core,achievement,fortune
+
+      - name: 断言递增（15 页 / 43 个云函数）
+        run: |
+          node -e "
+            const assert = require('assert');
+            const fs = require('fs');
+            const app = require('./app.json');
+            const fns = fs.readdirSync('cloud/functions').length;
+            assert.strictEqual(app.pages.length, 15, '+成就+签运 应为 15 个页面，实际 ' + app.pages.length);
+            assert.strictEqual(fns, 43, '+成就+签运 应为 43 个云函数，实际 ' + fns);
+            console.log('core+achievement+fortune：15 页 / 43 函数');
+          "
+
+      - name: 一键还原
+        run: node scripts/assemble.js --restore
+
+      - name: 断言还原（回到全量 25 页 / 70 个云函数）
+        run: |
+          node -e "
+            const assert = require('assert');
+            const fs = require('fs');
+            const app = require('./app.json');
+            const fns = fs.readdirSync('cloud/functions').length;
+            assert.strictEqual(app.pages.length, 25, '还原后应为 25 个页面，实际 ' + app.pages.length);
+            assert.strictEqual(fns, 70, '还原后应为 70 个云函数，实际 ' + fns);
+            assert.ok(!fs.existsSync('.modules-state.json'), '还原后应清掉 .modules-state.json');
+            console.log('还原：25 页 / 70 函数 / 状态文件已清理');
+          "
+
