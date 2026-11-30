@@ -195,17 +195,14 @@ const MODULES = {
         "login",
         "createRoom",
         "joinRoom",
-        "selectSeat",
         "leaveRoom",
         "dissolveRoom",
         "dissolveByCode",
         "manualDissolve",
         "autoDissolveRooms",
-        "createHanchan",
         "submitHanchan",
         "ensureHanchan",
         "confirmHanchan",
-        "getRoom",
         "getRoomDetail",
         "getHanchanDetail",
         "getHistory",
@@ -221,8 +218,7 @@ const MODULES = {
         "getPlayerScoreTrend",
         "getPlayerRecentRanks",
         "getHeadToHeadStats",
-        "getOpponentStats",
-        "queryYakuman"
+        "getOpponentStats"
       ],
       "collections": [
         "users",
@@ -232,7 +228,12 @@ const MODULES = {
         "user_daily_scores",
         "h2h_export"
       ],
-      "tabBar": ["index", "history", "lobby", "stats"],
+      "tabBar": [
+        "index",
+        "history",
+        "lobby",
+        "stats"
+      ],
       "question": {
         "ask": "需要「对局核心」吗？（建房、录分、结算、历史、战绩、排名）",
         "why": "这是整个程序的地基，关掉就没有任何可用的东西。",
@@ -240,13 +241,14 @@ const MODULES = {
         "locked": true
       }
     },
-
     "achievement": {
       "name": "成就系统",
       "required": false,
       "default": true,
       "summary": "58 个成就的判定、授予、佩戴、排行，含役满标记聚合",
-      "dependsOn": ["core"],
+      "dependsOn": [
+        "core"
+      ],
       "pages": [
         "achievementLibrary",
         "adminGrantAchievement",
@@ -261,17 +263,17 @@ const MODULES = {
         "getRecentAchievements",
         "getAchievementEarners",
         "getAchievementRanking",
-        "getRankingAchievements",
-        "grantAchievement",
         "grantAchievementToUser",
         "revokeAchievementFromUser",
         "updateEquippedAchievements",
         "initAchievements",
         "grantHistoryAchievements",
-        "cleanOrphanAchievements",
         "claimCollectionAchievement"
       ],
-      "collections": ["achievement_defs", "user_achievements"],
+      "collections": [
+        "achievement_defs",
+        "user_achievements"
+      ],
       "seeds": [
         {
           "fn": "initAchievements",
@@ -284,20 +286,26 @@ const MODULES = {
         "recommend": "yes"
       }
     },
-
     "fortune": {
       "name": "签运 + 图鉴",
       "required": false,
       "default": false,
       "summary": "每局抽签（138 支含 3 支隐藏款）、名言收集、图鉴进度",
-      "dependsOn": ["core", "achievement"],
-      "pages": ["fortuneCollection"],
+      "dependsOn": [
+        "core",
+        "achievement"
+      ],
+      "pages": [
+        "fortuneCollection"
+      ],
       "functions": [
         "drawFortune",
         "getFortuneCollection",
         "syncHiddenFortuneAchievements"
       ],
-      "collections": ["user_fortunes"],
+      "collections": [
+        "user_fortunes"
+      ],
       "question": {
         "ask": "需要「签运 / 图鉴」吗？（抽签 + 名言收集 + 图鉴进度）",
         "why": "依赖成就系统（隐藏款签绑定成就）。纯娱乐向，不影响结算数据。",
@@ -308,13 +316,15 @@ const MODULES = {
         "图鉴的 key 是签文正文 text，改写签文会导致历史收集失配"
       ]
     },
-
     "tile-draw": {
       "name": "抽牌小游戏",
       "required": false,
       "default": false,
       "summary": "37 种牌抽选、手牌提交与审核、卡册、牌局额度发放",
-      "dependsOn": ["core", "achievement"],
+      "dependsOn": [
+        "core",
+        "achievement"
+      ],
       "pages": [
         "cardAlbum",
         "adminGrantTileDraws",
@@ -351,15 +361,20 @@ const MODULES = {
         "和牌审核只有 approved 才扣牌"
       ]
     },
-
     "table-fee": {
       "name": "台费计算",
       "required": false,
       "default": false,
       "summary": "按人数/时长/费率计算台费并按名次分摊，导出分摊表",
-      "dependsOn": ["core"],
-      "pages": ["tableFee"],
-      "functions": ["calcTableFee"],
+      "dependsOn": [
+        "core"
+      ],
+      "pages": [
+        "tableFee"
+      ],
+      "functions": [
+        "calcTableFee"
+      ],
       "collections": [],
       "question": {
         "ask": "需要「台费计算与分摊」吗？（按人/时长算台费，按名次分摊）",
@@ -372,66 +387,100 @@ const MODULES = {
         "time 模式用 D_r = max(confirmedAt) − rooms.createdAt，注意 rooms.createdAt 不是真实开台时间"
       ]
     },
-
     "reservation": {
-      "name": "约桌 + 海报",
+      "name": "约桌",
       "required": false,
       "default": false,
-      "summary": "发起约桌、多人加入、生成邀请海报与小程序码",
-      "dependsOn": ["core"],
-      "pages": ["reservation", "reservationCreate", "reservationPoster"],
-      "functions": ["reservation"],
+      "summary": "发起约桌、多人加入、查看参与情况",
+      "dependsOn": [
+        "core"
+      ],
+      "pages": [
+        "reservation",
+        "reservationCreate",
+        "reservationPoster"
+      ],
+      "functions": [
+        "reservation"
+      ],
       "collections": [],
       "question": {
-        "ask": "需要「约桌 + 邀请海报」吗？",
-        "why": "方便组局，但海报生成依赖小程序码接口，需要额外的云调用权限配置。",
+        "ask": "需要「约桌」吗？",
+        "why": "方便组局：在群里发起一桌，别人点进来就能加入。",
         "recommend": "no"
       }
     },
-
     "announcement": {
       "name": "版本公告",
       "required": false,
       "default": false,
       "summary": "首页公告入口、未读红点、后台发布与历史",
-      "dependsOn": ["core"],
-      "pages": ["adminAnnouncement"],
-      "functions": ["announcement"],
-      "collections": ["announcements"],
+      "dependsOn": [
+        "core"
+      ],
+      "pages": [
+        "adminAnnouncement"
+      ],
+      "functions": [
+        "announcement"
+      ],
+      "collections": [
+        "announcements"
+      ],
       "question": {
         "ask": "需要「版本公告」吗？（首页公告弹窗 + 后台发布）",
         "why": "适合长期运营、需要向用户推送更新说明的场景。不运营可以不装。",
         "recommend": "no"
       },
-      "notes": ["实时性靠 onShow 探测 + 60s 轮询，不是 websocket"]
+      "notes": [
+        "实时性靠 onShow 探测 + 60s 轮询，不是 websocket"
+      ]
     },
-
     "avatar-frame": {
       "name": "头像框",
       "required": false,
       "default": false,
       "summary": "头像框配置、佩戴、个人页展示",
-      "dependsOn": ["core"],
-      "pages": ["avatar-frames"],
-      "functions": ["getAvatarFrames", "seedAvatarFrames"],
-      "collections": ["avatar_frames"],
-      "seeds": [{ "fn": "seedAvatarFrames", "desc": "写入内置头像框定义" }],
+      "dependsOn": [
+        "core"
+      ],
+      "pages": [
+        "avatar-frames"
+      ],
+      "functions": [
+        "getAvatarFrames",
+        "seedAvatarFrames"
+      ],
+      "collections": [
+        "avatar_frames"
+      ],
+      "seeds": [
+        {
+          "fn": "seedAvatarFrames",
+          "desc": "写入内置头像框定义"
+        }
+      ],
       "question": {
         "ask": "需要「头像框」吗？",
         "why": "纯装饰功能。关掉后个人页不显示佩戴入口。",
         "recommend": "no"
       }
     },
-
     "openapi": {
       "name": "只读 Open API",
       "required": false,
       "default": false,
       "summary": "对外只读 HTTP 接口，供 QQ 群机器人 / 外部看板取综点数据",
-      "dependsOn": ["core"],
+      "dependsOn": [
+        "core"
+      ],
       "pages": [],
-      "functions": ["openApi"],
-      "collections": ["api_keys"],
+      "functions": [
+        "openApi"
+      ],
+      "collections": [
+        "api_keys"
+      ],
       "question": {
         "ask": "需要「对外只读 API」吗？（给群机器人或外部看板用）",
         "why": "不需要外部程序取数据就别开。开了必须改 PID_SALT，且上线后不可再改（会打断已在用的外部数据）。",
@@ -443,38 +492,22 @@ const MODULES = {
       ]
     }
   },
-
   "excluded": {
     "name": "调试与修数工具（不随开源包发布）",
     "reason": "无权限守卫、可直接写库，公开等于把数据库钥匙送人。",
     "path": "dev/functions/",
     "functions": [
-      "debugAchUserId",
-      "debugAchievementEarners",
-      "debugLateNight",
-      "debugPlayerRanks",
-      "debugQuery",
-      "debugRoomAchievements",
-      "debugRuleMode",
-      "debugScatter",
-      "debugUserAch",
-      "fixAchievementCounts",
-      "fixCrabIcon",
-      "fixRoomCreatedAt",
-      "fixRoomRuleMode",
-      "fixUserAchOpenid",
       "markTestRooms",
       "clearTestFlag",
       "seedRoom",
       "backfillDailyScores",
-      "backfillLateNight",
       "backfillNo4Achievements",
       "calcHiddenElo",
-      "updateChangelog",
       "getScatterData",
       "mediaSecurityCheck",
       "searchUsersByNickname"
-    ]
+    ],
+    "note": "调试与修数工具。本仓库已不含其代码（清理时移除），开源版不提供。"
   }
 };
 const ORDER = MODULES.order;

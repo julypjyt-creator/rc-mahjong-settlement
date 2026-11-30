@@ -173,7 +173,7 @@ node scripts/check-env.js --data     # 零数据 / 零凭据
 | `fortune` | 签运 + 图鉴 | 否 | core, achievement | 抽签、名言收集、图鉴进度 |
 | `tile-draw` | 抽牌小游戏 | 否 | core, achievement | 抽牌、卡册、手牌审核 |
 | `table-fee` | 台费计算 | 否 | core | 按人/时长算台费并按名次分摊 |
-| `reservation` | 约桌 + 海报 | 否 | core | 发起约桌、邀请海报 |
+| `reservation` | 约桌 | 否 | core | 发起约桌 |
 | `announcement` | 版本公告 | 否 | core | 首页公告弹窗 + 后台发布 |
 | `avatar-frame` | 头像框 | 否 | core | 头像框配置与佩戴 |
 | `openapi` | 只读 Open API | 否 | core | 对外 HTTP 只读接口 |

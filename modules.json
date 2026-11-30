@@ -233,10 +233,10 @@
       ]
     },
     "reservation": {
-      "name": "约桌 + 海报",
+      "name": "约桌",
       "required": false,
       "default": false,
-      "summary": "发起约桌、多人加入、生成邀请海报与小程序码",
+      "summary": "发起约桌、多人加入、查看参与情况",
       "dependsOn": [
         "core"
       ],
@@ -250,8 +250,8 @@
       ],
       "collections": [],
       "question": {
-        "ask": "需要「约桌 + 邀请海报」吗？",
-        "why": "方便组局，但海报生成依赖小程序码接口，需要额外的云调用权限配置。",
+        "ask": "需要「约桌」吗？",
+        "why": "方便组局：在群里发起一桌，别人点进来就能加入。",
         "recommend": "no"
       }
     },

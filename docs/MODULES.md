@@ -28,7 +28,7 @@
 | `fortune` | 签运 + 图鉴 | 关 | core, achievement | 1 | 3 |
 | `tile-draw` | 抽牌小游戏 | 关 | core, achievement | 4 | 12 |
 | `table-fee` | 台费计算 | 关 | core | 1 | 1 |
-| `reservation` | 约桌 + 海报 | 关 | core | 3 | 1 |
+| `reservation` | 约桌 | 关 | core | 3 | 1 |
 | `announcement` | 版本公告 | 关 | core | 1 | 1 |
 | `avatar-frame` | 头像框 | 关 | core | 1 | 2 |
 | `openapi` | 只读 Open API | 关 | core | 0 | 1 |
@@ -90,11 +90,12 @@
 
 ---
 
-### `reservation` · 约桌 + 海报
-发起约桌、多人加入、生成邀请海报与小程序码。
+### `reservation` · 约桌
+发起约桌、多人加入、查看参与情况。
 
 **不开**：首页不出现约桌入口。
-**额外配置**：海报生成需要小程序码接口权限，云函数需配 `wxacode.getUnlimited`。
+
+> `pages/reservationPoster` 这个页面仍在仓库里（约桌详情页有个「生成海报分享」按钮），但它的海报生成链路依赖 `wxacode.getUnlimited`（要求小程序已认证、页面已发布），**实测未跑通**。当成已知限制，不要当功能用。
 
 ---
 
