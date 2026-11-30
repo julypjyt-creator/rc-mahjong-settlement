@@ -54,7 +54,7 @@ const C = {
 };
 
 if (!SECRET_ID || !SECRET_KEY) {
-  console.error(`${C.bad('缺少腾讯云密钥')}\n  在项目根目录建 .env：\n\n    TENCENT_SECRET_ID=...\n    TENCENT_SECRET_KEY=...\n    TCB_ENV_ID=${ENV_ID || 'cloud1-xxxxxxxx'}\n\n  密钥获取：腾讯云控制台 → 访问管理 → API 密钥管理\n  ${C.dim('.env 已在 .gitignore 里，不会提交')}\n`);
+  console.error(`${C.bad('缺少腾讯云密钥')}\n  在项目根目录建 .env：\n\n    TENCENT_SECRET_ID=...\n    TENCENT_SECRET_KEY=...\n    TCB_ENV_ID=${ENV_ID || 'cloud1-xxxxxxxx'}\n    ADMIN_OPENIDS=o你的openid   # 可选，自动注入到管理类函数\n\n  密钥获取：腾讯云控制台 → 访问管理 → API 密钥管理\n  ${C.dim('.env 已在 .gitignore 里，不会提交')}\n`);
   process.exit(1);
 }
 if (!ENV_ID) {
