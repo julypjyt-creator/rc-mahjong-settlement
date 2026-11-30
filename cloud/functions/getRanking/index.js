@@ -89,7 +89,7 @@ exports.main = async (event, context) => {
       whereCond.confirmedAt = confirmedAtCond
     }
     // 2b. 分页获取所有半庄记录（避免 limit 截断）
-    const hanchans = []
+    let hanchans = []
     let offset = 0
     const pageSize = 500
     while (true) {

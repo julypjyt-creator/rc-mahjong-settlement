@@ -13,7 +13,7 @@
 2. **不要手改 `app.json`。** 它由 `scripts/assemble.js` 从 `app.template.json` + 你选中的模块生成。手改会被下次装配覆盖。
 3. **不要删除任何文件来「精简」项目。** 未选中的模块会被 `assemble.js` 移到 `.disabled/`，这是可回滚的。用 `rm` 是不可回滚的。
 4. **不要提交 `config/env.js`。** 它含真实云环境 ID 与管理员 openid，已被 `.gitignore` 排除。
-5. **不要碰 `dev/functions/`。** 那是调试与修数工具，无权限守卫，永不部署到生产环境。
+5. **不要部署 `modules.json` 的 `excluded.functions`。** 那 9 个是调试与修数工具（`markTestRooms` / `seedRoom` / `backfill*` 等），无权限守卫、可直接写库。`assemble.js` 会自动把它们隔离到 `.disabled/`，**不要手动把它们塞进云环境**。
 6. **`*.ts` 不是真源。** `pages/**/*.ts` 已严重落后于同名 `.js`（例：`pages/index/index.ts` 265 行 vs `index.js` 440 行）。以 `.js` 为准，不要相信 `.ts`。
 7. **绝不把任何人的数据带进项目。** 不导入数据库导出、不复制备份目录、不「顺手把线上数据迁过来做测试」。所有集合必须是空的，第一局数据由用户自己产生。唯一的初始写入是 `modules.json` 里 `seeds` 声明的**功能定义**（成就定义、头像框定义），不是用户数据。
 
@@ -93,8 +93,8 @@ node scripts/assemble.js --answers modules.answers.json
 ```
 ✅ 装配完成
    模块：core, achievement, fortune
-   页面：11 / 25  已启用，14 已隔离到 .disabled/
-   云函数：40 / 70 已启用，30 已隔离
+   页面：15 / 25  已启用，10 已隔离到 .disabled/
+   云函数：43 / 70 已启用，27 已隔离
    ⚠️ 有 3 个云函数未在 modules.json 中归类：xxx, yyy, zzz
    下一步：node scripts/check-env.js
 ```
@@ -204,8 +204,8 @@ node scripts/check-env.js --data     # 零数据 / 零凭据
 | ID | 名称 | 默认 | 依赖 | 一句话 |
 |---|---|---|---|---|
 | `core` | 对局核心 | 必选 | — | 建房 / 录分 / 结算 / 历史 / 战绩 / 排名 |
-| `achievement` | 成就系统 | 是 | core | 58 个成就判定、佩戴、排行 |
-| `fortune` | 签运 + 图鉴 | 否 | core, achievement | 抽签、名言收集、图鉴进度 |
+| `achievement` | 成就系统 | 是 | core | 52 个成就判定、佩戴、排行 |
+| `fortune` | 签运 + 图鉴 | 否 | core, achievement | 抽签、图鉴进度 |
 | `tile-draw` | 抽牌小游戏 | 否 | core, achievement | 抽牌、卡册、手牌审核 |
 | `table-fee` | 台费计算 | 否 | core | 按人/时长算台费并按名次分摊 |
 | `reservation` | 约桌 | 否 | core | 发起约桌 |

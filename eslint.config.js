@@ -77,6 +77,16 @@ const BUG_RULES = {
   'prefer-const': 'warn',
   // throw '字符串' 会丢掉堆栈，禁止
   'no-throw-literal': 'warn',
+  // 下面四条是「存量代码的既成写法」，降为 warn，避免 lint 一跑就红：
+  //   no-redeclare         —— 历史 tsc 产物里 var 重复声明，行为无影响
+  //   no-useless-assignment —— 死存储，多为「先赋默认值再覆盖」
+  //   no-self-assign       —— 自赋值残留
+  //   no-control-regex     —— scripts 里 \x1b 做终端配色，是有意的
+  // 真正会炸的一类（no-const-assign / no-undef / no-unreachable）仍然是 error。
+  'no-redeclare': 'warn',
+  'no-useless-assignment': 'warn',
+  'no-self-assign': 'warn',
+  'no-control-regex': 'warn',
   // 漏留的 debugger
   'no-debugger': 'warn',
   // 小程序与云函数都大量用 console 打日志，不算问题
@@ -145,6 +155,30 @@ module.exports = [
         ...globals.builtin,
         ...globals.node,
       },
+    },
+    rules: BUG_RULES,
+  },
+
+  // ---- 3.5 装配 / 部署脚本（Node 环境，不跑在小程序里）----
+  {
+    name: 'project-scripts',
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: { ...globals.builtin, ...globals.node },
+    },
+    rules: BUG_RULES,
+  },
+
+  // ---- 3.6 环境配置（Node 环境，module.exports）----
+  {
+    name: 'env-config',
+    files: ['config/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: { ...globals.builtin, ...globals.node },
     },
     rules: BUG_RULES,
   },

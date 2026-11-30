@@ -338,9 +338,9 @@
     }
   },
   "excluded": {
-    "name": "调试与修数工具（不随开源包发布）",
-    "reason": "无权限守卫、可直接写库，公开等于把数据库钥匙送人。",
-    "path": "dev/functions/",
+    "name": "调试与修数工具（装配时自动隔离，不部署）",
+    "reason": "无权限守卫、可直接写库。代码随仓库公开，但 assemble.js 会把它们移进 .disabled/，不会被装配，也不要手动部署。",
+    "path": "cloud/functions/（见下，装配时整目录隔离）",
     "functions": [
       "markTestRooms",
       "clearTestFlag",
@@ -352,6 +352,6 @@
       "mediaSecurityCheck",
       "searchUsersByNickname"
     ],
-    "note": "调试与修数工具。本仓库已不含其代码（清理时移除），开源版不提供。"
+    "note": "这 9 个目录仍在仓库里（便于你自己维护数据用），但不属于任何模块：装配后进 .disabled/，deploy-functions 只部署 .modules-state.json 里列出的函数。"
   }
 }

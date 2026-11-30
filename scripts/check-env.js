@@ -84,7 +84,7 @@ if (MODE === 'env') {
 
   // config/env.js
   if (!exists('config/env.js')) {
-    bad('config/env.js 不存在', '跑 node scripts/assemble.js --answers modules.answers.json，或在 wizard.html 里填好环境后重新生成');
+    bad('config/env.js 不存在', '两种做法：① cp config/env.example.js config/env.js 再填 envId/appid；② 用 wizard.html 生成 modules.answers.json 后跑 assemble --answers，脚本会自动写');
   } else {
     let env = {};
     try {

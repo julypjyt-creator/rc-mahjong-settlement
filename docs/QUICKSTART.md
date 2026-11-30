@@ -39,8 +39,8 @@ node -v
 ## 2. 克隆并自检
 
 ```bash
-git clone <这个仓库的地址> mahjong-settlement
-cd mahjong-settlement
+git clone https://github.com/julypjyt-creator/rc-mahjong-settlement.git
+cd rc-mahjong-settlement
 node scripts/check-env.js --probe
 ```
 
@@ -81,6 +81,8 @@ node scripts/assemble.js --modules core,achievement
 ```
 
 9 个模块的说明见 `docs/MODULES.md`；`core` 必选，`fortune` 会自动带上 `achievement` 和 `core`。
+
+> 用这种方式（而不是 `--answers`）时不会生成 `config/env.js`，先 `cp config/env.example.js config/env.js` 再填 envId 与 appid，否则第 5 步会报 `config/env.js 不存在`。
 
 ### 方式 C · 交给 AI
 
@@ -158,7 +160,7 @@ module.exports = {
 ## 6. 建集合
 
 ```bash
-npm i @cloudbase/node-sdk
+npm i --no-save @cloudbase/node-sdk   # --no-save：不往 package.json 里写依赖，也不生成 lock 文件
 ```
 
 在项目根目录建 `.env`：
