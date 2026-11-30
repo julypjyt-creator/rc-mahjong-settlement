@@ -41,6 +41,10 @@ const ENV_ID = process.env.TCB_ENV_ID || (() => {
 })();
 const REGION = process.env.TCB_REGION || 'ap-shanghai';
 const RUNTIME = process.env.TCB_RUNTIME || 'Nodejs16.13';
+// 超时：默认 20s。云开发默认 3s，而 getRanking 冷启动就要 10s+，不调必超时
+const TIMEOUT = Number(process.env.TCB_TIMEOUT || 20);
+// 管理员白名单：从 .env 或环境变量读，部署时自动注入到「用到它」的函数
+const ADMIN_OPENIDS = process.env.ADMIN_OPENIDS || '';
 
 const C = {
   ok: (s) => `\x1b[32m✔\x1b[0m ${s}`,
@@ -132,6 +136,16 @@ async function listAll() {
   return all;
 }
 
+/** 这个函数的源码里是否读 ADMIN_OPENIDS —— 决定要不要注入环境变量 */
+function needsAdminEnv(fnName) {
+  try {
+    const src = fs.readFileSync(path.join(ROOT, 'cloud', 'functions', fnName, 'index.js'), 'utf8');
+    return /ADMIN_OPENIDS|ADMIN_DISSOLVE_KEY/.test(src);
+  } catch {
+    return false;
+  }
+}
+
 function makeZip(fnName) {
   const dir = path.join(FN_ROOT, fnName);
   if (!fs.existsSync(path.join(dir, 'index.js'))) throw new Error('找不到入口 ' + path.join(dir, 'index.js'));
@@ -218,7 +232,21 @@ async function waitActive(name, tries = 20) {
         });
       }
       await waitActive(name);
-      console.log(`${tag} ${C.ok(name)} ${C.dim((isUpdate ? '更新' : '新建') + ' · ' + size + ' B')}`);
+
+      // 配置：超时 + 管理员白名单（只给真正读 ADMIN_OPENIDS 的函数注入，避免无谓扩散）
+      const cfg = { EnvId: ENV_ID, FunctionName: name, Timeout: TIMEOUT };
+      let envNote = '';
+      if (ADMIN_OPENIDS && needsAdminEnv(name)) {
+        cfg.Environment = { Variables: [{ Key: 'ADMIN_OPENIDS', Value: ADMIN_OPENIDS }] };
+        envNote = ' · 已注入 ADMIN_OPENIDS';
+      }
+      try {
+        await call('UpdateFunctionConfiguration', cfg);
+      } catch (e) {
+        envNote += C.warn(` · 配置未写入（${e.message}）`);
+      }
+
+      console.log(`${tag} ${C.ok(name)} ${C.dim((isUpdate ? '更新' : '新建') + ' · ' + size + ' B' + envNote)}`);
     } catch (e) {
       failed.push({ name, msg: e.message });
       console.log(`${tag} ${C.bad(name)} ${C.dim(e.message)}`);

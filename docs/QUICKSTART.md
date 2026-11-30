@@ -224,12 +224,47 @@ node scripts/deploy-functions.js
 | `config/env.js` → `adminOpenids` | 数组 | 前端判断要不要显示管理入口 |
 | 云函数环境变量 `ADMIN_OPENIDS` | 逗号分隔字符串 | 后端真正校验权限 |
 
-云函数这边：云开发控制台 → 云函数 → 逐个给**含管理功能的函数**加环境变量 `ADMIN_OPENIDS`，值为你的 openid。
+云函数这边，**两种做法，推荐第一种**：
+
+**做法 1 · 部署时自动注入（省事）**
+
+在项目根建 `.env`（已被 `.gitignore` 排除）：
+
+```bash
+ADMIN_OPENIDS=o你的openid1,o你的openid2
+```
+
+然后正常部署：
+
+```bash
+node scripts/deploy-functions.js
+```
+
+脚本会读这个值，自动注入到「源码里真的读 `ADMIN_OPENIDS`」的那批函数，逐个打印 `· 已注入 ADMIN_OPENIDS`。
+**不用去控制台一个个点。**
+
+> 这一步依赖腾讯云 `UpdateFunctionConfiguration` 接口。如果你的密钥没有配置权限，脚本会打印「配置未写入」但**不会中断部署**——这时退回做法 2。
+
+**做法 2 · 控制台手动配**
+
+云开发控制台 → 云函数 → 逐个给**含管理功能的函数**加环境变量 `ADMIN_OPENIDS`，值为你的 openid。
 涉及函数：`grantAchievementToUser`、`grantCard`、`grantTileDraws`、`revokeAchievementFromUser`、`grantHistoryAchievements`、`reviewHandSubmission`、`dissolveByCode`、`dissolveRoom`、`updateRoomRules`、`getRoomDetail`、`getAchievementEarners`、`announcement`、`reservation`、`login`、`auditDailyScoreDraws`、`searchUsersByNickname`、`backfillNo4Achievements`。
 
 > 代码里不写死任何 openid —— 环境变量为空时，管理员功能**全部关闭并返回「无权限」**，不会误开。
 
 `dissolveByCode` 另有一个控制台测试用的备用密钥，读环境变量 **`ADMIN_DISSOLVE_KEY`**（不配则该通道关闭）。它原先硬编码在代码里，开源时已改掉 —— 硬编码的密钥一旦公开，等于把「解散任意房间」的权限给了所有人。
+
+#### 怎么拿到自己的 openid
+
+openid 不是微信号，也不在你个人资料里。三条路，第一条最稳：
+
+| 方法 | 步骤 | 适用 |
+|---|---|---|
+| **查 users 集合**（推荐） | 小程序里正常登录一次 → 云开发控制台 → 数据库 → `users` → 按 `createdAt` 倒序 → 找到自己昵称那条 → 复制 `_openid` | 已能登录 |
+| 看云函数日志 | 控制台 → 云函数 → `login` → 日志 → 找 `openid` 字段 | 已在跑 |
+| 打印 | 临时在 `login` 里 `console.log('MY OPENID', OPENID)`，重进小程序，看控制台 | 前两条都不行 |
+
+拿到后是 `o` 开头的 28 位字符串，形如 `oABCD1234...`。**不要交给自己以外的人**，它等于这个环境里的身份凭据。
 
 ---
 

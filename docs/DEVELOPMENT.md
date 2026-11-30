@@ -99,6 +99,8 @@ const ADMIN_OPENIDS = (process.env.ADMIN_OPENIDS || '')
 
 环境变量没配 → 数组为空 → 管理员功能全部返回「无权限」。**默认是关的**，不会因为漏配而误开。
 
+配法：项目根 `.env` 里写 `ADMIN_OPENIDS=o你的openid`，部署脚本按「源码里是否出现 `ADMIN_OPENIDS`」自动注入，不用逐个点控制台。
+
 ### 2.5 每个函数目录三个文件
 
 ```
@@ -225,7 +227,7 @@ node scripts/deploy-functions.js --only getMonthlyGames
 | 坑 | 表现 | 处理 |
 |---|---|---|
 | **超时 3 秒** | 冷启动时函数直接超时，前端看是「没反应」 | 控制台把超时改大（建议 20s）。`getRanking` 冷启动就要 10s |
-| **环境变量没配** | 管理功能全部「无权限」，不报错 | 云开发控制台 → 云函数 → 逐个加 `ADMIN_OPENIDS` |
+| **环境变量没配** | 管理功能全部「无权限」，不报错 | 在 `.env` 写 `ADMIN_OPENIDS=o你的openid`，`deploy-functions.js` 会自动注入到读它的函数；否则控制台逐个配 |
 | **忘了云端装依赖** | `Cannot find module 'wx-server-sdk'` | 部署时选「云端安装依赖」，不要选「上传所有文件」 |
 | **Runtime 版本** | Nodejs16 已 EOL | 新建环境选 Nodejs18 及以上 |
 
