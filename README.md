@@ -11,6 +11,12 @@
 ![构建](https://img.shields.io/badge/build-无构建步骤-blue?style=flat-square)
 ![协议](https://img.shields.io/badge/license-MIT-black?style=flat-square)
 
+[![CI](https://github.com/julypjyt-creator/rc-mahjong-settlement/actions/workflows/ci.yml/badge.svg)](https://github.com/julypjyt-creator/rc-mahjong-settlement/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/julypjyt-creator/rc-mahjong-settlement?style=flat-square)](https://github.com/julypjyt-creator/rc-mahjong-settlement/releases)
+[![模块选择器](https://img.shields.io/badge/在线-模块选择器-FA8C16?style=flat-square)](https://julypjyt-creator.github.io/rc-mahjong-settlement/)
+
+**🧩 [在线模块选择器](https://julypjyt-creator.github.io/rc-mahjong-settlement/)** —— 不用装任何东西，勾几个功能就知道能装出什么、生成对应的装配命令。
+
 </div>
 
 ---
@@ -208,7 +214,8 @@ node scripts/assemble.js --modules core,achievement
 
 ```bash
 # 1. 自检
-git clone <repo> mahjong-settlement && cd mahjong-settlement
+git clone https://github.com/julypjyt-creator/rc-mahjong-settlement.git
+cd rc-mahjong-settlement
 node scripts/check-env.js --probe
 
 # 2. 选功能（或跳过，默认 core + achievement）
@@ -239,6 +246,8 @@ npm run audit:config
 需要：Node ≥ 16、微信开发者工具、已开通云开发的小程序账号。
 
 装配完想反悔：`npm run restore` 一键还原全量。
+
+仓库自带 CI（`.github/workflows/ci.yml`），每次提交都会离线跑一遍：结构探针 → 单元测试 → 零数据审计 → 装配冒烟（`core` → `+成就签运` → 还原）。绿勾意味着「别人 clone 下来也能装出这么多」，不是「作者的机器能跑」。
 
 ### 命令速查
 

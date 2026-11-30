@@ -2,6 +2,7 @@
 node_modules/
 miniprogram_npm/
 dist/
+_site/
 
 # 云开发 / 腾讯云凭据 —— 泄露等于把数据库交出去
 config/env.js
