@@ -72,13 +72,19 @@ const REQUIRED = [
   ['docs/MODULES.md', '模块说明'],
   ['docs/VERIFY.md', '检验清单'],
   ['docs/CAPTURE-GUIDE.md', '截图规范'],
+  ['docs/DEVELOPMENT.md', '开发指南'],
+  ['docs/CONFIG.md', '云函数配置指南'],
   ['config/env.example.js', '环境模板'],
+  ['.env.example', '部署配置模板'],
   ['scripts/assemble.js', '装配'],
   ['scripts/check-env.js', '自检'],
   ['scripts/preflight.js', '本脚本'],
   ['scripts/build-wizard.js', '答疑页生成'],
   ['scripts/init-collections.js', '建集合'],
   ['scripts/deploy-functions.js', '部署云函数'],
+  ['scripts/check-cloud-config.js', '云端配置体检'],
+  ['scripts/lib/tcb.js', 'TCB 客户端'],
+  ['scripts/lib/fn-timeout.js', '超时建议表'],
 ];
 const missingFiles = REQUIRED.filter(([rel]) => !fs.existsSync(P(rel)));
 if (!missingFiles.length) pass(`${REQUIRED.length} 个必备文件齐全`);

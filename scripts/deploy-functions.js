@@ -14,25 +14,17 @@
  */
 'use strict';
 
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 const { execSync } = require('child_process');
+const { createClient, loadEnv } = require('./lib/tcb');
+const { resolveTimeout } = require('./lib/fn-timeout');
 
 const ROOT = process.env.PROJECT_ROOT ? path.resolve(process.env.PROJECT_ROOT) : path.resolve(__dirname, '..');
 const FN_ROOT = path.join(ROOT, 'cloud', 'functions');
 
 // ---------- .env ----------
-function loadEnv() {
-  const f = path.join(ROOT, '.env');
-  if (!fs.existsSync(f)) return;
-  for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
-  }
-}
-loadEnv();
+loadEnv(ROOT);
 
 const SECRET_ID = process.env.TENCENT_SECRET_ID;
 const SECRET_KEY = process.env.TENCENT_SECRET_KEY;
@@ -41,7 +33,7 @@ const ENV_ID = process.env.TCB_ENV_ID || (() => {
 })();
 const REGION = process.env.TCB_REGION || 'ap-shanghai';
 const RUNTIME = process.env.TCB_RUNTIME || 'Nodejs16.13';
-// 超时：默认 20s。云开发默认 3s，而 getRanking 冷启动就要 10s+，不调必超时
+// 兜底超时：config.json 和建议表都没有时用它。云开发默认 3s 必挂，这里给 20
 const TIMEOUT = Number(process.env.TCB_TIMEOUT || 20);
 // 管理员白名单：从 .env 或环境变量读，部署时自动注入到「用到它」的函数
 const ADMIN_OPENIDS = process.env.ADMIN_OPENIDS || '';
@@ -50,6 +42,7 @@ const C = {
   ok: (s) => `\x1b[32m✔\x1b[0m ${s}`,
   bad: (s) => `\x1b[31m✗\x1b[0m ${s}`,
   dim: (s) => `\x1b[2m${s}\x1b[0m`,
+  warn: (s) => `\x1b[33m!\x1b[0m ${s}`,
   b: (s) => `\x1b[1m${s}\x1b[0m`,
 };
 
@@ -63,64 +56,11 @@ if (!ENV_ID) {
 }
 
 // ---------- TC3 签名 ----------
-const HOST = 'tcb.tencentcloudapi.com';
-const SERVICE = 'tcb';
-const VERSION = '2018-06-08';
-const sha256hex = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
-const hmac = (k, s) => crypto.createHmac('sha256', k).update(s, 'utf8').digest();
+const { call } = createClient({ secretId: SECRET_ID, secretKey: SECRET_KEY, region: REGION });
 
-function call(action, payload) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify(payload);
-    const ts = Math.floor(Date.now() / 1000);
-    const date = new Date(ts * 1000).toISOString().slice(0, 10);
-    const ct = 'application/json; charset=utf-8';
-    const canonical = ['POST', '/', '', `content-type:${ct}\nhost:${HOST}\n`, 'content-type;host', sha256hex(body)].join('\n');
-    const scope = `${date}/${SERVICE}/tc3_request`;
-    const toSign = ['TC3-HMAC-SHA256', ts, scope, sha256hex(canonical)].join('\n');
-    const kDate = hmac('TC3' + SECRET_KEY, date);
-    const kService = hmac(kDate, SERVICE);
-    const kSign = hmac(kService, 'tc3_request');
-    const sig = crypto.createHmac('sha256', kSign).update(toSign, 'utf8').digest('hex');
-    const auth = `TC3-HMAC-SHA256 Credential=${SECRET_ID}/${scope}, SignedHeaders=content-type;host, Signature=${sig}`;
-
-    const req = https.request(
-      {
-        hostname: HOST,
-        method: 'POST',
-        path: '/',
-        headers: {
-          'Content-Type': ct,
-          Host: HOST,
-          'X-TC-Action': action,
-          'X-TC-Version': VERSION,
-          'X-TC-Timestamp': String(ts),
-          'X-TC-Region': REGION,
-          Authorization: auth,
-        },
-      },
-      (res) => {
-        let d = '';
-        res.on('data', (c) => (d += c));
-        res.on('end', () => {
-          try {
-            const json = JSON.parse(d);
-            if (json.Response && json.Response.Error) {
-              const e = new Error(json.Response.Error.Code + ': ' + json.Response.Error.Message);
-              e.code = json.Response.Error.Code;
-              return reject(e);
-            }
-            resolve(json.Response);
-          } catch {
-            reject(new Error(d.slice(0, 400)));
-          }
-        });
-      }
-    );
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
+/** 该函数应使用的超时：config.json > 内置建议表 > TCB_TIMEOUT > 20 */
+function timeoutFor(fnName) {
+  return resolveTimeout(FN_ROOT, fnName, TIMEOUT);
 }
 
 async function listAll() {
@@ -191,7 +131,7 @@ async function waitActive(name, tries = 20) {
 
   console.log(C.b(`\n共 ${targets.length} 个云函数 · 环境 ${ENV_ID} · ${REGION}\n`));
   if (DRY) {
-    targets.forEach((t) => console.log('  ' + t));
+    targets.forEach((t) => console.log(`  ${t.padEnd(30)} ${C.dim(timeoutFor(t) + 's')}`));
     console.log(C.dim('\n--dry 模式，未实际部署\n'));
     return;
   }
@@ -226,27 +166,39 @@ async function waitActive(name, tries = 20) {
           Code: code,
           Handler: 'index.main',
           MemorySize: 256,
-          Timeout: 10,
+          Timeout: timeoutFor(name),
           InstallDependency: 'TRUE',
           Description: 'RC mahjong',
         });
       }
       await waitActive(name);
 
-      // 配置：超时 + 管理员白名单（只给真正读 ADMIN_OPENIDS 的函数注入，避免无谓扩散）
-      const cfg = { EnvId: ENV_ID, FunctionName: name, Timeout: TIMEOUT };
-      let envNote = '';
+      // 配置：超时 + 管理员白名单
+      // 超时取自该函数的 config.json（微信端不保证读取这个字段，所以在这里真正推到云端）
+      const wantTimeout = timeoutFor(name);
+      const cfg = { EnvId: ENV_ID, FunctionName: name, Timeout: wantTimeout };
+      const notes = [`${wantTimeout}s`];
       if (ADMIN_OPENIDS && needsAdminEnv(name)) {
         cfg.Environment = { Variables: [{ Key: 'ADMIN_OPENIDS', Value: ADMIN_OPENIDS }] };
-        envNote = ' · 已注入 ADMIN_OPENIDS';
-      }
-      try {
-        await call('UpdateFunctionConfiguration', cfg);
-      } catch (e) {
-        envNote += C.warn(` · 配置未写入（${e.message}）`);
+        notes.push('ADMIN_OPENIDS');
       }
 
-      console.log(`${tag} ${C.ok(name)} ${C.dim((isUpdate ? '更新' : '新建') + ' · ' + size + ' B' + envNote)}`);
+      let warn = '';
+      try {
+        await call('UpdateFunctionConfiguration', cfg);
+        // 回读校验：接口返回成功不代表配置真的写进去了
+        const chk = await call('GetFunction', { EnvId: ENV_ID, FunctionName: name });
+        if (chk.Timeout !== wantTimeout) warn += ` · 超时未生效（云端 ${chk.Timeout}s）`;
+        if (cfg.Environment) {
+          const keys = ((chk.Environment && chk.Environment.Variables) || []).map((v) => v.Key);
+          if (!keys.includes('ADMIN_OPENIDS')) warn += ' · 环境变量未写入';
+        }
+      } catch (e) {
+        warn += ` · 配置未写入（${e.message}）`;
+      }
+
+      const line = `${tag} ${C.ok(name)} ${C.dim((isUpdate ? '更新' : '新建') + ' · ' + size + ' B · ' + notes.join(' + '))}`;
+      console.log(warn ? `${line}${C.warn(warn)}` : line);
     } catch (e) {
       failed.push({ name, msg: e.message });
       console.log(`${tag} ${C.bad(name)} ${C.dim(e.message)}`);

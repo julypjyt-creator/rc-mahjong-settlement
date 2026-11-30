@@ -205,13 +205,21 @@ node scripts/check-env.js
 # 4. 建集合 + 部署云函数（需要腾讯云 API 密钥，写在 .env）
 npm i @cloudbase/node-sdk
 node scripts/init-collections.js
-node scripts/deploy-functions.js
+node scripts/deploy-functions.js     # 顺带把超时写进云端，写完回读校验
 
-# 5. 跑初始化（云开发控制台 → initAchievements → 测试，传 {}）
-# 6. 微信开发者工具导入项目根目录，填自己的 AppID
+# 5. 体检配置：超时够不够、管理员变量配没配
+cp .env.example .env                 # 填密钥 + ADMIN_OPENIDS
+npm run audit:config
+
+# 6. 跑初始化（云开发控制台 → initAchievements → 测试，传 {}）
+# 7. 微信开发者工具导入项目根目录，填自己的 AppID
 ```
 
 完整步骤与每步的预期输出见 [`docs/QUICKSTART.md`](docs/QUICKSTART.md)。改代码、加功能看 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)。
+
+> **两个必须配的**：云函数超时（默认 3 秒，`getRanking` 冷启动就要 10 秒）和 `ADMIN_OPENIDS` 环境变量（不配则管理功能静默失效）。
+> 都在 [`docs/CONFIG.md`](docs/CONFIG.md)，配完用 `npm run audit:config` 一条命令核对。
+
 需要：Node ≥ 16、微信开发者工具、已开通云开发的小程序账号。
 
 装配完想反悔：`npm run restore` 一键还原全量。
@@ -228,7 +236,8 @@ node scripts/deploy-functions.js
 | `npm run verify` | 验收装配结果是否自洽 |
 | `npm run audit:data` | 扫真实 openid / 数据文件 / 密钥 / 备份目录 |
 | `npm run collections` | 批量建空集合 |
-| `npm run deploy` | 批量部署云函数 |
+| `npm run deploy` | 批量部署云函数，顺带写入超时与 `ADMIN_OPENIDS` 并回读校验 |
+| `npm run audit:config` | 只读体检：云端超时值 vs 期望值、管理变量配没配 |
 | `npm test` | 离线单元测试（成绩计算、台费、主题） |
 | `npm run lint` | ESLint |
 
@@ -331,7 +340,7 @@ node scripts/assemble.js --restore
 ### 综点口径
 
 排行是**实时聚合**，不存冗余字段。改规则、清测试局之后榜单立刻正确，不需要跑迁移。
-副作用是 `getRanking` 计算量大：**冷启动约 10 秒**，超过默认 3 秒超时会失败。部署后请把该函数超时调到 20 秒。
+副作用是 `getRanking` 计算量大：**冷启动约 10 秒**，超过默认 3 秒超时会失败。部署后请把该函数超时调到 20 秒，做法见 [`docs/CONFIG.md`](docs/CONFIG.md)。
 
 ---
 

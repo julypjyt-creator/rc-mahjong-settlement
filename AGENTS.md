@@ -141,6 +141,19 @@ node scripts/check-env.js
 1. **建集合**：`node scripts/init-collections.js`（需要 `.env` 里的腾讯云凭据，见下）
 2. **部署云函数**：`node scripts/deploy-functions.js`（同上）
 3. **跑 seed**：例如 `initAchievements`（不跑成就页是空的）
+4. **核对配置**（最容易漏，而且漏了不报错）：`node scripts/check-cloud-config.js`
+
+第 4 条不是可选项。它只读云端配置，检查两件事：超时够不够、`ADMIN_OPENIDS` 有没有真的写进去。
+
+```
+1 · 超时
+!   2 个函数低于期望值：
+     getRanking                     云端   3s  <  期望  20s
+2 · 管理员环境变量
+  云端已配置：0 个 ｜ 缺失：17 个
+```
+
+有 `!` 就把清单原样贴给用户，**不要自己改云端配置**（改生产环境要么用户明确要求，要么让他在控制台点）。修法与建议值见 `docs/CONFIG.md`。
 
 部署脚本需要腾讯云 API 密钥，写在 `.env`（已被 `.gitignore` 排除）：
 
@@ -150,6 +163,8 @@ TENCENT_SECRET_KEY=...
 TCB_ENV_ID=...
 ADMIN_OPENIDS=oXXXX,oYYYY
 ```
+
+部署脚本会做三件事：传代码、**按 `config.json` 的 `timeout` 写云端超时**、**给读 `ADMIN_OPENIDS` 的函数注入环境变量**。写完会回读校验，所以看到 `! · 超时未生效` 就是真没写进去，别忽略。
 
 **如果用户没有这些凭据，就明确告诉他「卡在哪一步、需要去哪拿」，不要把流程假装跑通。**
 凭据获取路径：腾讯云控制台 → 访问管理 → API 密钥管理。云开发环境 ID 在小程序开发者工具的「云开发」面板。

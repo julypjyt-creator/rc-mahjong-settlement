@@ -226,10 +226,13 @@ node scripts/deploy-functions.js --only getMonthlyGames
 
 | 坑 | 表现 | 处理 |
 |---|---|---|
-| **超时 3 秒** | 冷启动时函数直接超时，前端看是「没反应」 | 控制台把超时改大（建议 20s）。`getRanking` 冷启动就要 10s |
-| **环境变量没配** | 管理功能全部「无权限」，不报错 | 在 `.env` 写 `ADMIN_OPENIDS=o你的openid`，`deploy-functions.js` 会自动注入到读它的函数；否则控制台逐个配 |
+| **超时 3 秒** | 冷启动时函数直接超时，前端看是「没反应」 | `npm run deploy` 会把 `config.json` 的 `timeout` 推到云端并回读校验。`getRanking` 冷启动就要 10s |
+| **`config.json` 的 timeout 不生效** | 改了文件、云端仍是 3s，看不出任何异常 | 微信端不保证读取该字段。**以云端为准**，`npm run audit:config` 核对 |
+| **环境变量没配** | 管理功能全部「无权限」，不报错 | `.env` 写 `ADMIN_OPENIDS`，`deploy-functions.js` 按源码匹配自动注入；否则控制台逐个配 |
 | **忘了云端装依赖** | `Cannot find module 'wx-server-sdk'` | 部署时选「云端安装依赖」，不要选「上传所有文件」 |
 | **Runtime 版本** | Nodejs16 已 EOL | 新建环境选 Nodejs18 及以上 |
+
+> 前三条的完整做法、建议超时值、验证方法：**[`CONFIG.md`](CONFIG.md)**。
 
 ---
 
