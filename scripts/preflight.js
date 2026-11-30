@@ -49,6 +49,14 @@ function warn(msg) {
 
 const readJSON = (rel) => JSON.parse(fs.readFileSync(P(rel), 'utf8'));
 
+// 已经装配过的仓库（存在 .modules-state.json）不再做「全量一致性」检查：
+// 那是发布仓库的约束，用户按需装配后 app.json 本来就不该是全量。
+const ASSEMBLED = fs.existsSync(P('.modules-state.json'));
+if (ASSEMBLED) {
+  console.log(C.warn('检测到 .modules-state.json —— 这是已装配的项目，跳过全量一致性检查'));
+  console.log(C.dim('  （片段 2/3 只对「发布仓库」有意义；这里只查零数据、截图、git 卫生）'));
+}
+
 // ───────────────────────── 1. 必备文件 ─────────────────────────
 group('1 · 必备文件');
 const REQUIRED = [
@@ -86,7 +94,7 @@ try {
   fail('modules.json 解析失败', e.message);
 }
 
-if (MOD) {
+if (MOD && !ASSEMBLED) {
   const badPages = [];
   const badFns = [];
   let pageCount = 0;
@@ -132,7 +140,8 @@ if (MOD) {
 
 // ───────────────────────── 3. app.json 与清单一致 ─────────────────────────
 group('3 · app.json');
-try {
+if (ASSEMBLED) console.log(C.dim('  跳过（已装配）'));
+if (!ASSEMBLED) try {
   const app = readJSON('app.json');
   const tpl = readJSON('app.template.json');
   const expected = new Set();

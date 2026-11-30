@@ -139,6 +139,8 @@ node scripts/assemble.js --modules core,achievement
 - 没选的模块移进 `.disabled/`，**不删除**，`--restore` 可一键回滚
 - 生成 `DEPLOY.md`：该建哪些集合、该部署哪些云函数、该跑哪些初始化
 
+9 个模块各自「开了有什么、不开会怎样」，见 [`docs/MODULES.md`](docs/MODULES.md)。
+
 ---
 
 ## 快速开始
@@ -165,8 +167,25 @@ node scripts/deploy-functions.js
 ```
 
 完整步骤与每步的预期输出见 [`docs/QUICKSTART.md`](docs/QUICKSTART.md)。
-
 需要：Node ≥ 16、微信开发者工具、已开通云开发的小程序账号。
+
+装配完想反悔：`npm run restore` 一键还原全量。
+
+### 命令速查
+
+| 命令 | 作用 |
+|---|---|
+| `npm run wizard` | 从 `modules.json` 重新生成答疑页 |
+| `npm run assemble -- --modules core,achievement` | 按指定模块装配 |
+| `npm run restore` | 还原全量，把 `.disabled/` 搬回来 |
+| `npm run probe` | 查项目结构是否完整 |
+| `npm run check` | 查环境配置（envId / appid / adminOpenids） |
+| `npm run verify` | 验收装配结果是否自洽 |
+| `npm run audit:data` | 扫真实 openid / 数据文件 / 密钥 / 备份目录 |
+| `npm run collections` | 批量建空集合 |
+| `npm run deploy` | 批量部署云函数 |
+| `npm test` | 离线单元测试（成绩计算、台费、主题） |
+| `npm run lint` | ESLint |
 
 ---
 
@@ -320,12 +339,15 @@ node scripts/check-env.js --data
 欢迎 issue。PR 之前请先跑：
 
 ```bash
-node scripts/check-env.js --verify   # 装配自洽
-node scripts/check-env.js --data     # 不含真实数据/凭据
-npx eslint .                         # 代码风格
+npm test                             # 单元测试
+npm run lint                         # 代码风格（不新增 error 即可，存量告警不管）
+npm run verify                       # 装配自洽
+npm run audit:data                   # 不含真实数据/凭据
+npm run preflight                    # 上面几项的总闸门
 ```
 
 **不要提交** `config/env.js`、`.env`、`_backup/`、`_trash/`，也不要为了调试往仓库里塞真实 openid。
+写新功能前建议先读 [`AGENTS.md`](AGENTS.md) —— 那是这个项目对人（和 AI）的约定。
 
 ---
 
