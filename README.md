@@ -45,19 +45,25 @@
 <td align="center" width="25%"><img src="docs/screenshots/01-home.jpg" width="200"><br><sub><b>首页</b> · 三主题切换 / 公告 / 快捷入口</sub></td>
 <td align="center" width="25%"><img src="docs/screenshots/02-create-room.jpg" width="200"><br><sub><b>创建房间</b> · 顺位分与算分参数</sub></td>
 <td align="center" width="25%"><img src="docs/screenshots/03-room.jpg" width="200"><br><sub><b>房间内</b> · 多人累计总分与 Bonus</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/04-room-detail.jpg" width="200"><br><sub><b>半庄记录</b> · 逐局点数与顺位</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/13-enter-hanchan.jpg" width="200"><br><sub><b>录入半庄</b> · 四人各自选座位报点数</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="docs/screenshots/04-room-detail.jpg" width="200"><br><sub><b>半庄记录</b> · 逐局点数与顺位</sub></td>
 <td align="center"><img src="docs/screenshots/05-history.jpg" width="200"><br><sub><b>历史记录</b> · 房间流水与台费入口</sub></td>
+<td align="center"><img src="docs/screenshots/12-lobby.jpg" width="200"><br><sub><b>实况</b> · 进行中的房间</sub></td>
 <td align="center"><img src="docs/screenshots/06-stats.jpg" width="200"><br><sub><b>战绩统计</b> · 对局数与顺位分布</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="docs/screenshots/07-opponents.jpg" width="200"><br><sub><b>对手数据</b> · 按对手综点排序</sub></td>
 <td align="center"><img src="docs/screenshots/08-achievement.jpg" width="200"><br><sub><b>成就排行</b> · 已获得成就数</sub></td>
-</tr>
-<tr>
 <td align="center"><img src="docs/screenshots/09-card-album.jpg" width="200"><br><sub><b>卡牌收集</b> · 四位密码解锁</sub></td>
 <td align="center"><img src="docs/screenshots/10-mini-game.jpg" width="200"><br><sub><b>抽牌小游戏</b> · 牌库收集 22/37</sub></td>
-<td align="center"><img src="docs/screenshots/11-reservation.jpg" width="200"><br><sub><b>预约房间</b> · 我的预约列表</sub></td>
-<td align="center"><img src="docs/screenshots/12-lobby.jpg" width="200"><br><sub><b>实况</b> · 进行中的房间</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/14-fortune.jpg" width="200"><br><sub><b>签运图鉴</b> · 分级收集进度</sub><br><sub><i>图为完整版，含社群特色签与名言</i></sub></td>
+<td align="center"><img src="docs/screenshots/15-table-fee.jpg" width="200"><br><sub><b>台费计算</b> · 选时段选房间按半庄分摊</sub></td>
+<td align="center"><img src="docs/screenshots/11-reservation.jpg" width="200"><br><sub><b>深色主题</b> · 我的预约模块</sub></td>
+<td align="center"><sub>&nbsp;</sub></td>
 </tr>
 </table>
 
@@ -102,6 +108,8 @@
 | 图鉴分母 | 150 | 135 |
 
 代码里留了守卫，不影响运行：名言池为空时 `drawRandomQuote()` 返回 `null`，抽签自动回退到签；隐藏款为空时图鉴那一块整块不渲染。
+
+> 上面「界面」里的截图取自**原版**，所以签运图鉴页显示 `26 / 150` 和「名言名场景 5/12」。开源版装好后这两个数字会变成 `135` 和 0，其余页面一致。
 
 想加自己的内容：改 `fortuneData.js` 的 `FORTUNES` 数组加签，改 `quoteData.js` 的 `QUOTES` 数组加名言（记得两个云函数目录各有一份副本，要同步改）。
 
