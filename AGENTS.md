@@ -101,6 +101,26 @@ node scripts/assemble.js --answers modules.answers.json
 
 如果出现 `⚠️ 未归类` 警告，把函数名报给用户，**不要自己往 modules.json 里加**。
 
+### 已经装过了，要加 / 减功能
+
+不用从头来。指定新的组合再跑一次装配即可：
+
+```bash
+node scripts/assemble.js --modules core,achievement,fortune
+```
+
+装配是**幂等**的：这次选中的会从 `.disabled/` 搬回来，没选中的移进去。跑完再走一遍第 3 步自检。
+
+用户说「我还想要签运」或「成就也不要了」都属于这一步。**不要手改 `app.json`，不要用 `rm` 删目录** —— 那样没法回滚。
+
+回到全量：
+
+```bash
+node scripts/assemble.js --restore
+```
+
+减功能前先看 `modules.json` 里的 `dependsOn`：签运依赖成就、成就依赖核心。脚本会自动补齐下层，但**不会替你判断业务上还需不需要**，遇到这种模糊情况问用户。
+
 ---
 
 ## 第 3 步 · 环境自检
